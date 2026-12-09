@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>আহবান — সম্ভাবনার নতুন দিগন্ত | ঠাকুরগাঁও</title>
-<meta name="description" content="আহবান — ঠাকুরগাঁওয়ের মেধাবী শিক্ষার্থীদের একটি প্ল্যাটফর্ম। মেধা, সচেতনতা ও স্মার্ট নেতৃত্বের মাধ্যমে বাংলাদেশি জাতীয়তাবাদের আদর্শকে এগিয়ে নেওয়ার অঙ্গীকার।">
+<meta name="description" content="আহবান — ঠাকুরগাঁওয়ের মেধাবী শিক্ষার্থীদের প্ল্যাটফর্ম। শিক্ষা, সংস্কৃতি, যুব উন্নয়ন, সুশাসন ও সামাজিক সচেতনতার মাধ্যমে ঠাকুরগাঁওকে উন্নয়নের মডেলে রূপান্তরের অঙ্গীকার।">
 <meta name="theme-color" content="#0a0a0a">
 <meta property="og:title" content="আহবান — সম্ভাবনার নতুন দিগন্ত">
-<meta property="og:description" content="ঠাকুরগাঁওয়ের মেধাবী শিক্ষার্থীদের প্ল্যাটফর্ম। আমাদের সাথে যুক্ত হোন।">
+<meta property="og:description" content="আহবান একটি ডাক — কর্মের ডাক, সেবার ডাক। আমাদের সাথে যুক্ত হোন।">
 <meta property="og:image" content="assets/logo.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.jpg">
@@ -17,11 +17,11 @@
 
 <style>
 :root{
-  --black:#0a0a0a; --ink:#111214; --card:#16171a; --line:#26282d;
+  --black:#0a0a0a; --ink:#111214; --card:#16171a; --card2:#1b1c20; --line:#26282d;
   --white:#f7f5f0; --muted:#a7a9ae;
   --red:#e8141c; --red-deep:#b30d13;
   --green:#1db07a; --green-soft:#2fd394;
-  --paper:#d9b77c; --paper-ink:#3a2a12;
+  --paper-ink:#3a2a12;
   --radius:18px;
   --head:'Noto Sans Bengali','Hind Siliguri',sans-serif;
   --body:'Hind Siliguri','Noto Sans Bengali',sans-serif;
@@ -30,36 +30,40 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{font-family:var(--body);background:var(--black);color:var(--white);line-height:1.75;font-size:17px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
+button{font-family:inherit}
 .container{width:min(1180px,92%);margin-inline:auto}
 section{padding:110px 0;position:relative}
+.alt{background:var(--ink)}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--green-soft);letter-spacing:.5px;font-size:.95rem;margin-bottom:14px}
 .eyebrow::before{content:"";width:28px;height:2px;background:var(--green)}
-h1,h2,h3{font-family:var(--head);line-height:1.3}
+.center .eyebrow::after{content:"";width:28px;height:2px;background:var(--green)}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.35}
 h2.title{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800;margin-bottom:18px}
 h2.title .r{color:var(--red)}
 .lead{color:var(--muted);font-size:1.08rem;max-width:720px}
 .center{text-align:center}.center .lead{margin-inline:auto}
-.center .eyebrow::after{content:"";width:28px;height:2px;background:var(--green)}
+.left{text-align:left}
 
-/* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:999px;font-weight:600;font-size:1rem;border:2px solid transparent;cursor:pointer;transition:.3s;font-family:var(--body)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:999px;font-weight:600;font-size:1rem;border:2px solid transparent;cursor:pointer;transition:.3s}
 .btn-red{background:var(--red);color:#fff;box-shadow:0 10px 30px -10px rgba(232,20,28,.7)}
 .btn-red:hover{background:var(--red-deep);transform:translateY(-2px)}
-.btn-ghost{border-color:rgba(255,255,255,.25);color:#fff}
+.btn-ghost{border-color:rgba(255,255,255,.25);color:#fff;background:transparent}
 .btn-ghost:hover{border-color:var(--green);color:var(--green-soft)}
 .btn svg{width:18px;height:18px}
 
-/* ---------- nav ---------- */
+/* nav */
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:.35s;padding:18px 0}
-.nav.scrolled{background:rgba(10,10,10,.88);backdrop-filter:blur(14px);padding:10px 0;border-bottom:1px solid var(--line)}
+.nav.scrolled{background:rgba(10,10,10,.9);backdrop-filter:blur(14px);padding:10px 0;border-bottom:1px solid var(--line)}
 .nav .container{display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:12px;font-family:var(--head);font-weight:900;font-size:1.5rem;color:var(--red)}
 .brand img{width:44px;height:44px;border-radius:12px;object-fit:cover}
-.nav ul{display:flex;gap:6px;list-style:none;align-items:center}
-.nav ul a{padding:8px 14px;border-radius:999px;font-weight:500;color:#d8d8d8;transition:.25s;font-size:.98rem}
-.nav ul a:hover,.nav ul a.active{color:#fff;background:rgba(255,255,255,.07)}
+.nav ul{display:flex;gap:2px;list-style:none;align-items:center}
+.nav ul a{padding:8px 12px;border-radius:999px;font-weight:500;color:#d8d8d8;transition:.25s;font-size:.95rem}
+.nav ul a:hover{color:#fff;background:rgba(255,255,255,.07)}
 .nav ul a.active{color:var(--green-soft)}
 .nav .cta{background:var(--red);color:#fff!important;margin-left:8px}
 .nav .cta:hover{background:var(--red-deep)!important}
@@ -70,87 +74,103 @@ h2.title .r{color:var(--red)}
 .burger.open span:nth-child(2){opacity:0}
 .burger.open span:nth-child(3){top:20px;transform:rotate(-45deg)}
 
-/* ---------- hero ---------- */
-.hero{min-height:100vh;display:flex;align-items:center;padding:130px 0 80px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:
-  radial-gradient(600px 400px at 80% 30%,rgba(29,176,122,.16),transparent 70%),
-  radial-gradient(700px 500px at 10% 90%,rgba(232,20,28,.16),transparent 70%)}
-.hero .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(circle at 50% 50%,#000 30%,transparent 75%)}
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:130px 0 90px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 400px at 80% 30%,rgba(29,176,122,.16),transparent 70%),radial-gradient(700px 500px at 10% 90%,rgba(232,20,28,.16),transparent 70%)}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(circle at 50% 50%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 30%,transparent 75%)}
 .hero .container{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;position:relative}
 .pill{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);font-size:.92rem;color:#ddd;margin-bottom:26px}
-.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(29,176,122,.7);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(29,176,122,0)}100%{box-shadow:0 0 0 0 rgba(29,176,122,0)}}
-.hero h1{font-size:clamp(4rem,11vw,8.5rem);font-weight:900;color:var(--red);line-height:1.05;letter-spacing:-1px;text-shadow:0 20px 60px rgba(232,20,28,.35)}
-.hero .tag{font-family:var(--head);font-size:clamp(1.3rem,2.6vw,1.9rem);font-weight:700;margin:8px 0 22px}
-.hero .tag .typed{color:var(--green-soft);border-right:2px solid var(--green-soft);padding-right:4px;animation:caret 1s steps(1) infinite}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(29,176,122,.7)}70%{box-shadow:0 0 0 10px rgba(29,176,122,0)}100%{box-shadow:0 0 0 0 rgba(29,176,122,0)}}
+.hero h1{font-size:clamp(4rem,11vw,8.5rem);font-weight:900;color:var(--red);line-height:1.1;text-shadow:0 20px 60px rgba(232,20,28,.35)}
+.hero .tag{font-family:var(--head);font-size:clamp(1.3rem,2.6vw,1.9rem);font-weight:700;margin:8px 0 22px;min-height:1.5em}
+.typed{color:var(--green-soft);border-right:2px solid var(--green-soft);padding-right:4px;animation:caret 1s steps(1) infinite}
 @keyframes caret{50%{border-color:transparent}}
 .hero p.desc{color:#c9cacd;font-size:1.12rem;max-width:560px;margin-bottom:34px}
 .hero .actions{display:flex;gap:14px;flex-wrap:wrap}
 .hero-visual{position:relative;aspect-ratio:1;max-width:460px;justify-self:center;width:100%}
-.hero-visual .ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(255,255,255,.15);animation:spin 40s linear infinite}
-.hero-visual .ring:nth-child(2){inset:8%;border:1px solid rgba(29,176,122,.25);animation-duration:28s;animation-direction:reverse}
-.hero-visual .ring::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 20px var(--red)}
-.hero-visual .ring:nth-child(2)::after{background:var(--green);box-shadow:0 0 20px var(--green)}
+.ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(255,255,255,.15);animation:spin 40s linear infinite}
+.ring.r2{inset:8%;border:1px solid rgba(29,176,122,.25);animation-duration:28s;animation-direction:reverse}
+.ring::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 20px var(--red)}
+.ring.r2::after{background:var(--green);box-shadow:0 0 20px var(--green)}
 @keyframes spin{to{transform:rotate(360deg)}}
-.hero-visual .logo-wrap{position:absolute;inset:16%;border-radius:32px;overflow:hidden;box-shadow:0 40px 80px -20px rgba(0,0,0,.9),0 0 0 1px var(--line);animation:float 6s ease-in-out infinite}
-.hero-visual .logo-wrap img{width:100%;height:100%;object-fit:cover}
+.logo-wrap{position:absolute;inset:16%;border-radius:32px;overflow:hidden;box-shadow:0 40px 80px -20px rgba(0,0,0,.9),0 0 0 1px var(--line);animation:float 6s ease-in-out infinite}
+.logo-wrap img{width:100%;height:100%;object-fit:cover}
 @keyframes float{50%{transform:translateY(-14px)}}
-.leaf{position:absolute;width:14px;height:24px;background:var(--green);border-radius:0 100% 0 100%;opacity:.0;animation:leaf 9s linear infinite}
+.leaf{position:absolute;width:14px;height:24px;background:var(--green);border-radius:0 100% 0 100%;opacity:0;animation:leaf 9s linear infinite}
 @keyframes leaf{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:.8}100%{opacity:0;transform:translateY(-420px) translateX(80px) rotate(360deg)}}
-.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:.85rem;display:flex;flex-direction:column;align-items:center;gap:8px}
-.scroll-hint .mouse{width:22px;height:34px;border:2px solid #555;border-radius:12px;position:relative}
-.scroll-hint .mouse::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;background:var(--green);border-radius:2px;transform:translateX(-50%);animation:wheel 1.6s infinite}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:.85rem;display:flex;flex-direction:column;align-items:center;gap:8px}
+.mouse{width:22px;height:34px;border:2px solid #555;border-radius:12px;position:relative}
+.mouse::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;background:var(--green);border-radius:2px;transform:translateX(-50%);animation:wheel 1.6s infinite}
 @keyframes wheel{to{opacity:0;transform:translate(-50%,10px)}}
 
-/* ---------- marquee ---------- */
+/* marquee */
 .marquee{background:var(--red);padding:16px 0;overflow:hidden;transform:rotate(-1.2deg);margin:-10px -20px 0;position:relative;z-index:2}
-.marquee .track{display:flex;gap:48px;width:max-content;animation:mq 30s linear infinite;font-family:var(--head);font-weight:800;font-size:1.25rem;white-space:nowrap}
-.marquee .track span{display:flex;align-items:center;gap:48px}
+.marquee .track{display:flex;width:max-content;animation:mq 34s linear infinite;font-family:var(--head);font-weight:800;font-size:1.25rem;white-space:nowrap}
+.marquee .track span{display:flex;align-items:center;gap:40px;padding-right:40px}
 .marquee .track span::after{content:"✦";color:#000}
 @keyframes mq{to{transform:translateX(-50%)}}
 
-/* ---------- about ---------- */
+/* about */
 .about .container{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
 .about-text p{color:#cfd0d3;margin-bottom:16px}
 .about-text strong{color:#fff}
-.highlight{border-left:3px solid var(--green);padding:14px 20px;background:linear-gradient(90deg,rgba(29,176,122,.1),transparent);border-radius:0 12px 12px 0;margin:24px 0;font-style:italic;color:#e6e6e6}
+.highlight{border-left:3px solid var(--green);padding:14px 20px;background:linear-gradient(90deg,rgba(29,176,122,.1),transparent);border-radius:0 12px 12px 0;margin:24px 0;font-family:var(--serif);font-size:1.12rem;color:#e6e6e6}
+.goal-head{font-family:var(--head);font-weight:700;margin-bottom:16px;color:var(--muted);font-size:.95rem;grid-column:1/-1}
 .about-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;transition:.35s}
 .stat:hover{border-color:var(--red);transform:translateY(-4px)}
-.stat .num{font-family:var(--head);font-size:2.6rem;font-weight:900;color:var(--red);line-height:1}
-.stat:nth-child(even) .num{color:var(--green-soft)}
+.stat .num{font-family:var(--head);font-size:clamp(2rem,4vw,2.6rem);font-weight:900;color:var(--red);line-height:1.1}
+.stat:nth-child(odd) .num{color:var(--green-soft)}
 .stat .lbl{color:var(--muted);margin-top:10px;font-size:.98rem}
-.about-cards .stat:nth-child(2){transform:translateY(30px)}
-.about-cards .stat:nth-child(4){transform:translateY(30px)}
 
-/* ---------- why ---------- */
-.why{background:var(--ink)}
-.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+/* cards (why / partners) */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px}
 .why-card{padding:34px 30px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden;transition:.35s}
 .why-card::before{content:attr(data-n);position:absolute;right:18px;top:6px;font-family:var(--head);font-size:5rem;font-weight:900;color:rgba(255,255,255,.04)}
 .why-card:hover{transform:translateY(-6px);border-color:rgba(29,176,122,.5)}
-.why-card .ic{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:rgba(232,20,28,.12);color:var(--red);margin-bottom:20px}
-.why-card .ic svg{width:26px;height:26px}
+.ic{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:rgba(232,20,28,.12);color:var(--red);margin-bottom:20px;flex:0 0 auto}
+.ic svg{width:26px;height:26px}
 .why-card h3{font-size:1.3rem;margin-bottom:10px}
 .why-card p{color:var(--muted)}
 
-/* ---------- mission ---------- */
-.mission-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
-.m-card{padding:30px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(160deg,#17181b,#0f1012);transition:.35s;position:relative}
-.m-card:hover{border-color:var(--green)}
-.m-card:hover .ic{background:var(--green);color:#000}
-.m-card .ic{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(29,176,122,.5);color:var(--green-soft);margin-bottom:18px;transition:.35s}
-.m-card .ic svg{width:24px;height:24px}
-.m-card h3{font-size:1.22rem;margin-bottom:8px}
-.m-card p{color:var(--muted);font-size:.98rem}
+/* objectives tabs */
+.tabs{display:grid;grid-template-columns:300px 1fr;gap:30px;margin-top:56px;text-align:left}
+.tab-list{display:flex;flex-direction:column;gap:8px}
+.tab-btn{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:#ddd;font-size:1.02rem;font-weight:600;cursor:pointer;text-align:left;transition:.25s}
+.tab-btn .n{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#0e0f11;color:var(--muted);font-family:var(--head);font-size:.9rem;transition:.25s}
+.tab-btn:hover{border-color:#3a3c42}
+.tab-btn.on{background:linear-gradient(90deg,rgba(232,20,28,.18),var(--card));border-color:var(--red);color:#fff}
+.tab-btn.on .n{background:var(--red);color:#fff}
+.tab-panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:40px;position:relative;overflow:hidden;min-height:100%}
+.tab-panel::after{content:"";position:absolute;right:-60px;bottom:-60px;width:260px;height:260px;background:url(assets/logo.jpg) center/cover;opacity:.05;border-radius:50%}
+.tab-panel .code{color:var(--green-soft);font-weight:600;font-size:.9rem}
+.tab-panel h3{font-size:1.7rem;margin:4px 0 22px}
+.checks{list-style:none;display:grid;gap:12px}
+.checks li{display:flex;gap:14px;color:#d4d5d8}
+.checks li::before{content:"";flex:0 0 22px;height:22px;margin-top:4px;border-radius:50%;background:rgba(29,176,122,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232fd394' stroke-width='3'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat}
+.fade-in{animation:fadeIn .45s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}}
 
-/* ---------- letter (parchment) ---------- */
-.letter{background:var(--ink)}
-.parchment{max-width:880px;margin:50px auto 0;padding:clamp(30px,6vw,70px);border-radius:6px;color:var(--paper-ink);font-family:var(--serif);font-size:1.15rem;line-height:2;position:relative;
-  background:
-   radial-gradient(circle at 20% 15%,rgba(255,255,255,.35),transparent 40%),
-   radial-gradient(circle at 85% 80%,rgba(120,70,10,.25),transparent 45%),
-   linear-gradient(135deg,#e4c48a,#cfa55f 55%,#d9b77c);
+/* vision */
+.vision .container{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.vis-list{display:grid;gap:14px;margin-top:30px}
+.vis-item{display:flex;gap:18px;align-items:center;padding:18px 22px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:.3s}
+.vis-item:hover{border-color:var(--green);transform:translateX(6px)}
+.vis-item .ic{width:44px;height:44px;margin:0;background:rgba(29,176,122,.12);color:var(--green-soft);border-radius:12px}
+.vis-item .ic svg{width:22px;height:22px}
+.goals{display:grid;gap:22px}
+.goal-card{border-radius:22px;padding:32px;border:1px solid var(--line);background:var(--card)}
+.goal-card.y5{background:linear-gradient(150deg,rgba(29,176,122,.14),var(--card) 60%)}
+.goal-card.y10{background:linear-gradient(150deg,rgba(232,20,28,.14),var(--card) 60%)}
+.goal-card .yr{display:inline-block;font-family:var(--head);font-weight:900;font-size:1.2rem;padding:4px 16px;border-radius:999px;margin-bottom:16px}
+.goal-card.y5 .yr{background:var(--green);color:#000}
+.goal-card.y10 .yr{background:var(--red);color:#fff}
+
+/* letter parchment */
+.parchment{max-width:880px;margin:50px auto 0;padding:clamp(30px,6vw,70px);border-radius:6px;color:var(--paper-ink);font-family:var(--serif);font-size:1.15rem;line-height:2;position:relative;text-align:left;
+  background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.35),transparent 40%),radial-gradient(circle at 85% 80%,rgba(120,70,10,.25),transparent 45%),linear-gradient(135deg,#e4c48a,#cfa55f 55%,#d9b77c);
   box-shadow:0 30px 80px -20px rgba(0,0,0,.8),inset 0 0 80px rgba(100,60,10,.35)}
 .parchment::after{content:"";position:absolute;inset:14px;border:1px solid rgba(58,42,18,.25);border-radius:4px;pointer-events:none}
 .parchment p{margin-bottom:18px;text-align:justify}
@@ -158,29 +178,93 @@ h2.title .r{color:var(--red)}
 .parchment .q{text-align:center;font-size:1.35rem;color:#7a0b0f;margin:30px 0}
 .parchment .sign{text-align:center;margin-top:30px;font-size:1.25rem}
 .parchment .sign b{display:block;color:#7a0b0f;font-size:1.5rem}
-.parchment .seal{position:absolute;right:-24px;bottom:-24px;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff3b42,#9e0a10);display:grid;place-items:center;color:#fff;font-family:var(--head);font-weight:900;font-size:1.05rem;box-shadow:0 10px 25px rgba(0,0,0,.5);transform:rotate(-12deg);border:3px dashed rgba(255,255,255,.35)}
+.seal{position:absolute;right:-24px;bottom:-24px;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff3b42,#9e0a10);display:grid;place-items:center;color:#fff;font-family:var(--head);font-weight:900;font-size:1.05rem;box-shadow:0 10px 25px rgba(0,0,0,.5);transform:rotate(-12deg);border:3px dashed rgba(255,255,255,.35)}
 
-/* ---------- roadmap ---------- */
-.timeline{position:relative;max-width:900px;margin:60px auto 0}
+/* membership */
+.elig{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:50px;text-align:left}
+.elig div{padding:22px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:.98rem;color:#d4d5d8;position:relative}
+.elig div b{display:block;font-family:var(--head);color:var(--green-soft);font-size:1.6rem;line-height:1;margin-bottom:10px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;text-align:left;align-items:stretch}
+.plan{border-radius:24px;padding:36px 32px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;transition:.35s;position:relative}
+.plan:hover{transform:translateY(-6px)}
+.plan.feat{border:2px solid var(--red);background:linear-gradient(170deg,rgba(232,20,28,.12),var(--card) 55%)}
+.plan .ribbon{position:absolute;top:-14px;left:32px;background:var(--red);color:#fff;font-size:.82rem;font-weight:600;padding:3px 14px;border-radius:999px}
+.plan h3{font-size:1.35rem}
+.plan .price{font-family:var(--head);font-size:2.6rem;font-weight:900;margin:14px 0 2px;color:#fff}
+.plan .price small{font-size:1rem;color:var(--muted);font-weight:500}
+.plan .sub{color:var(--muted);font-size:.92rem;margin-bottom:22px}
+.plan .checks{margin-bottom:28px;flex:1}
+.plan .btn{justify-content:center}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:60px;counter-reset:s;text-align:center}
+.step{position:relative;padding:0 14px}
+.step::before{counter-increment:s;content:counter(s,bengali);display:grid;place-items:center;width:58px;height:58px;margin:0 auto 16px;border-radius:50%;background:var(--black);border:2px solid var(--green);font-family:var(--head);font-weight:800;font-size:1.3rem;color:var(--green-soft);position:relative;z-index:1}
+.step:not(:last-child)::after{content:"";position:absolute;top:29px;left:50%;width:100%;height:2px;background:repeating-linear-gradient(90deg,var(--green) 0 8px,transparent 8px 16px)}
+.step h4{font-size:1.05rem;margin-bottom:6px}
+.step p{color:var(--muted);font-size:.93rem}
+
+/* structure / org chart */
+.org{margin-top:60px;display:flex;flex-direction:column;align-items:center;gap:0}
+.org-row{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;position:relative;padding:28px 0}
+.org-row+.org-row::before{content:"";position:absolute;top:0;left:50%;width:2px;height:28px;background:var(--line)}
+.node{width:190px;padding:22px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:center;cursor:pointer;transition:.3s;position:relative}
+.node:hover,.node.on{border-color:var(--green);transform:translateY(-4px)}
+.node.top{width:230px;border-color:var(--red);background:linear-gradient(170deg,rgba(232,20,28,.16),var(--card))}
+.avatar{width:76px;height:76px;margin:0 auto 12px;border-radius:50%;padding:3px;background:conic-gradient(var(--red),var(--green),var(--red))}
+.avatar div{width:100%;height:100%;border-radius:50%;background:#1c1d21 center/cover;display:grid;place-items:center;font-family:var(--head);font-size:1.5rem;font-weight:800;color:#666;border:3px solid var(--card)}
+.node .role{font-family:var(--head);font-weight:800;color:#fff;font-size:1.05rem}
+.node .nm{color:var(--muted);font-size:.9rem}
+.node .more{font-size:.78rem;color:var(--green-soft);margin-top:6px}
+.duties{max-width:860px;margin:20px auto 0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px;text-align:left;display:none}
+.duties.show{display:block}
+.duties h3{font-size:1.35rem;margin-bottom:18px}
+.duties h3 span{color:var(--red)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px;text-align:left}
+.fact{padding:28px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.fact h4{font-size:1.15rem;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.fact h4::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--red)}
+.fact .checks li{font-size:.96rem}
+
+/* principles */
+.prin{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:56px;text-align:left}
+.prin-box{border-radius:24px;padding:36px;border:1px solid var(--line);background:var(--card)}
+.prin-box.do{border-top:4px solid var(--green)}
+.prin-box.dont{border-top:4px solid var(--red)}
+.prin-box h3{font-size:1.4rem;margin-bottom:6px}
+.prin-box > p{color:var(--muted);margin-bottom:22px;font-size:.96rem}
+.xlist{list-style:none;display:grid;gap:12px}
+.xlist li{display:flex;gap:14px;color:#d4d5d8}
+.xlist li::before{content:"✕";flex:0 0 22px;height:22px;margin-top:4px;border-radius:50%;background:rgba(232,20,28,.15);color:var(--red);display:grid;place-items:center;font-size:.7rem;font-weight:700}
+.trust{margin-top:26px;padding:30px 34px;border-radius:24px;background:linear-gradient(90deg,rgba(29,176,122,.12),rgba(232,20,28,.08));border:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;text-align:left}
+.trust .ic{margin:0;width:64px;height:64px;background:rgba(29,176,122,.15);color:var(--green-soft)}
+.trust .chips-static{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.trust .chips-static span{padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.06);font-size:.88rem;color:#ddd}
+
+/* partners */
+.p-card{padding:30px 26px;border-radius:20px;background:var(--card);border:1px solid var(--line);text-align:left;transition:.35s}
+.p-card:hover{border-color:var(--green);transform:translateY(-5px)}
+.p-card .ic{background:rgba(29,176,122,.12);color:var(--green-soft)}
+.p-card h3{font-size:1.15rem;margin-bottom:12px}
+.p-card ul{list-style:none;color:var(--muted);font-size:.94rem}
+.p-card li{padding:4px 0;border-bottom:1px dashed var(--line)}
+.p-card li:last-child{border:0}
+
+/* roadmap */
+.timeline{position:relative;max-width:900px;margin:60px auto 0;text-align:left}
 .timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(var(--red),var(--green));transform:translateX(-50%)}
 .t-item{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;margin-bottom:40px}
-.t-item .dot{width:22px;height:22px;border-radius:50%;background:var(--black);border:3px solid var(--red);justify-self:center;z-index:1}
+.t-item .dot{width:22px;height:22px;border-radius:50%;background:var(--black);border:3px solid var(--red);justify-self:center;z-index:1;grid-column:2;grid-row:1}
 .t-item.done .dot{background:var(--green);border-color:var(--green)}
-.t-item.now .dot{border-color:var(--green);box-shadow:0 0 0 6px rgba(29,176,122,.2);animation:pulse 2s infinite}
-.t-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px}
+.t-item.now .dot{border-color:var(--green);animation:pulse 2s infinite}
+.t-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;grid-row:1}
 .t-box .phase{font-size:.85rem;font-weight:600;color:var(--green-soft);margin-bottom:4px}
 .t-box h3{font-size:1.2rem;margin-bottom:6px}
 .t-box p{color:var(--muted);font-size:.97rem}
 .t-item:nth-child(odd) .t-box{grid-column:1;text-align:right}
-.t-item:nth-child(odd) .dot{grid-column:2;grid-row:1}
 .t-item:nth-child(even) .t-box{grid-column:3}
-.t-item:nth-child(even) .dot{grid-column:2;grid-row:1}
-.badge{display:inline-block;font-size:.75rem;padding:2px 10px;border-radius:999px;background:rgba(29,176,122,.15);color:var(--green-soft);margin-left:6px;vertical-align:middle}
+.badge{display:inline-block;font-size:.75rem;padding:2px 10px;border-radius:999px;background:rgba(29,176,122,.15);color:var(--green-soft);margin:0 6px;vertical-align:middle}
 
-/* ---------- activities / gallery ---------- */
-.events{background:var(--ink)}
-.ev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
-.ev{border-radius:var(--radius);overflow:hidden;background:var(--card);border:1px solid var(--line);transition:.35s;display:flex;flex-direction:column}
+/* events */
+.ev{border-radius:var(--radius);overflow:hidden;background:var(--card);border:1px solid var(--line);transition:.35s;display:flex;flex-direction:column;text-align:left}
 .ev:hover{transform:translateY(-6px);border-color:var(--red)}
 .ev .img{aspect-ratio:16/10;background:#1c1d21 center/cover;position:relative;display:grid;place-items:center}
 .ev .img.ph{background:repeating-linear-gradient(45deg,#18191c 0 14px,#1c1d21 14px 28px)}
@@ -190,22 +274,45 @@ h2.title .r{color:var(--red)}
 .ev h3{font-size:1.15rem;margin-bottom:6px}
 .ev p{color:var(--muted);font-size:.96rem}
 
-/* ---------- team ---------- */
-.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px}
-.member{text-align:center;padding:30px 20px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);transition:.35s}
-.member:hover{border-color:var(--green);transform:translateY(-4px)}
-.avatar{width:110px;height:110px;margin:0 auto 18px;border-radius:50%;padding:3px;background:conic-gradient(var(--red),var(--green),var(--red))}
-.avatar div{width:100%;height:100%;border-radius:50%;background:#1c1d21 center/cover;display:grid;place-items:center;font-family:var(--head);font-size:2.2rem;font-weight:800;color:#555;border:3px solid var(--card)}
-.member h3{font-size:1.1rem}
-.member .role{color:var(--green-soft);font-size:.92rem}
-.member .inst{color:var(--muted);font-size:.88rem;margin-top:4px}
+/* constitution */
+.const-wrap{display:grid;grid-template-columns:1fr 340px;gap:34px;margin-top:56px;text-align:left;align-items:start}
+.acc{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:12px;overflow:hidden}
+.acc > button{width:100%;background:none;border:0;color:#fff;font-family:var(--head);font-size:1.08rem;font-weight:700;text-align:left;padding:20px 24px;display:flex;align-items:center;gap:16px;cursor:pointer}
+.acc > button .an{flex:0 0 auto;font-size:.8rem;font-weight:600;color:var(--green-soft);background:rgba(29,176,122,.1);padding:3px 10px;border-radius:8px}
+.acc > button .t{flex:1}
+.acc > button .pm{flex:0 0 30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.3s;color:var(--green-soft)}
+.acc.open > button .pm{transform:rotate(45deg);background:var(--red);border-color:var(--red);color:#fff}
+.acc .ans{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.acc .inner{padding:0 24px 24px;color:#cfd0d3}
+.acc h4{font-size:1rem;color:#fff;margin:18px 0 8px}
+.acc h4 .c{color:var(--green-soft);margin-right:6px}
+.acc .inner p{margin-bottom:8px;font-size:.97rem}
+.acc .inner ul{padding-left:20px;font-size:.96rem}
+.acc .inner li{margin-bottom:4px}
+.acc .inner li::marker{color:var(--red)}
+.side{position:sticky;top:100px}
+.side-card{border-radius:20px;background:var(--card);border:1px solid var(--line);padding:24px}
+.side-card h4{margin-bottom:6px}
+.side-card p{color:var(--muted);font-size:.92rem;margin-bottom:16px}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.thumbs button{border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;padding:0;background:#000;aspect-ratio:3/4;transition:.25s}
+.thumbs button:hover{border-color:var(--green);transform:scale(1.05)}
+.thumbs img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.closing{margin-top:22px;border-radius:20px;padding:26px;background:linear-gradient(160deg,rgba(232,20,28,.15),var(--card));border:1px solid var(--line);font-family:var(--serif);font-size:1.08rem;line-height:1.9}
+.closing b{color:var(--red);font-family:var(--head)}
 
-/* ---------- join ---------- */
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:100;display:none;align-items:center;justify-content:center;padding:60px 70px}
+.lb.show{display:flex}
+.lb img{max-height:100%;max-width:100%;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.8)}
+.lb button{position:absolute;background:rgba(255,255,255,.1);border:0;color:#fff;width:48px;height:48px;border-radius:50%;cursor:pointer;font-size:1.4rem;display:grid;place-items:center;transition:.2s}
+.lb button:hover{background:var(--red)}
+.lb .x{top:16px;right:16px}.lb .pv{left:14px;top:50%;transform:translateY(-50%)}.lb .nx{right:14px;top:50%;transform:translateY(-50%)}
+.lb .cnt{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#ccc;font-size:.95rem}
+
+/* join */
 .join{background:linear-gradient(180deg,var(--black),#120405)}
 .join .container{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
-.join-info .perks{list-style:none;margin-top:28px}
-.join-info .perks li{display:flex;gap:14px;margin-bottom:16px;color:#d6d6d6}
-.join-info .perks li::before{content:"✓";flex:0 0 28px;height:28px;border-radius:50%;background:rgba(29,176,122,.15);color:var(--green-soft);display:grid;place-items:center;font-weight:700}
 form.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px;box-shadow:0 30px 80px -30px rgba(232,20,28,.35)}
 .field{margin-bottom:18px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -214,25 +321,28 @@ input,select,textarea{width:100%;padding:13px 16px;border-radius:12px;background
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(29,176,122,.15)}
 textarea{min-height:100px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips input{display:none}
+.chips input{position:absolute;opacity:0;pointer-events:none}
 .chips label{margin:0;padding:8px 16px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-size:.92rem;color:#ccc;transition:.2s}
 .chips input:checked+label{background:var(--green);border-color:var(--green);color:#000;font-weight:600}
+.chips input:focus-visible+label{outline:2px solid var(--green-soft)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--muted)}
+.agree input{width:18px;height:18px;margin-top:5px;accent-color:var(--green);flex:0 0 auto}
 .form-note{font-size:.85rem;color:var(--muted);margin-top:14px}
 form .btn{width:100%;justify-content:center;margin-top:6px}
 
-/* ---------- faq ---------- */
-.faq-list{max-width:820px;margin:50px auto 0}
+/* faq */
+.faq-list{max-width:820px;margin:50px auto 0;text-align:left}
 .faq-item{border-bottom:1px solid var(--line)}
 .faq-item button{width:100%;background:none;border:0;color:#fff;font-family:var(--head);font-size:1.12rem;font-weight:700;text-align:left;padding:24px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;cursor:pointer}
-.faq-item button .pm{flex:0 0 32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.3s;color:var(--green-soft)}
-.faq-item.open button .pm{transform:rotate(45deg);background:var(--red);border-color:var(--red);color:#fff}
+.faq-item .pm{flex:0 0 32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.3s;color:var(--green-soft)}
+.faq-item.open .pm{transform:rotate(45deg);background:var(--red);border-color:var(--red);color:#fff}
 .faq-item .ans{max-height:0;overflow:hidden;transition:max-height .4s ease;color:var(--muted)}
 .faq-item .ans p{padding-bottom:22px}
 
-/* ---------- footer ---------- */
+/* footer */
 footer{background:#050505;border-top:1px solid var(--line);padding:70px 0 30px}
 .f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
-footer h4{font-family:var(--head);margin-bottom:16px;font-size:1.05rem}
+footer h4{margin-bottom:16px;font-size:1.05rem}
 footer ul{list-style:none}
 footer ul li{margin-bottom:8px;color:var(--muted)}
 footer ul a:hover{color:var(--green-soft)}
@@ -243,49 +353,174 @@ footer ul a:hover{color:var(--green-soft)}
 .zindabad{text-align:center;font-family:var(--head);font-weight:900;font-size:clamp(1.6rem,4vw,2.6rem);margin:60px 0 26px;background:linear-gradient(90deg,var(--red),#fff,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
 .copy{text-align:center;color:#666;font-size:.88rem;border-top:1px solid var(--line);padding-top:24px}
 
-/* ---------- misc ---------- */
+/* misc */
 .to-top{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;border:0;cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:.3s;z-index:40;box-shadow:0 10px 25px rgba(232,20,28,.4)}
 .to-top.show{opacity:1;pointer-events:auto}
 .progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--red),var(--green));z-index:60;width:0}
-.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,120px);background:var(--green);color:#000;font-weight:600;padding:14px 24px;border-radius:12px;z-index:70;transition:.4s;max-width:90%}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,140px);background:var(--green);color:#000;font-weight:600;padding:14px 24px;border-radius:12px;z-index:110;transition:.4s;max-width:90%;text-align:center}
 .toast.show{transform:translate(-50%,0)}
 .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
 
-/* ---------- responsive ---------- */
-@media (max-width:980px){
-  .hero .container,.about .container,.join .container{grid-template-columns:1fr}
-  .hero{text-align:center}.hero p.desc{margin-inline:auto}.hero .actions{justify-content:center}
-  .hero-visual{max-width:340px;order:-1}
-  .why-grid,.mission-grid,.ev-grid{grid-template-columns:1fr 1fr}
-  .team-grid{grid-template-columns:1fr 1fr}
-  .f-grid{grid-template-columns:1fr 1fr}
-  .nav ul{position:fixed;inset:0 0 0 auto;width:min(320px,85%);flex-direction:column;align-items:stretch;background:#0d0d0f;padding:90px 24px;transform:translateX(100%);transition:.35s;border-left:1px solid var(--line)}
+/* responsive */
+@media (max-width:1100px){
+  .nav ul{position:fixed;inset:0 0 0 auto;width:min(320px,85%);flex-direction:column;align-items:stretch;background:#0d0d0f;padding:90px 24px;transform:translateX(100%);transition:.35s;border-left:1px solid var(--line);overflow-y:auto}
   .nav ul.open{transform:none}
   .nav ul a{display:block;padding:12px 16px}
   .nav .cta{margin:10px 0 0;text-align:center}
   .burger{display:block;z-index:60}
 }
+@media (max-width:980px){
+  .hero .container,.about .container,.join .container,.vision .container,.const-wrap{grid-template-columns:1fr}
+  .hero{text-align:center}.hero p.desc{margin-inline:auto}.hero .actions{justify-content:center}
+  .hero-visual{max-width:340px;order:-1}
+  .grid3,.plans,.facts{grid-template-columns:1fr 1fr}
+  .grid4{grid-template-columns:1fr 1fr}
+  .elig{grid-template-columns:1fr 1fr}
+  .tabs{grid-template-columns:1fr}
+  .tab-list{flex-direction:row;overflow-x:auto;padding-bottom:6px}
+  .tab-btn{flex:0 0 auto}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .side{position:static}
+  .thumbs{grid-template-columns:repeat(8,1fr)}
+}
 @media (max-width:640px){
   section{padding:80px 0}
-  .why-grid,.mission-grid,.ev-grid,.row2{grid-template-columns:1fr}
+  .grid3,.grid4,.plans,.facts,.row2,.prin,.elig{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr;row-gap:34px}
+  .step:nth-child(2)::after{display:none}
   .f-grid{grid-template-columns:1fr}
   .timeline::before{left:11px}
   .t-item{grid-template-columns:22px 1fr;gap:18px}
-  .t-item .dot{grid-column:1!important;grid-row:1}
+  .t-item .dot{grid-column:1}
   .t-item .t-box{grid-column:2!important;text-align:left!important}
-  .about-cards .stat:nth-child(2),.about-cards .stat:nth-child(4){transform:none}
-  .parchment .seal{right:10px;bottom:-30px;width:76px;height:76px;font-size:.9rem}
-  form.card{padding:24px}
+  .seal{right:10px;bottom:-30px;width:76px;height:76px;font-size:.9rem}
+  form.card,.tab-panel,.prin-box,.duties{padding:24px}
+  .node{width:calc(50% - 12px)}
+  .node.top{width:80%}
+  .thumbs{grid-template-columns:repeat(4,1fr)}
+  .trust{grid-template-columns:1fr}
+  .lb{padding:60px 10px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
 }
 </style>
+
+<!-- ============ PREMIUM LAYER ============ -->
+<style>
+:root{--gold:#d4b26a;--gold-2:#f3dfa6;--ease:cubic-bezier(.22,1,.36,1)}
+::selection{background:var(--red);color:#fff}
+html,body{overflow-x:clip}
+/* hero fits exactly one screen, moving strip pinned to its bottom */
+.hero{min-height:100vh;min-height:100svh;padding:clamp(76px,12vh,120px) 0 clamp(105px,16vh,135px)}
+.hero .marquee{position:absolute;left:-20px;right:-20px;bottom:clamp(10px,3vh,26px);margin:0}
+.scroll-hint{display:none}
+@media (min-width:981px){
+  .hero .container{gap:clamp(30px,5vw,60px)}
+  .hero h1{font-size:min(8.5rem,11vw,15vh)}
+  .pill{margin-bottom:clamp(10px,2.5vh,26px)}
+  .hero .tag{font-size:min(1.9rem,2.6vw,4.2vh);margin:clamp(2px,1vh,8px) 0 clamp(8px,2vh,22px)}
+  .hero p.desc{font-size:clamp(.95rem,2.3vh,1.12rem);margin-bottom:clamp(14px,3.5vh,34px);max-width:600px}
+  .hero .btn{padding:clamp(10px,1.6vh,14px) 28px}
+  .hero-visual{max-width:min(460px,58vh)}
+}
+@media (max-width:980px){.hero .marquee{bottom:0}}
+html{scrollbar-width:thin;scrollbar-color:#3a2f1c #070707}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:#070707}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--red),var(--gold));border-radius:9px}
+body{background:radial-gradient(1200px 800px at 50% -10%,#16120c 0%,transparent 60%),#080808}
+/* film grain */
+body::after{content:"";position:fixed;inset:-50%;z-index:200;pointer-events:none;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+/* typography polish */
+h2.title{letter-spacing:-.3px}
+h2.title .r,.hero h1{background:linear-gradient(100deg,#ff2b33 0%,#e8141c 40%,#ff6a6f 55%,#e8141c 70%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite}
+@keyframes sheen{to{background-position:-200% center}}
+.hero h1{filter:drop-shadow(0 18px 50px rgba(232,20,28,.35));text-shadow:none}
+.eyebrow{color:var(--gold);letter-spacing:1.5px;font-size:.88rem;text-transform:uppercase}
+.eyebrow::before,.center .eyebrow::after{background:linear-gradient(90deg,transparent,var(--gold));width:40px;height:1px}
+.center .eyebrow::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.lead{color:#9c9ea4}
+.alt{background:linear-gradient(180deg,#0d0d0f,#0b0b0c)}
+.alt::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(900px,80%);height:1px;background:linear-gradient(90deg,transparent,rgba(212,178,106,.45),transparent)}
+
+/* glass cards */
+.why-card,.stat,.plan,.p-card,.fact,.ev,.node,.goal-card,.prin-box,.vis-item,.tab-panel,.tab-btn,.acc,.side-card,form.card,.elig div,.duties,.t-box,.m-card{
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  border-color:rgba(255,255,255,.075);backdrop-filter:blur(6px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 20px 50px -30px rgba(0,0,0,.9);
+  transition:transform .6s var(--ease),border-color .4s,box-shadow .4s}
+.goal-card.y5{background:linear-gradient(150deg,rgba(29,176,122,.16),rgba(255,255,255,.02) 60%)}
+.goal-card.y10{background:linear-gradient(150deg,rgba(232,20,28,.16),rgba(255,255,255,.02) 60%)}
+.plan.feat{background:linear-gradient(170deg,rgba(232,20,28,.16),rgba(255,255,255,.02) 55%);border-color:rgba(232,20,28,.7)}
+.node.top{background:linear-gradient(170deg,rgba(232,20,28,.18),rgba(255,255,255,.02))}
+.tab-btn.on{background:linear-gradient(90deg,rgba(232,20,28,.2),rgba(255,255,255,.02))}
+.why-card:hover,.stat:hover,.plan:hover,.p-card:hover,.ev:hover,.node:hover,.m-card:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 70px -30px rgba(212,178,106,.25)}
+/* cursor spotlight border */
+.spot{position:relative}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(243,223,166,.75),rgba(212,178,106,.15) 30%,transparent 55%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.spot:hover::after{opacity:1}
+.stat .num{background:linear-gradient(180deg,#fff,var(--gold-2) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.ic{box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+
+/* buttons */
+.btn{position:relative;overflow:hidden;transition:transform .5s var(--ease),box-shadow .3s,background .3s,border-color .3s,color .3s}
+.btn-red{background:linear-gradient(180deg,#ff2a32,#c40d14);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 34px -12px rgba(232,20,28,.75)}
+.btn-red::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .8s var(--ease)}
+.btn-red:hover::after{left:130%}
+.btn-ghost{border:1px solid rgba(212,178,106,.45);color:var(--gold-2);background:rgba(212,178,106,.04)}
+.btn-ghost:hover{border-color:var(--gold);color:#fff;background:rgba(212,178,106,.12)}
+.nav.scrolled{background:rgba(8,8,8,.72);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid rgba(212,178,106,.18)}
+.nav ul a.active{color:var(--gold-2)}
+
+/* hero extras */
+.aurora{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;pointer-events:none}
+.aurora.a1{width:520px;height:520px;background:#e8141c;top:-120px;left:-160px;animation:drift 18s ease-in-out infinite}
+.aurora.a2{width:460px;height:460px;background:#1db07a;bottom:-160px;right:-120px;opacity:.3;animation:drift 22s ease-in-out infinite reverse}
+.aurora.a3{width:300px;height:300px;background:var(--gold);top:40%;left:45%;opacity:.12;animation:drift 26s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(80px,60px) scale(1.15)}}
+.bg-word{position:absolute;left:50%;bottom:-4vw;transform:translateX(-50%);font-family:var(--head);font-weight:900;font-size:26vw;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(212,178,106,.09);white-space:nowrap;pointer-events:none;user-select:none}
+.logo-wrap{box-shadow:0 50px 100px -30px rgba(0,0,0,.95),0 0 0 1px rgba(212,178,106,.25),0 0 80px -10px rgba(232,20,28,.25)}
+.hero-visual .ring{border-color:rgba(212,178,106,.22)}
+.pill{border-color:rgba(212,178,106,.3);background:rgba(212,178,106,.06);backdrop-filter:blur(8px)}
+.marquee{background:linear-gradient(90deg,#9e0a10,#e8141c 30%,#e8141c 70%,#9e0a10);box-shadow:0 20px 50px -20px rgba(232,20,28,.5)}
+.marquee .track span::after{color:var(--gold-2)}
+
+/* preloader */
+.loader{position:fixed;inset:0;z-index:300;background:#060606;display:grid;place-items:center;transition:opacity .8s var(--ease),visibility .8s}
+.loader.done{opacity:0;visibility:hidden}
+.loader .lg{width:110px;height:110px;border-radius:26px;overflow:hidden;box-shadow:0 0 0 1px rgba(212,178,106,.3),0 0 60px rgba(232,20,28,.35);animation:lpulse 1.6s ease-in-out infinite}
+.loader .lg img{width:100%;height:100%;object-fit:cover}
+.loader .bar{width:160px;height:1px;background:rgba(255,255,255,.08);margin:28px auto 0;overflow:hidden}
+.loader .bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:lbar 1.1s ease-in-out infinite}
+.loader p{text-align:center;margin-top:14px;font-family:var(--head);color:var(--gold);letter-spacing:2px;font-size:.85rem}
+@keyframes lpulse{50%{transform:scale(1.06)}}
+@keyframes lbar{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+
+/* custom cursor (desktop) */
+.cur,.cur-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:250;border-radius:50%;transform:translate(-50%,-50%);display:none}
+.cur{width:6px;height:6px;background:var(--gold-2)}
+.cur-ring{width:36px;height:36px;border:1px solid rgba(212,178,106,.55);transition:width .3s var(--ease),height .3s var(--ease),background .3s}
+.cur-ring.hov{width:62px;height:62px;background:rgba(212,178,106,.08)}
+@media (pointer:fine){.cur,.cur-ring{display:block}}
+
+.reveal{transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.zindabad{background:linear-gradient(90deg,var(--red),var(--gold-2),var(--green));-webkit-background-clip:text;background-clip:text}
+footer{background:linear-gradient(180deg,#060606,#030303);border-top:1px solid rgba(212,178,106,.15)}
+@media (prefers-reduced-motion:reduce){body::after{animation:none}.cur,.cur-ring{display:none}}
+</style>
 </head>
 <body>
 
+<div class="loader" id="loader"><div><div class="lg"><img src="assets/logo.jpg" alt=""></div><div class="bar"><i></i></div><p>সম্ভাবনার নতুন দিগন্ত</p></div></div>
+<div class="cur" id="cur"></div><div class="cur-ring" id="curRing"></div>
 <div class="progress" id="progress"></div>
 
 <!-- ================= NAV ================= -->
@@ -295,11 +530,12 @@ footer ul a:hover{color:var(--green-soft)}
     <button class="burger" id="burger" aria-label="মেনু"><span></span><span></span><span></span></button>
     <ul id="menu">
       <li><a href="#about">পরিচিতি</a></li>
-      <li><a href="#mission">লক্ষ্য</a></li>
-      <li><a href="#letter">আমাদের আহবান</a></li>
-      <li><a href="#roadmap">পথনকশা</a></li>
+      <li><a href="#objectives">উদ্দেশ্য</a></li>
+      <li><a href="#vision">দৃষ্টিভঙ্গি</a></li>
+      <li><a href="#membership">সদস্যপদ</a></li>
+      <li><a href="#structure">কাঠামো</a></li>
       <li><a href="#events">কার্যক্রম</a></li>
-      <li><a href="#team">টিম</a></li>
+      <li><a href="#constitution">গঠনতন্ত্র</a></li>
       <li><a href="#join" class="cta">যুক্ত হোন</a></li>
     </ul>
   </div>
@@ -307,91 +543,108 @@ footer ul a:hover{color:var(--green-soft)}
 
 <!-- ================= HERO ================= -->
 <section class="hero" id="home">
+  <div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>
   <div class="grid-bg"></div>
+  <div class="bg-word" aria-hidden="true">আহবান</div>
   <div class="container">
     <div class="reveal">
       <div class="pill"><span class="dot"></span>ঠাকুরগাঁও • মেধাভিত্তিক শিক্ষার্থী প্ল্যাটফর্ম</div>
       <h1>আহবান</h1>
       <div class="tag">সম্ভাবনার নতুন দিগন্ত — <span class="typed" id="typed"></span></div>
-      <p class="desc">ঠাকুরগাঁওয়ের মেধাবী শিক্ষার্থীদের নিয়ে গড়ে ওঠা একটি প্ল্যাটফর্ম। মেধা, সচেতনতা ও স্মার্ট নেতৃত্বের মাধ্যমে বাংলাদেশি জাতীয়তাবাদের আদর্শকে এগিয়ে নেওয়াই আমাদের অঙ্গীকার।</p>
+      <p class="desc">আহবান একটি ডাক — কর্মের ডাক, সেবার ডাক। শিক্ষা, সংস্কৃতি, যুব ক্ষমতায়ন ও সামাজিক সচেতনতার মাধ্যমে ঠাকুরগাঁওকে অন্তর্ভুক্তিমূলক, টেকসই ও মর্যাদাপূর্ণ উন্নয়নের মডেলে রূপান্তরের অঙ্গীকার।</p>
       <div class="actions">
-        <a href="#join" class="btn btn-red">আমাদের সাথে যুক্ত হোন
+        <a href="#join" class="btn btn-red">আহবানে সাড়া দিন
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
-        <a href="#about" class="btn btn-ghost">আরও জানুন</a>
+        <a href="#constitution" class="btn btn-ghost">গঠনতন্ত্র পড়ুন</a>
       </div>
     </div>
     <div class="hero-visual reveal" id="heroVisual">
-      <div class="ring"></div><div class="ring"></div>
+      <div class="ring"></div><div class="ring r2"></div>
       <div class="logo-wrap"><img src="assets/logo.jpg" alt="আহবান — সম্ভাবনার নতুন দিগন্ত"></div>
     </div>
   </div>
-  <a href="#about" class="scroll-hint"><span class="mouse"></span>স্ক্রল করুন</a>
-</section>
-
-<div class="marquee" aria-hidden="true">
-  <div class="track">
-    <span>মেধা</span><span>সচেতনতা</span><span>নেতৃত্ব</span><span>ঐক্য</span><span>দেশপ্রেম</span><span>স্মার্ট ক্যাম্পেইন</span><span>বাংলাদেশ জিন্দাবাদ</span>
-    <span>মেধা</span><span>সচেতনতা</span><span>নেতৃত্ব</span><span>ঐক্য</span><span>দেশপ্রেম</span><span>স্মার্ট ক্যাম্পেইন</span><span>বাংলাদেশ জিন্দাবাদ</span>
+  <div class="marquee" aria-hidden="true">
+    <div class="track" id="marquee"></div>
   </div>
-</div>
+</section>
 
 <!-- ================= ABOUT ================= -->
 <section class="about" id="about">
   <div class="container">
     <div class="about-text reveal">
       <div class="eyebrow">আমরা কারা</div>
-      <h2 class="title">ঠাকুরগাঁওয়ের সন্তান, <span class="r">এক আদর্শে</span> ঐক্যবদ্ধ</h2>
-      <p>আমরা ঠাকুরগাঁওয়ের সন্তান এবং রাজনৈতিক মতাদর্শের দিক থেকে <strong>বাংলাদেশি জাতীয়তাবাদে বিশ্বাসী</strong>।</p>
-      <p>ঠাকুরগাঁও জেলা বিএনপির সম্মানিত সভাপতি <strong>মির্জা ফয়সল আমিন</strong>-এর পরামর্শ ও দিকনির্দেশনায়, জাতীয়তাবাদী আদর্শে বিশ্বাসী মেধাবী শিক্ষার্থীদের নিয়ে <strong>‘আহবান’</strong> পরিচালনার সিদ্ধান্ত নেওয়া হয়েছে।</p>
-      <div class="highlight">“কাঠামোগত দিক থেকে অরাজনৈতিক হলেও আহবান জাতীয়তাবাদী রাজনীতির জন্য যোগ্য নেতৃত্ব তৈরির পাইপলাইন হিসেবে কাজ করতে সক্ষম।”</div>
-      <p>যারা নিজেদের মেধাকে কাজে লাগিয়ে দেশ ও জাতির কল্যাণে ভূমিকা রাখতে চান — আহবান তাদেরই প্ল্যাটফর্ম।</p>
+      <h2 class="title">শুধু একটি সংগঠন নয় — <span class="r">একটি আন্দোলন</span></h2>
+      <p>আমরা ঠাকুরগাঁওয়ের সন্তান এবং রাজনৈতিক মতাদর্শের দিক থেকে <strong>বাংলাদেশি জাতীয়তাবাদে বিশ্বাসী</strong>। ঠাকুরগাঁও জেলা বিএনপির সম্মানিত সভাপতি <strong>মির্জা ফয়সল আমিন</strong>-এর পরামর্শ ও দিকনির্দেশনায় মেধাবী শিক্ষার্থীদের নিয়ে ‘আহবান’ পরিচালিত হচ্ছে।</p>
+      <div class="highlight">“আহবান বাংলাদেশের মহান স্বাধীনতা যুদ্ধের মূল্যবোধ এবং বাংলাদেশি জাতীয়তাবাদের নীতির উপর ভিত্তি করে ব্যাপক সামাজিক উন্নয়নের একটি আন্দোলনের প্রতীক।”</div>
+      <p>আহবানের সাফল্য শুধুমাত্র সম্পদের উপর নির্ভর করে না, বরং এর সদস্য ও নেতাদের <strong>নিষ্ঠা, সততা এবং ত্যাগের</strong> উপর নির্ভর করে। প্রতিটি স্বেচ্ছাসেবক, প্রতিটি অংশগ্রহণকারী, প্রতিটি সুবিধাভোগী এই যাত্রায় একটি উন্নত সমাজের অংশীদার।</p>
     </div>
-    <div class="about-cards reveal" id="stats"></div>
+    <div class="reveal">
+      <div class="about-cards" id="stats"><div class="goal-head">🎯 আগামী ৫ বছরের কৌশলগত লক্ষ্য</div></div>
+    </div>
   </div>
 </section>
 
 <!-- ================= WHY ================= -->
-<section class="why" id="why">
+<section class="alt" id="why">
   <div class="container center">
     <div class="eyebrow reveal">কেন আহবান</div>
     <h2 class="title reveal">ইচ্ছা আছে, কিন্তু <span class="r">সুযোগ</span> ছিল না</h2>
     <p class="lead reveal">আহবান তৈরি হয়েছে সেই শিক্ষার্থীদের জন্য, যারা দেশের জন্য কাজ করতে চান — কিন্তু নানা বাস্তবতায় সরাসরি যুক্ত হতে পারেননি।</p>
-    <div class="why-grid" style="text-align:left">
+    <div class="grid3 left">
       <div class="why-card reveal" data-n="০১">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
         <h3>জেলার বাইরে পড়াশোনা</h3>
-        <p>আমাদের অনেকেই পড়াশোনার কারণে ঠাকুরগাঁওয়ের বাইরে থাকি, ফলে নিয়মিত স্থানীয় রাজনীতিতে অংশ নেওয়া সম্ভব হয় না।</p>
+        <p>আমাদের অনেকেই পড়াশোনার কারণে ঠাকুরগাঁওয়ের বাইরে থাকি, ফলে নিয়মিত স্থানীয় কার্যক্রমে অংশ নেওয়া কঠিন হয়।</p>
       </div>
       <div class="why-card reveal" data-n="০২">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/></svg></div>
         <h3>সরাসরি যুক্ত হওয়ার বাধা</h3>
-        <p>ইচ্ছা থাকা সত্ত্বেও অনেকে সরাসরি রাজনীতিতে যুক্ত হতে পারছেন না — আহবান তাদের জন্য একটি নিরাপদ ও কার্যকর পরিসর।</p>
+        <p>ইচ্ছা থাকা সত্ত্বেও অনেকে সরাসরি রাজনীতিতে যুক্ত হতে পারছেন না — আহবান কাঠামোগতভাবে অরাজনৈতিক হলেও জাতীয়তাবাদী চেতনায় কাজের পরিসর।</p>
       </div>
       <div class="why-card reveal" data-n="০৩">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg></div>
         <h3>নতুন কাঠামোর প্রয়োজন</h3>
-        <p>প্রচলিত সাংগঠনিক কাঠামোর সীমাবদ্ধতা পেরিয়ে মেধাভিত্তিক, আধুনিক ও সংগঠিত একটি প্ল্যাটফর্মের প্রয়োজন ছিল।</p>
+        <p>গঠনতন্ত্র, নির্বাচিত কমিটি ও স্বচ্ছ আর্থিক ব্যবস্থাপনাসহ একটি মেধাভিত্তিক, আধুনিক ও জবাবদিহিমূলক প্ল্যাটফর্ম।</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= MISSION ================= -->
-<section id="mission">
+<!-- ================= OBJECTIVES ================= -->
+<section id="objectives">
   <div class="container center">
     <div class="eyebrow reveal">লক্ষ্য ও উদ্দেশ্য</div>
-    <h2 class="title reveal">যা আমরা <span class="r">করতে চাই</span></h2>
-    <p class="lead reveal">বাংলাদেশ জাতীয়তাবাদী দল — বিএনপিকে এগিয়ে নিতে কাজ করা এবং নিজেদের রাজনৈতিকভাবে সচেতন রাখা।</p>
-    <div class="mission-grid" style="text-align:left" id="missionGrid"></div>
+    <h2 class="title reveal">সাতটি ক্ষেত্রে <span class="r">আমাদের কাজ</span></h2>
+    <p class="lead reveal">গঠনতন্ত্রের অনুচ্ছেদ-২ অনুযায়ী আহবানের প্রধান উদ্দেশ্যসমূহ।</p>
+    <div class="tabs reveal">
+      <div class="tab-list" id="tabList" role="tablist"></div>
+      <div class="tab-panel" id="tabPanel" role="tabpanel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VISION ================= -->
+<section class="vision alt" id="vision">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow">দীর্ঘমেয়াদী দৃষ্টিভঙ্গি</div>
+      <h2 class="title">আহবান ঠাকুরগাঁও জেলাকে <span class="r">কল্পনা করে</span></h2>
+      <div class="vis-list" id="visList"></div>
+    </div>
+    <div class="goals reveal">
+      <div class="eyebrow">কৌশলগত লক্ষ্যসমূহ</div>
+      <div class="goal-card y5"><span class="yr">৫ বছরের মধ্যে</span><ul class="checks" id="goal5"></ul></div>
+      <div class="goal-card y10"><span class="yr">১০ বছরের মধ্যে</span><ul class="checks" id="goal10"></ul></div>
+    </div>
   </div>
 </section>
 
 <!-- ================= LETTER ================= -->
-<section class="letter" id="letter">
+<section id="letter">
   <div class="container center">
     <div class="eyebrow reveal">খোলা চিঠি</div>
     <h2 class="title reveal">আমাদের <span class="r">আহবান</span></h2>
-    <div class="parchment reveal" style="text-align:left">
+    <div class="parchment reveal">
       <p class="salam">আসসালামু আলাইকুম,</p>
       <p>আপনি, আমি, আমরা ঠাকুরগাঁওয়ের সন্তান এবং রাজনৈতিক মতাদর্শের দিক থেকে বাংলাদেশি জাতীয়তাবাদে বিশ্বাসী।</p>
       <p>আপনারা যারা নিজেদের মেধাকে কাজে লাগিয়ে বাংলাদেশি জাতীয়তাবাদকে এগিয়ে নিয়ে যেতে চান, তারাই এই সংগঠনে যুক্ত হয়ে পরিচালনায় সহায়তা করবেন।</p>
@@ -404,53 +657,128 @@ footer ul a:hover{color:var(--green-soft)}
   </div>
 </section>
 
+<!-- ================= MEMBERSHIP ================= -->
+<section class="alt" id="membership">
+  <div class="container center">
+    <div class="eyebrow reveal">সদস্যপদ</div>
+    <h2 class="title reveal">কারা <span class="r">সদস্য</span> হতে পারবেন</h2>
+    <p class="lead reveal">যেকোনো বাংলাদেশি নাগরিক যিনি —</p>
+    <div class="elig" id="elig"></div>
+
+    <h3 class="reveal" style="font-size:1.6rem;margin-top:80px">সদস্যপদের শ্রেণীবিভাগ ও ফি</h3>
+    <div class="plans" id="plans"></div>
+
+    <h3 class="reveal" style="font-size:1.6rem;margin-top:80px">আবেদন প্রক্রিয়া</h3>
+    <div class="steps reveal">
+      <div class="step"><h4>আবেদন ফর্ম জমা</h4><p>সংশ্লিষ্ট ব্যক্তিদের কাছে বা অনলাইনে আবেদন ফর্ম জমা দিন।</p></div>
+      <div class="step"><h4>প্রস্তাব ও সমর্থন</h4><p>একজন সদস্য প্রস্তাব করবেন এবং অন্যজন সমর্থন করবেন।</p></div>
+      <div class="step"><h4>কমিটির পর্যালোচনা</h4><p>কেন্দ্রীয় নির্বাহী কমিটি পর্যালোচনা করে চূড়ান্ত করবে।</p></div>
+      <div class="step"><h4>বার্ষিক নবায়ন</h4><p>সাধারণ সদস্যরা ফি পরিশোধের মাধ্যমে বার্ষিক নবায়ন করবেন।</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STRUCTURE ================= -->
+<section id="structure">
+  <div class="container center">
+    <div class="eyebrow reveal">সাংগঠনিক কাঠামো</div>
+    <h2 class="title reveal">৯ সদস্যের <span class="r">কার্যনির্বাহী কমিটি</span></h2>
+    <p class="lead reveal">আহবান প্রাথমিকভাবে একটি কেন্দ্রীয় কার্যনির্বাহী কমিটির মাধ্যমে কার্যক্রম শুরু করবে। যেকোনো পদে ক্লিক করে দায়িত্বসমূহ দেখুন।</p>
+    <div class="org reveal" id="org"></div>
+    <div class="duties" id="duties"></div>
+    <div class="facts" id="facts"></div>
+  </div>
+</section>
+
+<!-- ================= PRINCIPLES ================= -->
+<section class="alt" id="principles">
+  <div class="container center">
+    <div class="eyebrow reveal">আচরণবিধি ও স্বচ্ছতা</div>
+    <h2 class="title reveal">সততা, নিষ্ঠা ও <span class="r">স্বচ্ছতা</span></h2>
+    <p class="lead reveal">আহবানের প্রতিটি সদস্য ও পদাধিকারী যে মূল্যবোধ মেনে চলবেন।</p>
+    <div class="prin">
+      <div class="prin-box do reveal"><h3>সাধারণ নীতি</h3><p>সকল সদস্য এবং পদাধিকারীরা —</p><ul class="checks" id="doList"></ul></div>
+      <div class="prin-box dont reveal"><h3>নিষেধাজ্ঞা</h3><p>এই সংগঠনের সদস্যরা —</p><ul class="xlist" id="dontList"></ul></div>
+    </div>
+    <div class="trust reveal">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <div>
+        <h3 style="font-size:1.25rem">স্বচ্ছ আর্থিক ব্যবস্থাপনা</h3>
+        <p style="color:var(--muted)">কোনো একক ব্যক্তি অর্থ একা উত্তোলনের অনুমোদন দিতে পারবেন না। সকল লেনদেন নির্ধারিত অ্যাকাউন্টের মাধ্যমে, যথাযথ ভাউচারসহ।</p>
+        <div class="chips-static"><span>বার্ষিক স্বাধীন নিরীক্ষা</span><span>নিয়মিত আর্থিক প্রতিবেদন</span><span>প্রধান ব্যয়ে কমিটির অনুমোদন</span><span>সাধারণ পরিষদে নিরীক্ষা উপস্থাপন</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTNERS ================= -->
+<section id="partners">
+  <div class="container center">
+    <div class="eyebrow reveal">অংশীদারিত্ব ও সহযোগিতা</div>
+    <h2 class="title reveal">একসাথে <span class="r">এগিয়ে যাওয়া</span></h2>
+    <p class="lead reveal">আহবান এমন ব্যক্তি, সংগঠন ও প্রতিষ্ঠানের সাথে সহযোগিতা করে, যারা একই মূল্যবোধ ও উদ্দেশ্য ভাগ করে এবং আহবানের স্বাধীনতা ও পরিচয়কে সম্মান করে।</p>
+    <div class="grid4" id="partnerGrid"></div>
+  </div>
+</section>
+
 <!-- ================= ROADMAP ================= -->
-<section id="roadmap">
+<section class="alt" id="roadmap">
   <div class="container center">
     <div class="eyebrow reveal">পথনকশা</div>
     <h2 class="title reveal">আমাদের <span class="r">যাত্রাপথ</span></h2>
-    <p class="lead reveal">ধাপে ধাপে একটি কার্যকর সংগঠন হিসেবে এগিয়ে যাওয়ার পরিকল্পনা।</p>
     <div class="timeline" id="timeline"></div>
   </div>
 </section>
 
 <!-- ================= EVENTS ================= -->
-<section class="events" id="events">
+<section id="events">
   <div class="container center">
     <div class="eyebrow reveal">কার্যক্রম</div>
     <h2 class="title reveal">সাম্প্রতিক ও আসন্ন <span class="r">কর্মসূচি</span></h2>
     <p class="lead reveal">ছুটির দিনগুলোতে ঠাকুরগাঁও এবং সুযোগ হলে জেলার বাইরেও আমাদের কার্যক্রম চলবে।</p>
-    <div class="ev-grid" style="text-align:left" id="evGrid"></div>
+    <div class="grid3" id="evGrid"></div>
   </div>
 </section>
 
-<!-- ================= TEAM ================= -->
-<section id="team">
+<!-- ================= CONSTITUTION ================= -->
+<section class="alt" id="constitution">
   <div class="container center">
-    <div class="eyebrow reveal">আমাদের টিম</div>
-    <h2 class="title reveal">যারা <span class="r">নেতৃত্ব</span> দিচ্ছেন</h2>
-    <div class="team-grid" id="teamGrid"></div>
+    <div class="eyebrow reveal">গঠনতন্ত্র</div>
+    <h2 class="title reveal">আহবানের <span class="r">গঠনতন্ত্র</span></h2>
+    <p class="lead reveal">সংগঠনের সকল নীতি, কাঠামো ও প্রক্রিয়া — সম্পূর্ণ স্বচ্ছভাবে সবার জন্য উন্মুক্ত।</p>
+    <div class="const-wrap">
+      <div id="constList" class="reveal"></div>
+      <aside class="side reveal">
+        <div class="side-card">
+          <h4>মূল দলিল</h4>
+          <p>গঠনতন্ত্রের মূল পাতাগুলো দেখতে ক্লিক করুন।</p>
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+        <div class="closing">“আহবান একটি ডাক — <b>কর্মের ডাক, সেবার ডাক</b>, আমরা যে বাংলাদেশের জন্য লড়েছি এবং যা প্রাপ্য তা গড়ে তোলার ডাক।”</div>
+      </aside>
+    </div>
   </div>
 </section>
 
 <!-- ================= JOIN ================= -->
 <section class="join" id="join">
   <div class="container">
-    <div class="join-info reveal">
+    <div class="reveal">
       <div class="eyebrow">যুক্ত হোন</div>
       <h2 class="title">আপনার মতামতের <span class="r">অপেক্ষায়</span></h2>
-      <p class="lead">এই প্ল্যাটফর্মে যুক্ত হয়ে দল, দেশ এবং জাতির বৃহত্তর কল্যাণে নিজেকে নিয়োজিত করতে চাইলে নিচের ফর্মটি পূরণ করুন।</p>
-      <ul class="perks">
-        <li>নেতৃত্ব ও সাংগঠনিক দক্ষতা গড়ে তোলার সুযোগ</li>
+      <p class="lead">এই প্ল্যাটফর্মে যুক্ত হয়ে দল, দেশ এবং জাতির বৃহত্তর কল্যাণে নিজেকে নিয়োজিত করতে চাইলে ফর্মটি পূরণ করুন। আপনার উপস্থিতি আমাদেরকে আরো শক্তিশালী করবে।</p>
+      <ul class="checks" style="margin-top:28px">
+        <li>নেতৃত্ব প্রশিক্ষণ ও সক্ষমতা বৃদ্ধির সুযোগ</li>
         <li>জেলা ও কেন্দ্রীয় নেতৃবৃন্দের সাথে মতবিনিময়</li>
-        <li>স্মার্ট ক্যাম্পেইন ও সামাজিক কর্মসূচিতে অংশগ্রহণ</li>
-        <li>ঠাকুরগাঁওয়ের মেধাবী শিক্ষার্থীদের শক্তিশালী নেটওয়ার্ক</li>
+        <li>শিক্ষা, সংস্কৃতি ও সামাজিক কর্মসূচিতে অংশগ্রহণ</li>
+        <li>ক্যারিয়ার পরামর্শ ও দিকনির্দেশনা</li>
+        <li>ঠাকুরগাঁওয়ের মেধাবী তরুণদের শক্তিশালী নেটওয়ার্ক</li>
       </ul>
     </div>
     <form class="card reveal" id="joinForm" novalidate>
       <div class="row2">
-        <div class="field"><label for="fName">পূর্ণ নাম *</label><input id="fName" required placeholder="আপনার নাম"></div>
-        <div class="field"><label for="fPhone">মোবাইল নম্বর *</label><input id="fPhone" type="tel" required placeholder="01XXXXXXXXX"></div>
+        <div class="field"><label for="fName">পূর্ণ নাম *</label><input id="fName" required placeholder="আপনার নাম" autocomplete="name"></div>
+        <div class="field"><label for="fPhone">মোবাইল নম্বর *</label><input id="fPhone" type="tel" required placeholder="01XXXXXXXXX" autocomplete="tel"></div>
       </div>
       <div class="row2">
         <div class="field"><label for="fInst">শিক্ষা প্রতিষ্ঠান *</label><input id="fInst" required placeholder="বিশ্ববিদ্যালয় / কলেজ"></div>
@@ -460,10 +788,11 @@ footer ul a:hover{color:var(--green-soft)}
             <option>ঠাকুরগাঁও সদর</option><option>পীরগঞ্জ</option><option>রাণীশংকৈল</option><option>বালিয়াডাঙ্গী</option><option>হরিপুর</option>
           </select></div>
       </div>
-      <div class="field"><label>আগ্রহের ক্ষেত্র</label>
-        <div class="chips" id="chips"></div>
-      </div>
+      <div class="field"><label for="fType">সদস্যপদের ধরন *</label>
+        <select id="fType" required></select></div>
+      <div class="field"><label>আগ্রহের ক্ষেত্র</label><div class="chips" id="chips"></div></div>
       <div class="field"><label for="fMsg">আপনার মতামত</label><textarea id="fMsg" placeholder="আহবান নিয়ে আপনার ভাবনা, পরামর্শ…"></textarea></div>
+      <div class="field agree"><input type="checkbox" id="fAgree"><label for="fAgree" style="margin:0;font-weight:400">আমি আহবানের গঠনতন্ত্র, উদ্দেশ্য ও আচরণবিধি মেনে চলতে সম্মত।</label></div>
       <button class="btn btn-red" type="submit">আহবানে সাড়া দিন
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
       <p class="form-note" id="formNote"></p>
@@ -476,7 +805,7 @@ footer ul a:hover{color:var(--green-soft)}
   <div class="container center">
     <div class="eyebrow reveal">জিজ্ঞাসা</div>
     <h2 class="title reveal">সাধারণ <span class="r">প্রশ্নোত্তর</span></h2>
-    <div class="faq-list" style="text-align:left" id="faqList"></div>
+    <div class="faq-list" id="faqList"></div>
   </div>
 </section>
 
@@ -486,20 +815,17 @@ footer ul a:hover{color:var(--green-soft)}
     <div class="f-grid">
       <div>
         <a href="#home" class="brand"><img src="assets/logo.jpg" alt="">আহবান</a>
-        <p style="color:var(--muted);margin-top:14px;max-width:360px">সম্ভাবনার নতুন দিগন্ত — ঠাকুরগাঁওয়ের মেধাবী শিক্ষার্থীদের প্ল্যাটফর্ম।</p>
+        <p style="color:var(--muted);margin-top:14px;max-width:380px">সম্ভাবনার নতুন দিগন্ত — কর্মের ডাক, সেবার ডাক। ঠাকুরগাঁওয়ের মেধাবী শিক্ষার্থীদের প্ল্যাটফর্ম।</p>
         <div class="socials" id="socials"></div>
       </div>
       <div>
         <h4>দ্রুত লিংক</h4>
         <ul>
-          <li><a href="#about">পরিচিতি</a></li><li><a href="#mission">লক্ষ্য ও উদ্দেশ্য</a></li>
-          <li><a href="#roadmap">পথনকশা</a></li><li><a href="#join">যুক্ত হোন</a></li>
+          <li><a href="#objectives">লক্ষ্য ও উদ্দেশ্য</a></li><li><a href="#membership">সদস্যপদ</a></li>
+          <li><a href="#structure">সাংগঠনিক কাঠামো</a></li><li><a href="#constitution">গঠনতন্ত্র</a></li><li><a href="#join">যুক্ত হোন</a></li>
         </ul>
       </div>
-      <div>
-        <h4>যোগাযোগ</h4>
-        <ul id="contactList"></ul>
-      </div>
+      <div><h4>যোগাযোগ</h4><ul id="contactList"></ul></div>
     </div>
     <div class="zindabad">বাংলাদেশ জিন্দাবাদ</div>
     <div class="copy">© <span id="yr"></span> আহবান, ঠাকুরগাঁও। সর্বস্বত্ব সংরক্ষিত।</div>
@@ -507,77 +833,242 @@ footer ul a:hover{color:var(--green-soft)}
 </footer>
 
 <button class="to-top" id="toTop" aria-label="উপরে যান"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="lb" id="lb" aria-modal="true" role="dialog">
+  <button class="x" aria-label="বন্ধ করুন">✕</button><button class="pv" aria-label="আগের পাতা">‹</button><button class="nx" aria-label="পরের পাতা">›</button>
+  <img id="lbImg" alt="গঠনতন্ত্রের পাতা"><div class="cnt" id="lbCnt"></div>
+</div>
 
 <script>
 /* =====================================================================
-   ✏️  SITE CONTENT — এখানে তথ্য পরিবর্তন করলেই সাইট আপডেট হবে
+   ✏️  এডিট করার জায়গা — এখানে তথ্য পরিবর্তন করলেই পুরো সাইট আপডেট হবে
    ===================================================================== */
 const CONFIG = {
   contact: {
-    whatsapp: "",            // যেমন: "8801XXXXXXXXX" — দিলে ফর্ম WhatsApp-এ পাঠাবে
-    email: "",               // যেমন: "ahban.thakurgaon@gmail.com"
-    phone: "",               // যেমন: "+880 1XXX-XXXXXX"
+    whatsapp: "",      // যেমন "8801XXXXXXXXX" — দিলে ফর্ম WhatsApp-এ পাঠাবে
+    email: "",         // যেমন "ahban.thakurgaon@gmail.com"
+    phone: "",         // যেমন "+880 1XXX-XXXXXX"
     address: "ঠাকুরগাঁও, বাংলাদেশ",
-    googleForm: ""           // Google Form লিংক দিলে ফর্ম সেখানে রিডাইরেক্ট হবে
+    googleForm: ""     // Google Form লিংক দিলে ফর্ম সেখানে খুলবে
   },
-  socials: {                 // লিংক ফাঁকা থাকলে আইকন দেখাবে না
-    facebook: "", youtube: "", instagram: "", x: ""
-  },
-  typed: ["মেধার শক্তি", "স্মার্ট নেতৃত্ব", "জাতীয়তাবাদী চেতনা", "ঠাকুরগাঁওয়ের গর্ব"],
-  stats: [                   // value: সংখ্যা, suffix: সংখ্যার পরে
-    { value: 5,  suffix: "টি", label: "উপজেলায় কার্যক্রম পরিকল্পনা" },
-    { value: 1,  suffix: "টি", label: "লক্ষ্য — দেশ ও জাতির কল্যাণ" },
-    { value: 100, suffix: "%", label: "মেধাভিত্তিক সদস্য নির্বাচন" },
-    { value: 2026, suffix: "", label: "যাত্রা শুরুর বছর" }
-  ],
-  mission: [
-    { icon: "bulb",  title: "মেধাভিত্তিক স্মার্ট ক্যাম্পেইন", text: "আধুনিক ও সৃজনশীল প্রচারণার মাধ্যমে জাতীয়তাবাদী আদর্শ মানুষের কাছে পৌঁছে দেওয়া।" },
-    { icon: "star",  title: "স্মার্ট নেতৃত্ব তৈরি", text: "জেলা বিএনপি ও দেশকে স্মার্ট এবং ক্যারিশম্যাটিক নেতৃত্বের যোগান দেওয়া।" },
-    { icon: "eye",   title: "রাজনৈতিক সচেতনতা", text: "নিজেদের রাজনৈতিকভাবে সচেতন রাখা এবং তরুণদের মাঝে সচেতনতা ছড়িয়ে দেওয়া।" },
-    { icon: "cal",   title: "ছুটির দিনের কর্মসূচি", text: "ছুটির দিনগুলোতে ঠাকুরগাঁও এবং সুযোগ হলে জেলার বাইরেও কার্যক্রম পরিচালনা।" },
-    { icon: "users", title: "ছাত্র রাজনীতিতে নতুন রূপ", text: "জেলা ছাত্রদলকে নতুন রূপ দেওয়ার প্রচেষ্টা, যা অন্যান্য জেলার জন্যও রোল মডেল হবে।" },
-    { icon: "flag",  title: "ঠাকুরগাঁওয়ের অস্তিত্বের জানান", text: "ঠাকুরগাঁওয়ের রাজনীতিতে মেধাবী তরুণদের শক্তিশালী উপস্থিতি নিশ্চিত করা।" }
-  ],
-  roadmap: [                 // status: "done" | "now" | "next"
-    { phase: "ধাপ ০১", title: "সংগঠন গঠন ও সদস্য আহবান", text: "জাতীয়তাবাদী আদর্শে বিশ্বাসী মেধাবী শিক্ষার্থীদের সাথে যোগাযোগ ও মতামত সংগ্রহ।", status: "now" },
-    { phase: "ধাপ ০২", title: "শীর্ষ নেতৃত্বের সাথে মতবিনিময়", text: "বিএনপি মহাসচিব মির্জা ফখরুল ইসলাম আলমগীর এবং জেলা বিএনপির সভাপতি মির্জা ফয়সল আমিন-এর সাথে মতবিনিময়।", status: "next" },
-    { phase: "ধাপ ০৩", title: "স্মার্ট ক্যাম্পেইন শুরু", text: "মেধাভিত্তিক স্মার্ট ক্যাম্পেইনের মাধ্যমে মাঠপর্যায়ে কাজের সূচনা।", status: "next" },
-    { phase: "ধাপ ০৪", title: "জেলার বাইরে সম্প্রসারণ", text: "ঠাকুরগাঁওয়ের বাইরে অবস্থানরত শিক্ষার্থীদের নিয়ে কার্যক্রম বিস্তৃত করা।", status: "next" }
-  ],
-  events: [                  // image: "assets/xyz.jpg" (ফাঁকা থাকলে প্লেসহোল্ডার)
-    { date: "শীঘ্রই", title: "পরিচিতি সভা", text: "আহবানের সদস্যদের নিয়ে প্রথম পরিচিতি ও মতবিনিময় সভা।", image: "" },
-    { date: "শীঘ্রই", title: "স্মার্ট ক্যাম্পেইন", text: "মেধাভিত্তিক প্রচারণা কর্মসূচির উদ্বোধন।", image: "" },
-    { date: "শীঘ্রই", title: "ছুটির দিনের কর্মসূচি", text: "ঠাকুরগাঁওয়ের বিভিন্ন উপজেলায় মাঠপর্যায়ের কার্যক্রম।", image: "" }
-  ],
-  team: [                    // photo: "assets/name.jpg"
-    { name: "নাম যুক্ত হবে", role: "আহবায়ক", inst: "শিক্ষা প্রতিষ্ঠান", photo: "" },
-    { name: "নাম যুক্ত হবে", role: "যুগ্ম আহবায়ক", inst: "শিক্ষা প্রতিষ্ঠান", photo: "" },
-    { name: "নাম যুক্ত হবে", role: "সদস্য সচিব", inst: "শিক্ষা প্রতিষ্ঠান", photo: "" },
-    { name: "নাম যুক্ত হবে", role: "সমন্বয়ক", inst: "শিক্ষা প্রতিষ্ঠান", photo: "" }
-  ],
-  interests: ["ক্যাম্পেইন", "কনটেন্ট ও ডিজাইন", "সোশ্যাল মিডিয়া", "ইভেন্ট আয়োজন", "গবেষণা ও লেখালেখি", "মাঠপর্যায়ের কাজ"],
-  faq: [
-    { q: "আহবান কি একটি রাজনৈতিক দল?", a: "না। আহবান কাঠামোগত দিক থেকে অরাজনৈতিক একটি প্ল্যাটফর্ম, তবে এর সদস্যরা বাংলাদেশি জাতীয়তাবাদী আদর্শে বিশ্বাসী এবং জাতীয়তাবাদী রাজনীতির জন্য নেতৃত্ব তৈরিতে কাজ করে।" },
-    { q: "কারা যুক্ত হতে পারবেন?", a: "ঠাকুরগাঁওয়ের সন্তান, বাংলাদেশি জাতীয়তাবাদে বিশ্বাসী মেধাবী শিক্ষার্থীরা — তারা ঠাকুরগাঁওয়ে বা জেলার বাইরে যেখানেই পড়াশোনা করুন না কেন।" },
-    { q: "ঠাকুরগাঁওয়ের বাইরে থাকলে কীভাবে অংশ নেবো?", a: "অনলাইন ক্যাম্পেইন, কনটেন্ট তৈরি ও মতবিনিময়ের মাধ্যমে নিয়মিত যুক্ত থাকতে পারবেন, এবং ছুটির দিনে মাঠপর্যায়ের কর্মসূচিতে অংশ নিতে পারবেন।" },
-    { q: "আহবান কার দিকনির্দেশনায় পরিচালিত হয়?", a: "ঠাকুরগাঁও জেলা বিএনপির সম্মানিত সভাপতি মির্জা ফয়সল আমিন-এর পরামর্শ ও দিকনির্দেশনায় আহবান পরিচালিত হচ্ছে।" },
-    { q: "যুক্ত হওয়ার পর কী হবে?", a: "ফর্ম জমা দেওয়ার পর আমাদের টিম আপনার সাথে যোগাযোগ করবে এবং আপনাকে আহবানের সাথে যুক্ত করবে।" }
-  ]
-};
-/* ===================================================================== */
+  socials: { facebook: "", youtube: "", instagram: "", x: "" },   // ফাঁকা থাকলে আইকন লুকানো থাকবে
 
+  /* কমিটির সদস্যদের নাম ও ছবি (photo: "assets/team/nam.jpg") */
+  committee: {
+    convener:   [{ name: "", photo: "" }],
+    joint:      [{ name: "", photo: "" }, { name: "", photo: "" }],
+    secretary:  [{ name: "", photo: "" }],
+    members:    [{ name: "", photo: "" }, { name: "", photo: "" }, { name: "", photo: "" }, { name: "", photo: "" }, { name: "", photo: "" }]
+  },
+
+  /* কর্মসূচি — date, title, text, image ("assets/events/x.jpg") */
+  events: [
+    { date: "শীঘ্রই", title: "পরিচিতি ও মতবিনিময় সভা", text: "আহবানের সদস্যদের নিয়ে প্রথম পরিচিতি সভা এবং কার্যনির্বাহী কমিটি গঠন।", image: "" },
+    { date: "শীঘ্রই", title: "বিনামূল্যে কোচিং ও কাউন্সেলিং", text: "সুবিধাবঞ্চিত শিক্ষার্থীদের জন্য শিক্ষা সহায়তা কর্মসূচির সূচনা।", image: "" },
+    { date: "শীঘ্রই", title: "মাদকবিরোধী ক্যাম্পেইন", text: "ঠাকুরগাঁওয়ের বিভিন্ন উপজেলায় তরুণদের নিয়ে সচেতনতা কার্যক্রম।", image: "" }
+  ],
+
+  roadmap: [   // status: "done" | "now" | "next"
+    { phase: "ধাপ ০১", title: "সংগঠন গঠন ও সদস্য আহবান", text: "গঠনতন্ত্র প্রণয়ন, জাতীয়তাবাদী আদর্শে বিশ্বাসী মেধাবী শিক্ষার্থীদের সাথে যোগাযোগ ও মতামত সংগ্রহ।", status: "now" },
+    { phase: "ধাপ ০২", title: "শীর্ষ নেতৃত্বের সাথে মতবিনিময়", text: "বিএনপি মহাসচিব মির্জা ফখরুল ইসলাম আলমগীর এবং জেলা বিএনপির সভাপতি মির্জা ফয়সল আমিন-এর সাথে মতবিনিময়।", status: "next" },
+    { phase: "ধাপ ০৩", title: "কার্যনির্বাহী কমিটি ও কর্মসূচি", text: "গোপন ব্যালটে ৯ সদস্যের কমিটি নির্বাচন এবং মেধাভিত্তিক স্মার্ট ক্যাম্পেইন শুরু।", status: "next" },
+    { phase: "৫ বছরের লক্ষ্য", title: "সকল উপজেলায় আহবান", text: "সকল উপজেলায় শাখা, ১০,০০০ সুবিধাভোগী, ৫০টি সাংস্কৃতিক অনুষ্ঠান, ১,০০০ স্বেচ্ছাসেবক।", status: "next" },
+    { phase: "১০ বছরের লক্ষ্য", title: "রংপুর বিভাগ থেকে সারা দেশে", text: "প্রতিবেশী জেলায় এবং পর্যায়ক্রমে সারা দেশে সম্প্রসারণ; স্বীকৃত উন্নয়ন সংগঠন হিসেবে প্রতিষ্ঠা।", status: "next" }
+  ],
+
+  typed: ["কর্মের ডাক", "সেবার ডাক", "মেধার শক্তি", "ঠাকুরগাঁওয়ের গর্ব"],
+  interests: ["শিক্ষা সহায়তা", "সংস্কৃতি ও খেলাধুলা", "সামাজিক সচেতনতা", "যুব উন্নয়ন", "নারীর ক্ষমতায়ন", "স্বাস্থ্য", "কনটেন্ট ও ডিজাইন", "ইভেন্ট আয়োজন"]
+};
+
+/* =====================================================================
+   গঠনতন্ত্রের কনটেন্ট
+   ===================================================================== */
+const OBJECTIVES = [
+  { code: "২.১.১", icon: "book", title: "শিক্ষার অগ্রগতি", li: [
+    "সুবিধাবঞ্চিত শিক্ষার্থীদের জন্য বিনামূল্যে কোচিং এবং কাউন্সেলিং সেবা প্রদান।",
+    "দরিদ্র মেধাবী শিক্ষার্থীদের বৃত্তি ও শিক্ষা উপকরণ প্রদান।",
+    "বিজ্ঞান, প্রযুক্তি এবং মেধাভিত্তিক শিক্ষার প্রচার।",
+    "বঞ্চিত এলাকায় গ্রন্থাগার ও পাঠকক্ষ সৃষ্টি।",
+    "বিতর্ক, উপস্থিত বক্তৃতা, রচনা প্রতিযোগিতার মতো গুরুত্বপূর্ণ সহ-শিক্ষা কার্যক্রমের বিস্তার ঘটানো।",
+    "চাকরিপ্রার্থীদের সফট স্কিলস শেখানোর উদ্যোগ গ্রহণ।",
+    "আগ্রহীদের দ্বিতীয় ভাষা শেখানোর উদ্যোগ গ্রহণ।",
+    "পেশাগত উন্নয়ন সাধনের উদ্যোগ।",
+    "সেমিনার, পাঠচক্র, নাগরিক সভার মাধ্যমে জ্ঞানের প্রসার ঘটানো।" ]},
+  { code: "২.১.২", icon: "music", title: "সাংস্কৃতিক উন্নয়ন ও খেলাধুলা", li: [
+    "ঐতিহ্যবাহী লোকশিল্প, সংগীত, কবিতা এবং নাটকের পুনরুজ্জীবন ও প্রচার।",
+    "জাতীয় দিবস এবং স্থানীয় ঐতিহ্য উদযাপনের সাংস্কৃতিক উৎসব আয়োজন।",
+    "যুবকদের জন্য স্বাস্থ্যকর খেলাধুলার পরিবেশ সৃষ্টি।",
+    "ক্রীড়া সংগঠনগুলোকে কার্যকর করার ব্যাপারে উদ্যোগ গ্রহণ।" ]},
+  { code: "২.১.৩", icon: "flag", title: "সামাজিক সচেতনতা ও জাতি গঠন", li: [
+    "জাতিবিরোধী ও সার্বভৌমত্ববিরোধী প্রচারণার বিরুদ্ধে প্রতিরোধ।",
+    "নাগরিক দায়িত্ব এবং সাংবিধানিক অধিকারের উপর সেমিনার আয়োজন।",
+    "মানবাধিকার এবং সামাজিক মূল্যবোধ সৃষ্টি।",
+    "আন্তঃসম্প্রদায় সম্প্রীতি এবং জাতীয় ঐক্য প্রচার।",
+    "বাংলাদেশী জাতীয়তাবাদের নীতির পক্ষে মতামত সৃষ্টি।",
+    "মাদকবিরোধী ক্যাম্পেইন পরিচালনা।",
+    "পরিবেশের পরিচ্ছন্নতা নিশ্চিতে উদ্যোগ গ্রহণ।" ]},
+  { code: "২.১.৪", icon: "scale", title: "সুশাসন প্রতিষ্ঠা", li: [
+    "স্থানীয় সরকারের কর্মক্ষমতা ও জবাবদিহিতা পর্যবেক্ষণ।",
+    "সরকারি প্রতিষ্ঠানে স্বচ্ছতা প্রচার।",
+    "সরকারি সেবার সাথে নাগরিক সংযুক্তি সহজতর করা।",
+    "দক্ষ ও দুর্নীতিমুক্ত প্রশাসনের দাবি জানানো।",
+    "গণতান্ত্রিক মূল্যবোধ ও প্রতিষ্ঠানের প্রতি সমর্থন।" ]},
+  { code: "২.১.৫", icon: "star", title: "যুব উন্নয়ন", li: [
+    "নেতৃত্ব প্রশিক্ষণ ও সক্ষমতা বৃদ্ধি কর্মসূচি আয়োজন।",
+    "ক্রীড়া এবং পাঠ্যক্রম বহির্ভূত কার্যক্রম প্রচার।",
+    "সমাজ উন্নয়নে যুব অংশগ্রহণের জন্য প্ল্যাটফর্ম তৈরি।",
+    "ক্যারিয়ার পরামর্শ এবং দিকনির্দেশনা প্রদান।",
+    "তরুণদের মধ্যে উদ্যোক্তা মনোভাব বৃদ্ধি।" ]},
+  { code: "২.১.৬", icon: "users", title: "নারীর ক্ষমতায়ন", li: [
+    "নারী অধিকারের উপর সচেতনতা কর্মসূচি পরিচালনা।",
+    "নারীর অর্থনৈতিক স্বাধীনতার জন্য দক্ষতা প্রশিক্ষণ প্রদান।",
+    "নারীর প্রতি সহিংসতা, যৌতুক এবং বাল্যবিবাহের বিরুদ্ধে লড়াই।",
+    "সিদ্ধান্ত গ্রহণ প্রক্রিয়ায় নারীর অংশগ্রহণ প্রচার।" ]},
+  { code: "২.১.৭", icon: "heart", title: "স্বাস্থ্য ও স্বাস্থ্যবিধি", li: [
+    "স্বাস্থ্য সচেতনতা বৃদ্ধি এবং যথার্থ চিকিৎসা সেবা নিশ্চিতে ভূমিকা রাখা।",
+    "সরকারি হাসপাতালগুলোর সেবার মান পর্যবেক্ষণ।",
+    "স্যানিটেশন এবং পরিষ্কার পানির উদ্যোগ প্রচার।",
+    "মাতৃ ও শিশু স্বাস্থ্য বিষয়ে কর্মসূচি পরিচালনা।",
+    "মাদকাসক্তি এবং মানসিক স্বাস্থ্য সমস্যা সমাধান।" ]}
+];
+const VISION = [
+  ["home","সমন্বিত উন্নয়নের একটি মডেল হিসেবে।"],
+  ["music","সাংস্কৃতিক প্রাণবন্ততা এবং ঐতিহ্যবাহী শিল্পের কেন্দ্র হিসেবে।"],
+  ["book","এমন একটি সম্প্রদায় যেখানে সাম্প্রদায়িকতা, দারিদ্র্য এবং নিরক্ষরতা নির্মূল হয়েছে।"],
+  ["flag","দেশপ্রেম এবং সাংবিধানিক মূল্যবোধের প্রতি প্রতিশ্রুতিতে একত্রিত সমাজ হিসেবে।"],
+  ["star","উৎপাদনশীল যুব এবং প্রগতিশীল নেতৃত্বের জন্য পরিচিত অঞ্চল হিসেবে।"],
+  ["heart","সাম্প্রদায়িক সম্প্রীতি এবং ধর্মীয় সহিষ্ণুতার উদাহরণ হিসেবে।"]
+];
+const GOALS5 = ["ঠাকুরগাঁওয়ের সকল উপজেলায় আহবানের শাখা প্রতিষ্ঠা।","বিভিন্ন কর্মসূচির মাধ্যমে ১০,০০০ প্রত্যক্ষ সুবিধাভোগীতে পৌঁছানো।","৫০টি প্রধান সাংস্কৃতিক অনুষ্ঠান আয়োজন।","১,০০০ সক্রিয় স্বেচ্ছাসেবকের নেটওয়ার্ক তৈরি।"];
+const GOALS10 = ["রংপুর বিভাগের প্রতিবেশী জেলায় এবং পর্যায়ক্রমে সারা দেশে সম্প্রসারণ ঘটানো।","স্বীকৃত উন্নয়ন সংগঠন হিসেবে আহবান প্রতিষ্ঠা।","সমাজ কল্যাণের জন্য টেকসই সামাজিক উদ্যোগ সৃষ্টি।","স্বাধীন কর্মসূচি বাস্তবায়নের জন্য প্রাতিষ্ঠানিক সক্ষমতা উন্নয়ন।","জাতীয় ও আন্তর্জাতিক সংস্থার সাথে অংশীদারিত্ব উন্নয়ন।"];
+const STATS = [
+  { value: 5, suffix: "টি", label: "উপজেলায় শাখা প্রতিষ্ঠা" },
+  { value: 10000, suffix: "+", label: "প্রত্যক্ষ সুবিধাভোগী" },
+  { value: 1000, suffix: "+", label: "সক্রিয় স্বেচ্ছাসেবক" },
+  { value: 50, suffix: "টি", label: "প্রধান সাংস্কৃতিক অনুষ্ঠান" }
+];
+const ELIG = [
+  "বাংলাদেশের স্বাধীনতা সংগ্রাম, আধিপত্যবাদ ও স্বৈরতন্ত্র বিরোধী আন্দোলনের মূল ধারণার সাথে একাত্মতা পোষণ করেন এবং সার্বভৌমত্বে বিশ্বাসী।",
+  "বাংলাদেশী জাতীয়তাবাদের নীতিতে সমর্থক।",
+  "আহবানের সংবিধান এবং উদ্দেশ্যকে গ্রহণ করেন।",
+  "জাতিবিরোধী বা চরমপন্থী কর্মকাণ্ডে জড়িত নন।",
+  "সমাজের উন্নয়নে অবদান রাখতে ইচ্ছুক।"
+];
+const PLANS = [
+  { key: "সাধারণ সদস্য", price: "২০", unit: "/মাস", sub: "ভর্তি ফি ১০ টাকা • বার্ষিক নবায়ন", li: ["সকল সাংগঠনিক কার্যক্রমে অংশগ্রহণ","শাখা কমিটিতে পদ ধারণের সুযোগ","নির্বাচনে ভোটাধিকার"] },
+  { key: "আজীবন সদস্য", price: "২,০০০", unit: " টাকা", sub: "এককালীন ফি", feat: true, li: ["স্থায়ীভাবে সাধারণ সদস্যদের সকল অধিকার","বিশেষ স্বীকৃতি","সাংগঠনিক বিষয়ে অগ্রাধিকার"] },
+  { key: "পৃষ্ঠপোষক সদস্য", price: "৫,০০০+", unit: " টাকা", sub: "ন্যূনতম অবদান", li: ["উল্লেখযোগ্য আর্থিক বা বস্তুগত অবদান","সংগঠনকে পরামর্শমূলক সহায়তা","পর্যবেক্ষক হিসেবে সভায় উপস্থিতি (ভোটাধিকার নেই)"] }
+];
+const ROLES = {
+  convener: { title: "আহ্বায়ক", count: 1, duties: [
+    "আহবানের প্রধান নির্বাহী এবং প্রকাশ্য মুখ হিসেবে কাজ করেন।","কার্যনির্বাহী কমিটি ও সাধারণ সভার সকল সভায় সভাপতিত্ব করেন।","কৌশলগত দিকনির্দেশনা এবং নেতৃত্ব প্রদান করেন।","দলিল এবং চিঠিপত্রে স্বাক্ষর করেন।","সরকার, গণমাধ্যম এবং জনসাধারণের ফোরামে সংগঠনের প্রতিনিধিত্ব করেন।","সকল কার্যক্রমে সাংবিধানিক সম্মতি নিশ্চিত করেন।","অনুমোদন সাপেক্ষে জরুরি সিদ্ধান্ত নেওয়ার ক্ষমতা রাখেন।","সকল কমিটি সদস্যদের কর্মক্ষমতা তদারকি করেন।","বিভিন্ন সাংগঠনিক স্তরের মধ্যে সমন্বয় সহজতর করেন।","অন্যান্য সংগঠন এবং স্টেকহোল্ডারদের সাথে অংশীদারিত্ব গড়ে তোলেন।" ]},
+  joint: { title: "যুগ্ম-আহ্বায়ক", count: 2, duties: [
+    "সকল সাংগঠনিক বিষয়ে আহ্বায়ককে সহায়তা করেন।","আহ্বায়কের অনুপস্থিতিতে তার দায়িত্ব পালন করেন।","শাখা প্রতিষ্ঠা এবং সম্প্রসারণ তদারকি।","মাঠ পর্যায়ে কর্মসূচি বাস্তবায়ন পর্যবেক্ষণ।","সংগঠন এবং শিক্ষা প্রতিষ্ঠানের সাথে যোগাযোগ রক্ষা।","আহ্বায়ক কর্তৃক নির্ধারিত নির্দিষ্ট পোর্টফোলিও পরিচালনা।","পরিকল্পনা এবং নীতি প্রণয়নে অংশগ্রহণ।" ]},
+  secretary: { title: "সদস্য সচিব", count: 1, duties: [
+    "সংগঠনের প্রধান প্রশাসনিক কর্মকর্তা।","আহ্বায়কের অনুমোদনক্রমে সকল সভা আহ্বান করেন।","সভার এজেন্ডা প্রস্তুত এবং কার্যবিবরণী সংরক্ষণ করেন।","সকল চিঠিপত্র এবং ডকুমেন্টেশন ব্যবস্থাপনা করেন।","কার্যনির্বাহী কমিটি এবং উচ্চতর সংস্থার সিদ্ধান্ত বাস্তবায়ন করেন।","সকল সাংগঠনিক কার্যক্রম সমন্বয় করেন।","মানব সম্পদ (কর্মী এবং স্বেচ্ছাসেবক) ব্যবস্থাপনা করেন।","বার্ষিক কার্যক্রম প্রতিবেদন প্রস্তুত করেন।","সদস্যপদ রেকর্ড এবং ডেটাবেস রক্ষণাবেক্ষণ করেন।","অনুমোদিত হলে মুখপাত্র হিসেবে কাজ করেন।","দৈনন্দিন সমস্যা সমাধান পরিচালনা করেন।" ]},
+  members: { title: "সদস্য", count: 5, duties: [
+    "সকল প্রশাসনিক কার্যে সহায়তা করেন।","বাস্তবায়নকারী অংশীদার এবং সম্পদ ব্যক্তিদের সাথে সমন্বয়।","কার্যক্রমের ডকুমেন্টেশন ব্যবস্থাপনা (ছবি, ভিডিও, প্রতিবেদন)।","অনুষ্ঠান এবং কর্মসূচির জন্য লজিস্টিক পরিচালনা।","স্বেচ্ছাসেবক ব্যবস্থাপনা এবং প্রশিক্ষণে সহায়তা।" ]}
+};
+const FACTS = [
+  { h: "নির্বাচন", li: ["সাধারণ সদস্যদের দ্বারা দুই বছরের মেয়াদের জন্য নির্বাচিত।","গোপন ব্যালটের মাধ্যমে নির্বাচন পরিচালিত হবে।"] },
+  { h: "সভা", li: ["মাসে কমপক্ষে একবার মিলিত হয়।","৩ দিনের নোটিশে জরুরি সভা আহ্বান করা যায়।","সাধারণ সংখ্যাগরিষ্ঠতায় সিদ্ধান্ত; সমান ভোটে আহ্বায়কের নির্ণায়ক ভোট।"] },
+  { h: "কার্যাবলি", li: ["দৈনন্দিন বিষয় পরিচালনা ও সাধারণ সভার সিদ্ধান্ত বাস্তবায়ন।","বার্ষিক প্রতিবেদন, বাজেট ও কর্মপরিকল্পনা প্রস্তুত।","সম্পদ ও অর্থ ব্যবস্থাপনা; কর্মী ও স্বেচ্ছাসেবক নিয়োগ।"] }
+];
+const DOS = ["সততা, নিষ্ঠা এবং স্বচ্ছতার মূল্যবোধ বজায় রাখবেন।","সংগঠনের সংবিধান এবং সিদ্ধান্তের প্রতি সম্মান প্রদর্শন করবেন।","সংগঠনের উদ্দেশ্যের জন্য নিঃস্বার্থভাবে কাজ করবেন।","সংবেদনশীল তথ্যের গোপনীয়তা বজায় রাখবেন।","স্বার্থের সংঘাত এড়াবেন।","সকল সদস্য এবং সুবিধাভোগীদের প্রতি সম্মান ও মর্যাদার সাথে আচরণ করবেন।","সংগঠনের সুনামের ক্ষতি করে এমন কার্যক্রম থেকে বিরত থাকবেন।"];
+const DONTS = ["দুর্নীতিমূলক অনুশীলন বা সংগঠনের সম্পদের অপব্যবহারে জড়িত হবেন না।","ধর্ম, জাতি, লিঙ্গ বা জাতিগত ভিত্তিতে বৈষম্য করবেন না।","জাতীয় স্বার্থের বিরুদ্ধে কার্যক্রমে জড়িত হবেন না।","ঘৃণা বা সাম্প্রদায়িকতা ছড়াবেন না।","সহিংসতায় জড়িত হবেন না বা সহিংসতা উস্কে দেবেন না।"];
+const PARTNERS = [
+  { icon: "home", h: "সরকারি সংস্থা", li: ["স্থানীয় সরকারি সংস্থা","শিক্ষা প্রতিষ্ঠান (স্কুল, কলেজ, বিশ্ববিদ্যালয়)","স্বাস্থ্য ও সমাজকল্যাণ বিভাগ","সাংস্কৃতিক ও ক্রীড়া কর্তৃপক্ষ"] },
+  { icon: "users", h: "বেসরকারি সংগঠন", li: ["একই ক্ষেত্রে কাজ করা উন্নয়ন এনজিও","সাংস্কৃতিক সংগঠন","পেশাদার সমিতি","নাগরিক সমাজ গোষ্ঠী"] },
+  { icon: "brief", h: "বেসরকারি খাত", li: ["সিএসআর অংশীদার","স্থানীয় ব্যবসা ও শিল্প","পেশাদার ফার্ম","ব্যাংক ও আর্থিক প্রতিষ্ঠান"] },
+  { icon: "globe", h: "আন্তর্জাতিক সংগঠন", li: ["উন্নয়ন সংস্থা","সাংস্কৃতিক বিনিময় কর্মসূচি","শিক্ষাগত ফাউন্ডেশন"] }
+];
+const CONSTITUTION = [
+  { n: "অনুচ্ছেদ ২", t: "লক্ষ্য ও উদ্দেশ্য", secs: [
+    ...OBJECTIVES.map(o => ({ h: o.code + " " + o.title, li: o.li })),
+    { h: "২.২ দীর্ঘমেয়াদী দৃষ্টিভঙ্গি", p: "আহবান ঠাকুরগাঁও জেলাকে কল্পনা করে:", li: VISION.map(v => v[1]) },
+    { h: "২.৩ কৌশলগত লক্ষ্যসমূহ — ৫ বছরের মধ্যে", li: GOALS5 },
+    { h: "২.৩ কৌশলগত লক্ষ্যসমূহ — ১০ বছরের মধ্যে", li: GOALS10 } ]},
+  { n: "অনুচ্ছেদ ৩", t: "সদস্যপদ", secs: [
+    { h: "৩.১ যোগ্যতা", p: "যেকোনো বাংলাদেশী নাগরিক যিনি:", li: ELIG },
+    { h: "৩.২.১ সাধারণ সদস্য", li: ["সাধারণ সদস্য ফি প্রদান করেন।","সকল সাংগঠনিক কার্যক্রমে অংশগ্রহণ করতে পারেন।","শাখা কমিটিতে পদ ধারণ করতে পারেন।"] },
+    { h: "৩.২.২ আজীবন সদস্য", li: ["এককালীন আজীবন সদস্যপদ ফি প্রদান করেন।","স্থায়ীভাবে সাধারণ সদস্যদের সকল অধিকার ভোগ করেন।","বিশেষ স্বীকৃতি এবং সাংগঠনিক বিষয়ে অগ্রাধিকার পান।"] },
+    { h: "৩.২.৩ পৃষ্ঠপোষক সদস্য", li: ["উল্লেখযোগ্য আর্থিক বা বস্তুগত অবদান রাখেন।","সংগঠনকে পরামর্শমূলক সহায়তা প্রদান করেন।","ভোটাধিকার নেই তবে পর্যবেক্ষক হিসেবে সভায় উপস্থিত থাকতে পারেন।"] },
+    { h: "৩.৩ সদস্যপদ ফি", li: ["সদস্য ফি: ১০ টাকা","মাসিক ফি (সাধারণ সদস্য): ২০ টাকা","আজীবন সদস্যপদ ফি: ২০০০ টাকা","পৃষ্ঠপোষক সদস্যপদ: ন্যূনতম ৫০০০ টাকা"] },
+    { h: "৩.৪ সদস্যপদ আবেদন প্রক্রিয়া", li: ["সংশ্লিষ্ট ব্যক্তিদের কাছে আবেদন ফর্ম জমা দিতে হবে।","আবেদনটি একজন সদস্যের দ্বারা প্রস্তাবিত এবং অন্যজনের দ্বারা সমর্থিত হতে হবে।","কেন্দ্রীয় নির্বাহী কমিটি পর্যালোচনা করে চূড়ান্ত করবে।"] },
+    { h: "৩.৫ সদস্যপদ নবায়ন", p: "সাধারণ সদস্যদের ফি পরিশোধের মাধ্যমে বার্ষিক সদস্যপদ নবায়ন করতে হবে।" },
+    { h: "৩.৬ সদস্যপদ সমাপ্তি", p: "সদস্যপদ সমাপ্ত হতে পারে বা বহিষ্কার হতে পারে যদি একজন সদস্য:", li: ["স্বেচ্ছায় পদত্যাগের অনুরোধ করেন","সাংগঠনিক উদ্দেশ্যের বিরোধী কার্যক্রমে জড়িত হন","সংগঠনের অসম্মান ঘটান","নৈতিক স্খলন বা ফৌজদারি অপরাধে দোষী সাব্যস্ত হন","ধারাবাহিকভাবে দায়িত্ব পালনে ব্যর্থ হন"], p2: "পদ সমাপ্তির জন্য তদন্ত এবং নির্বাহী কমিটির অনুমোদন প্রয়োজন, আপিলের সুযোগ সহ।" } ]},
+  { n: "অনুচ্ছেদ ৪", t: "সাংগঠনিক কাঠামো", secs: [
+    { h: "৪.১ ক্রমবিন্যাস", p: "আহবান প্রাথমিকভাবে একটি কেন্দ্রীয় কার্যনির্বাহী কমিটি (নীতি বাস্তবায়ন সংস্থা এবং দৈনন্দিন ব্যবস্থাপনা) এর মাধ্যমে কার্যক্রম শুরু করবে।" },
+    { h: "৪.২.১ গঠন", p: "কার্যনির্বাহী কমিটি নয় (৯) জন সদস্য নিয়ে গঠিত হবে:", li: ["আহ্বায়ক - ১ জন","যুগ্ম-আহ্বায়ক - ২ জন","সদস্য সচিব - ১ জন","সদস্য - ৫ জন"] },
+    { h: "৪.২.২ নির্বাচন", li: FACTS[0].li },
+    { h: "৪.২.৩ সভা", li: ["মাসে কমপক্ষে একবার মিলিত হয়।","৩ দিনের নোটিশে জরুরি সভা আহ্বান করতে পারে।","সাধারণ সংখ্যাগরিষ্ঠতায় সিদ্ধান্ত গৃহীত।","সমান ভোটের ক্ষেত্রে আহ্বায়ক নির্ণায়ক ভোট দিতে পারেন।"] },
+    { h: "৪.২.৪ কার্যাবলি", li: ["সংগঠনের দৈনন্দিন বিষয় পরিচালনা।","সাধারণ সভার সিদ্ধান্ত বাস্তবায়ন।","বার্ষিক প্রতিবেদন, বাজেট এবং কর্মপরিকল্পনা প্রস্তুত।","বাহ্যিক কাজে সংগঠনের প্রতিনিধিত্ব।","পরিচালন নীতি এবং প্রক্রিয়া নিশ্চিতকরণ।","সাংগঠনিক সম্পদ এবং অর্থ ব্যবস্থাপনা।","কর্মী এবং স্বেচ্ছাসেবক নিয়োগ।"] },
+    { h: "৪.৩.১ আহ্বায়ক — প্রধান দায়িত্বসমূহ", li: ROLES.convener.duties },
+    { h: "৪.৩.২ যুগ্ম-আহ্বায়ক — প্রধান দায়িত্বসমূহ", li: ROLES.joint.duties },
+    { h: "৪.৩.৩ সদস্য সচিব — প্রধান দায়িত্বসমূহ", li: ROLES.secretary.duties },
+    { h: "৪.৩.৪ সদস্য — প্রধান দায়িত্বসমূহ", li: ROLES.members.duties } ]},
+  { n: "অনুচ্ছেদ ৫", t: "আর্থিক ব্যবস্থাপনা", secs: [
+    { h: "৫.১ আয়ের উৎস", li: ["সদস্য ভর্তি এবং সাবস্ক্রিপশন ফি","ব্যক্তি এবং সংগঠন থেকে অনুদান","সরকারি এবং বেসরকারি সংস্থা থেকে অনুদান","সংগঠনের কর্মসূচি এবং প্রকাশনা থেকে আয়","তহবিল সংগ্রহের ইভেন্ট এবং প্রচারণা থেকে আয়","এন্ডোমেন্ট তহবিল থেকে রিটার্ন (যদি প্রতিষ্ঠিত হয়)"] },
+    { h: "৫.২ আর্থিক ব্যবস্থাপনার নীতি", li: ["সকল আর্থিক লেনদেন নির্ধারিত অ্যাকাউন্টের মাধ্যমে","স্বচ্ছ এবং জবাবদিহিমূলক আর্থিক অনুশীলন","সদস্যদের কাছে নিয়মিত আর্থিক প্রতিবেদন","বার্ষিক স্বাধীন নিরীক্ষা","সরকারি আর্থিক নিয়মাবলীর সাথে সম্মতি","কোনও একক ব্যক্তি অর্থ একা উত্তোলনের অনুমোদন দিতে পারবে না","প্রধান ব্যয়ের জন্য নির্বাহী কমিটির অনুমোদন প্রয়োজন","সমস্ত ব্যয়ের জন্য যথাযথ ভাউচার প্রয়োজন","যোগ্য স্বাধীন নিরীক্ষকদের দ্বারা বার্ষিক নিরীক্ষা","সাধারণ পরিষদে নিরীক্ষা প্রতিবেদন উপস্থাপন"] } ]},
+  { n: "অনুচ্ছেদ ৬", t: "আচরণবিধি", secs: [
+    { h: "৬.১ সাধারণ নীতি", p: "আহবানের সকল সদস্য এবং পদাধিকারীরা:", li: DOS },
+    { h: "৬.২ নিষেধাজ্ঞা", p: "এই সংগঠনের সদস্যরা:", li: DONTS },
+    { h: "৬.৩ শৃঙ্খলামূলক ব্যবস্থা", p: "আচরণবিধি লঙ্ঘনের ফলে হতে পারে:", li: ["সতর্কতা।","সদস্যপদ স্থগিতকরণ।","সংগঠন থেকে বহিষ্কার।","আর্থিক জালিয়াতি বা অপরাধমূলক কার্যকলাপের ক্ষেত্রে আইনি ব্যবস্থা।","শৃঙ্খলামূলক প্রক্রিয়া ন্যায্য শুনানি এবং আপিলের অধিকার নিশ্চিত করবে।"] } ]},
+  { n: "অনুচ্ছেদ ৭", t: "অংশীদারিত্ব এবং সহযোগিতা", secs: [
+    { h: "৭.১ অংশীদারিত্বের নীতি", p: "আহবান এমন ব্যক্তি, সংগঠন, প্রতিষ্ঠান এবং সংস্থার সাথে সহযোগিতা করতে পারে যারা:", li: ["একই ধরনের মূল্যবোধ এবং উদ্দেশ্য ভাগ করে","সম্প্রদায়ের কল্যাণ এবং উন্নয়নের জন্য কাজ করে","আহবানের স্বাধীনতা এবং পরিচয়কে সম্মান করে","সংগঠনের লক্ষ্য অর্জনে অবদান রাখে"] },
+    ...PARTNERS.map((p, i) => ({ h: `৭.২.${"১২৩৪"[i]} ${p.h}`, li: p.li })) ]},
+  { n: "অনুচ্ছেদ ৮", t: "সংবিধান সংশোধন", secs: [
+    { h: "৮.১.১ প্রস্তাব", p: "সংশোধন প্রস্তাব এবং বাস্তবায়ন করতে পারে: নির্বাহী কমিটি (২/৩ সংখ্যাগরিষ্ঠতা)" },
+    { h: "৮.১.২ আলোচনা", li: ["প্রস্তাবিত সংশোধনগুলি সকল সদস্যের মধ্যে বিতরণ;","সংশোধনের যুক্তির বিস্তারিত ব্যাখ্যা;","সাধারণ সদস্যদের মধ্যে উন্মুক্ত আলোচনা;","প্রতিক্রিয়া একত্রিত করে সাধারণ সভায় উপস্থাপন;"] },
+    { h: "৮.১.৩ অনুমোদন", p: "কেন্দ্রীয় নির্বাহী কমিটির ২/৩ সংখ্যাগরিষ্ঠ ভোট প্রয়োজন।" },
+    { h: "৮.১.৪ বাস্তবায়ন", p: "অনুমোদিত সংশোধনগুলি তাৎক্ষণিকভাবে কার্যকর হবে যদি না অন্যথায় নির্দিষ্ট করা হয়।" },
+    { h: "৮.১.৫ ক্ষুদ্র সংশোধন", p: "মৌলিক উদ্দেশ্য পরিবর্তন না করে প্রক্রিয়াগত এবং প্রশাসনিক স্পষ্টীকরণ কেন্দ্রীয় নির্বাহী কমিটি করতে পারবে।" } ]},
+  { n: "অনুচ্ছেদ ৯", t: "বিলুপ্তি", secs: [
+    { h: "৯.১ বিলুপ্তির কারণ", p: "আহবান কেবলমাত্র তখনই বিলুপ্ত হতে পারে যদি—", li: ["উদ্দেশ্য অর্জন করা অসম্ভব হয়","পুনরুদ্ধারের সম্ভাবনা না থাকে"] },
+    { h: "৯.২.১ প্রস্তাব", p: "বিলুপ্তি প্রস্তাব কেন্দ্রীয় কমিটির সদস্য (২/৩) কর্তৃক লিখিতভাবে করতে হবে।" },
+    { h: "৯.২.২ অনুমোদন", p: "পূর্ণ সংখ্যাগরিষ্ঠ ভোট (৩/৩) প্রয়োজন।" } ]},
+  { n: "অনুচ্ছেদ ১০", t: "ব্যাখ্যা", secs: [
+    { h: "১০.১ কর্তৃত্ব", p: "কেন্দ্রীয় নির্বাহী কমিটি কর্তৃক সংবিধানের যে কোনও বিধানের ব্যাখ্যা করার ক্ষমতা থাকবে।" },
+    { h: "১০.২ ব্যাখ্যার নীতি", li: ["ব্যাখ্যা সাংগঠনিক উদ্দেশ্যের সাথে সামঞ্জস্যপূর্ণ হবে","সংবিধানের চেতনা আক্ষরিক অর্থের উপর প্রাধান্য পাবে","সংখ্যাগরিষ্ঠ ভোটের ভিত্তিতে সিদ্ধান্ত","বিতর্কিত ব্যাখ্যা সাধারণ পরিষদে উল্লেখ করা হবে"] },
+    { h: "১০.৩ ভাষা", p: "বাংলা এবং ইংরেজি সংস্করণের মধ্যে কোনও দ্বন্দ্ব হলে, বাংলা সংস্করণ প্রাধান্য পাবে।" } ]},
+  { n: "অনুচ্ছেদ ১১", t: "বিবিধ বিধান", secs: [
+    { h: "১১.১ অফিসিয়াল যোগাযোগ", p: "সমস্ত অফিসিয়াল যোগাযোগ হবে:", li: ["বাংলা ভাষায়","সাংগঠনিক লেটারহেডে","অনুমোদিত কর্মকর্তাদের দ্বারা স্বাক্ষরিত","যথাযথভাবে নথিভুক্ত এবং সংরক্ষিত"] },
+    { h: "১১.২ সীল এবং লেটারহেড", p: "সংগঠনের নাম এবং প্রতীক সহ একটি অফিসিয়াল সীল থাকবে।" },
+    { h: "১১.৩ পদাধিকারীদের দায়", li: ["পদাধিকারীরা সাংগঠনিক ঋণের জন্য ব্যক্তিগতভাবে দায়ী থাকবেন না।","ব্যতিক্রম: জালিয়াতি, অবহেলা বা অননুমোদিত কার্যক্রমের ক্ষেত্রে।"] },
+    { h: "১১.৪ রেকর্ড", li: ["সদস্য রেজিস্টার","আর্থিক রেকর্ড","কর্মসূচি প্রতিবেদন","আইনি নথি","চিঠিপত্র ফাইল","সকল রেকর্ড ন্যূনতম ২ বছরের জন্য"] },
+    { h: "১১.৫ বার্ষিক প্রতিবেদন", p: "নির্বাহী কমিটি বার্ষিক প্রতিবেদন প্রকাশ করবে যা থাকবে:", li: ["সাংগঠনিক কার্যক্রম এবং অর্জন","আর্থিক বিবৃতি","সদস্যপদ পরিসংখ্যান","ভবিষ্যৎ পরিকল্পনা","নিরীক্ষকের প্রতিবেদন"] } ]},
+  { n: "উপসংহার", t: "আহবান একটি ডাক", secs: [
+    { p: "আহবান শুধু একটি সংগঠন নয়—এটি বাংলাদেশের মহান স্বাধীনতা যুদ্ধের মূল্যবোধ এবং বাংলাদেশী জাতীয়তাবাদের নীতির উপর ভিত্তি করে ব্যাপক সামাজিক উন্নয়নের একটি আন্দোলনের প্রতীক। শিক্ষা, সাংস্কৃতিক সংরক্ষণ, জীবিকা বৃদ্ধি, যুব ক্ষমতায়ন এবং সামাজিক সচেতনতার মাধ্যমে, আহবান ঠাকুরগাঁও এবং দেশকে একটি অন্তর্ভুক্তিমূলক, টেকসই এবং মর্যাদাপূর্ণ উন্নয়নের মডেলে রূপান্তরিত করতে প্রতিশ্রুতিবদ্ধ। আহবানের সাফল্য শুধুমাত্র সম্পদের উপর নির্ভর করে না, বরং এর সদস্য এবং নেতাদের নিষ্ঠা, সততা এবং ত্যাগের উপর নির্ভর করে। প্রতিটি স্বেচ্ছাসেবক, প্রতিটি কর্মসূচি অংশগ্রহণকারী, প্রতিটি সুবিধাভোগী এই যাত্রায় একটি উন্নত সমাজের অংশীদার—একটি সমাজ যা দারিদ্র্য এবং অজ্ঞতা থেকে মুক্ত, সংস্কৃতি এবং মূল্যবোধে সমৃদ্ধ, ঐক্য এবং উদ্দেশ্যে শক্তিশালী।" },
+    { p: "এই মহান যাত্রা শুরু করার সময়, আমরা আমাদের স্বাধীনতার জন্য জীবন দানকারী অগণিত শহীদদের কাছ থেকে, আমাদের জীবিকার জন্য পরিশ্রমকারী কৃষক এবং শ্রমিকদের কাছ থেকে, আমাদের সংস্কৃতিকে সমৃদ্ধ করা শিল্পী এবং বুদ্ধিজীবীদের কাছ থেকে এবং প্রতিটি দেশপ্রেমিকের কাছ থেকে যারা সমৃদ্ধ বাংলাদেশের স্বপ্ন দেখে, তাদের থেকে অনুপ্রেরণা গ্রহণ করি।" },
+    { p: "আহবান একটি ডাক—কর্মের ডাক, সেবার ডাক, আমরা যে বাংলাদেশের জন্য লড়েছি এবং যা প্রাপ্য তা গড়ে তোলার ডাক।" } ]}
+];
+const FAQ = [
+  { q: "আহবান কি একটি রাজনৈতিক দল?", a: "না। আহবান কাঠামোগত দিক থেকে অরাজনৈতিক একটি সামাজিক উন্নয়ন প্ল্যাটফর্ম। তবে এর সদস্যরা বাংলাদেশের স্বাধীনতার মূল্যবোধ ও বাংলাদেশি জাতীয়তাবাদের আদর্শে বিশ্বাসী।" },
+  { q: "কারা সদস্য হতে পারবেন?", a: "যেকোনো বাংলাদেশি নাগরিক যিনি বাংলাদেশের সার্বভৌমত্বে বিশ্বাসী, বাংলাদেশী জাতীয়তাবাদের নীতির সমর্থক, আহবানের গঠনতন্ত্র ও উদ্দেশ্য গ্রহণ করেন, জাতিবিরোধী বা চরমপন্থী কর্মকাণ্ডে জড়িত নন এবং সমাজের উন্নয়নে অবদান রাখতে ইচ্ছুক।" },
+  { q: "সদস্যপদের ফি কত?", a: "সাধারণ সদস্য: ভর্তি ফি ১০ টাকা ও মাসিক ২০ টাকা। আজীবন সদস্য: এককালীন ২,০০০ টাকা। পৃষ্ঠপোষক সদস্য: ন্যূনতম ৫,০০০ টাকা।" },
+  { q: "ঠাকুরগাঁওয়ের বাইরে থাকলে কীভাবে অংশ নেবো?", a: "অনলাইন ক্যাম্পেইন, কনটেন্ট তৈরি ও মতবিনিময়ের মাধ্যমে নিয়মিত যুক্ত থাকতে পারবেন, এবং ছুটির দিনে মাঠপর্যায়ের কর্মসূচিতে অংশ নিতে পারবেন।" },
+  { q: "কমিটি কীভাবে গঠিত হয়?", a: "৯ সদস্যের কেন্দ্রীয় কার্যনির্বাহী কমিটি (আহ্বায়ক ১, যুগ্ম-আহ্বায়ক ২, সদস্য সচিব ১, সদস্য ৫) সাধারণ সদস্যদের দ্বারা গোপন ব্যালটে দুই বছরের মেয়াদে নির্বাচিত হয়।" },
+  { q: "অর্থ ব্যবস্থাপনা কীভাবে স্বচ্ছ রাখা হয়?", a: "সকল লেনদেন নির্ধারিত অ্যাকাউন্টের মাধ্যমে হয়, কোনো একক ব্যক্তি একা অর্থ উত্তোলন অনুমোদন করতে পারেন না, প্রতিটি ব্যয়ের ভাউচার রাখা হয় এবং বার্ষিক স্বাধীন নিরীক্ষা সাধারণ পরিষদে উপস্থাপন করা হয়।" }
+];
+
+/* =====================================================================
+   রেন্ডারিং
+   ===================================================================== */
 const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
 const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const svg = (k, sw = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${ICONS[k] || ICONS.star}</svg>`;
 const ICONS = {
-  bulb:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',
+  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+  music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+  flag:'<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>',
+  scale:'<path d="M12 3v18M5 21h14M3 7h18M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/>',
   star:'<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
-  eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>',
-  cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
   users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
-  flag:'<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>'
+  heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
+  home:'<path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/>',
+  brief:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>',
+  globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>'
 };
 const SOCIAL = {
   facebook:'<path d="M14 9h3V5h-3c-2.8 0-4 1.7-4 4.5V11H7v4h3v8h4v-8h3l1-4h-4V9.5c0-.4.2-.5.5-.5z"/>',
@@ -585,47 +1076,123 @@ const SOCIAL = {
   instagram:'<path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-9.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/>',
   x:'<path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.8 2.3h7l4.8 6.4zm-1.2 17.9h1.9L7.1 4.2H5.1z"/>'
 };
+const checks = arr => arr.map(x => `<li>${esc(x)}</li>`).join("");
 
-/* ---------- render data sections ---------- */
-$("#stats").innerHTML = CONFIG.stats.map(s =>
-  `<div class="stat"><div class="num" data-to="${s.value}" data-suf="${esc(s.suffix)}">${bn(0)}</div><div class="lbl">${esc(s.label)}</div></div>`).join("");
+/* marquee */
+const mq = ["শিক্ষা","সংস্কৃতি","সুশাসন","যুব উন্নয়ন","নারীর ক্ষমতায়ন","স্বাস্থ্য","জাতীয় ঐক্য","বাংলাদেশ জিন্দাবাদ"].map(w => `<span>${w}</span>`).join("");
+$("#marquee").innerHTML = mq + mq;
 
-$("#missionGrid").innerHTML = CONFIG.mission.map(m =>
-  `<div class="m-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${ICONS[m.icon]||ICONS.star}</svg></div><h3>${esc(m.title)}</h3><p>${esc(m.text)}</p></div>`).join("");
+/* stats */
+$("#stats").insertAdjacentHTML("beforeend", STATS.map(s =>
+  `<div class="stat"><div class="num" data-to="${s.value}" data-suf="${esc(s.suffix)}">${bn(0)}</div><div class="lbl">${esc(s.label)}</div></div>`).join(""));
 
-const stLabel = {done:"সম্পন্ন", now:"চলমান", next:""};
+/* objectives tabs */
+const showTab = i => {
+  const o = OBJECTIVES[i];
+  document.querySelectorAll(".tab-btn").forEach((b, j) => { b.classList.toggle("on", i === j); b.setAttribute("aria-selected", i === j); });
+  $("#tabPanel").innerHTML = `<div class="fade-in"><div class="ic">${svg(o.icon)}</div><div class="code">${o.code}</div><h3>${esc(o.title)}</h3><ul class="checks">${checks(o.li)}</ul></div>`;
+};
+$("#tabList").innerHTML = OBJECTIVES.map((o, i) => `<button class="tab-btn" role="tab" data-i="${i}"><span class="n">${bn(i + 1)}</span>${esc(o.title)}</button>`).join("");
+$("#tabList").addEventListener("click", e => { const b = e.target.closest(".tab-btn"); if (b) showTab(+b.dataset.i); });
+showTab(0);
+
+/* vision + goals */
+$("#visList").innerHTML = VISION.map(([ic, t]) => `<div class="vis-item"><div class="ic">${svg(ic)}</div><div>${esc(t)}</div></div>`).join("");
+$("#goal5").innerHTML = checks(GOALS5);
+$("#goal10").innerHTML = checks(GOALS10);
+
+/* membership */
+$("#elig").innerHTML = ELIG.map((e, i) => `<div class="reveal"><b>${bn(i + 1)}</b>${esc(e)}</div>`).join("");
+$("#plans").innerHTML = PLANS.map(p => `<div class="plan reveal ${p.feat ? "feat" : ""}">${p.feat ? '<span class="ribbon">জনপ্রিয়</span>' : ""}
+  <h3>${esc(p.key)}</h3><div class="price">৳${p.price}<small>${p.unit}</small></div><div class="sub">${esc(p.sub)}</div>
+  <ul class="checks">${checks(p.li)}</ul><a href="#join" class="btn ${p.feat ? "btn-red" : "btn-ghost"}" data-plan="${esc(p.key)}">আবেদন করুন</a></div>`).join("");
+$("#fType").innerHTML = PLANS.map(p => `<option>${esc(p.key)}</option>`).join("");
+$("#plans").addEventListener("click", e => { const a = e.target.closest("[data-plan]"); if (a) $("#fType").value = a.dataset.plan; });
+
+/* org chart */
+const node = (key, m, top) => `<div class="node ${top ? "top" : ""}" data-role="${key}" tabindex="0" role="button">
+  <div class="avatar"><div ${m.photo ? `style="background-image:url('${esc(m.photo)}')"` : ""}>${m.photo ? "" : "আ"}</div></div>
+  <div class="role">${ROLES[key].title}</div><div class="nm">${esc(m.name || "নাম ঘোষণা করা হবে")}</div><div class="more">দায়িত্ব দেখুন ↓</div></div>`;
+const C = CONFIG.committee;
+$("#org").innerHTML = [
+  `<div class="org-row">${C.convener.map(m => node("convener", m, true)).join("")}</div>`,
+  `<div class="org-row">${C.joint.map(m => node("joint", m)).join("")}${C.secretary.map(m => node("secretary", m)).join("")}</div>`,
+  `<div class="org-row">${C.members.map(m => node("members", m)).join("")}</div>`
+].join("");
+const showDuties = key => {
+  const d = $("#duties"), r = ROLES[key];
+  document.querySelectorAll(".node").forEach(n => n.classList.toggle("on", n.dataset.role === key));
+  d.innerHTML = `<div class="fade-in"><h3><span>${r.title}</span> — প্রধান দায়িত্বসমূহ <small style="color:var(--muted);font-weight:500">(${bn(r.count)} জন)</small></h3><ul class="checks">${checks(r.duties)}</ul></div>`;
+  d.classList.add("show");
+};
+$("#org").addEventListener("click", e => { const n = e.target.closest(".node"); if (n) showDuties(n.dataset.role); });
+$("#org").addEventListener("keydown", e => { const n = e.target.closest(".node"); if (n && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); showDuties(n.dataset.role); } });
+$("#facts").innerHTML = FACTS.map(f => `<div class="fact reveal"><h4>${f.h}</h4><ul class="checks">${checks(f.li)}</ul></div>`).join("");
+
+/* principles + partners */
+$("#doList").innerHTML = checks(DOS);
+$("#dontList").innerHTML = checks(DONTS);
+$("#partnerGrid").innerHTML = PARTNERS.map(p => `<div class="p-card reveal"><div class="ic">${svg(p.icon)}</div><h3>${p.h}</h3><ul>${p.li.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+
+/* roadmap */
+const stLabel = { done: "সম্পন্ন", now: "চলমান", next: "" };
 $("#timeline").innerHTML = CONFIG.roadmap.map(r =>
-  `<div class="t-item ${r.status} reveal"><div class="t-box"><div class="phase">${esc(r.phase)}${stLabel[r.status]?`<span class="badge">${stLabel[r.status]}</span>`:""}</div><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p></div><div class="dot"></div></div>`).join("");
+  `<div class="t-item ${r.status} reveal"><div class="t-box"><div class="phase">${esc(r.phase)}${stLabel[r.status] ? `<span class="badge">${stLabel[r.status]}</span>` : ""}</div><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p></div><div class="dot"></div></div>`).join("");
 
+/* events */
 $("#evGrid").innerHTML = CONFIG.events.map(e =>
-  `<article class="ev reveal"><div class="img ${e.image?"":"ph"}" ${e.image?`style="background-image:url('${esc(e.image)}')"`:""}>${e.image?"":'<img src="assets/logo.jpg" alt="">'}<span class="date">${esc(e.date)}</span></div><div class="body"><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p></div></article>`).join("");
+  `<article class="ev reveal"><div class="img ${e.image ? "" : "ph"}" ${e.image ? `style="background-image:url('${esc(e.image)}')"` : ""}>${e.image ? "" : '<img src="assets/logo.jpg" alt="">'}<span class="date">${esc(e.date)}</span></div><div class="body"><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p></div></article>`).join("");
 
-$("#teamGrid").innerHTML = CONFIG.team.map(t =>
-  `<div class="member reveal"><div class="avatar"><div ${t.photo?`style="background-image:url('${esc(t.photo)}')"`:""}>${t.photo?"":"আ"}</div></div><h3>${esc(t.name)}</h3><div class="role">${esc(t.role)}</div><div class="inst">${esc(t.inst)}</div></div>`).join("");
+/* constitution accordion */
+$("#constList").innerHTML = CONSTITUTION.map(a => `<div class="acc"><button aria-expanded="false"><span class="an">${a.n}</span><span class="t">${a.t}</span><span class="pm">+</span></button>
+  <div class="ans"><div class="inner">${a.secs.map(s => {
+    const m = s.h && s.h.match(/^([০-৯.]+)\s+(.*)$/);
+    return (s.h ? `<h4>${m ? `<span class="c">${m[1]}</span>${esc(m[2])}` : esc(s.h)}</h4>` : "") +
+      (s.p ? `<p>${esc(s.p)}</p>` : "") + (s.li ? `<ul>${s.li.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "") + (s.p2 ? `<p>${esc(s.p2)}</p>` : "");
+  }).join("")}</div></div></div>`).join("");
 
-$("#chips").innerHTML = CONFIG.interests.map((x,i) =>
-  `<input type="checkbox" id="c${i}" value="${esc(x)}"><label for="c${i}">${esc(x)}</label>`).join("");
+/* accordions (constitution + faq) */
+$("#faqList").innerHTML = FAQ.map(f => `<div class="faq-item reveal"><button aria-expanded="false">${esc(f.q)}<span class="pm">+</span></button><div class="ans"><p>${esc(f.a)}</p></div></div>`).join("");
+document.querySelectorAll(".acc > button, .faq-item > button").forEach(b => b.addEventListener("click", () => {
+  const item = b.parentElement, ans = item.querySelector(".ans"), open = item.classList.toggle("open");
+  b.setAttribute("aria-expanded", open); ans.style.maxHeight = open ? ans.scrollHeight + "px" : 0;
+}));
 
-$("#faqList").innerHTML = CONFIG.faq.map(f =>
-  `<div class="faq-item reveal"><button aria-expanded="false">${esc(f.q)}<span class="pm">+</span></button><div class="ans"><p>${esc(f.a)}</p></div></div>`).join("");
+/* lightbox */
+const PAGES = Array.from({ length: 16 }, (_, i) => `assets/constitution/page-${String(i + 1).padStart(2, "0")}.jpg`);
+$("#thumbs").innerHTML = PAGES.map((p, i) => `<button data-i="${i}" aria-label="পাতা ${bn(i + 1)}"><img src="${p}" alt="" loading="lazy"></button>`).join("");
+let lbi = 0;
+const lb = $("#lb"), lbShow = i => { lbi = (i + PAGES.length) % PAGES.length; $("#lbImg").src = PAGES[lbi]; $("#lbCnt").textContent = `পাতা ${bn(lbi + 1)} / ${bn(PAGES.length)}`; };
+const lbOpen = i => { lbShow(i); lb.classList.add("show"); document.body.classList.add("lock"); };
+const lbClose = () => { lb.classList.remove("show"); document.body.classList.remove("lock"); };
+$("#thumbs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) lbOpen(+b.dataset.i); });
+lb.querySelector(".x").onclick = lbClose;
+lb.querySelector(".pv").onclick = () => lbShow(lbi - 1);
+lb.querySelector(".nx").onclick = () => lbShow(lbi + 1);
+lb.addEventListener("click", e => { if (e.target === lb) lbClose(); });
+addEventListener("keydown", e => { if (!lb.classList.contains("show")) return;
+  if (e.key === "Escape") lbClose(); if (e.key === "ArrowLeft") lbShow(lbi - 1); if (e.key === "ArrowRight") lbShow(lbi + 1); });
 
-$("#socials").innerHTML = Object.entries(CONFIG.socials).filter(([,u])=>u).map(([k,u]) =>
+/* join form chips */
+$("#chips").innerHTML = CONFIG.interests.map((x, i) => `<input type="checkbox" id="c${i}" value="${esc(x)}"><label for="c${i}">${esc(x)}</label>`).join("");
+
+/* socials + contact */
+$("#socials").innerHTML = Object.entries(CONFIG.socials).filter(([, u]) => u).map(([k, u]) =>
   `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${k}"><svg viewBox="0 0 24 24">${SOCIAL[k]}</svg></a>`).join("");
-
 const c = CONFIG.contact;
 $("#contactList").innerHTML = [
   c.address && `<li>📍 ${esc(c.address)}</li>`,
-  c.phone && `<li>📞 <a href="tel:${esc(c.phone.replace(/\s|-/g,""))}">${esc(c.phone)}</a></li>`,
+  c.phone && `<li>📞 <a href="tel:${esc(c.phone.replace(/[\s-]/g, ""))}">${esc(c.phone)}</a></li>`,
   c.email && `<li>✉️ <a href="mailto:${esc(c.email)}">${esc(c.email)}</a></li>`,
   `<li><a href="#join">👉 যুক্ত হওয়ার ফর্ম</a></li>`
 ].filter(Boolean).join("");
 $("#yr").textContent = bn(new Date().getFullYear());
 
-/* ---------- typed tagline ---------- */
+/* typed tagline */
 (() => {
   const el = $("#typed"), words = CONFIG.typed; let w = 0, i = 0, del = false;
   const tick = () => {
-    const word = words[w], chars = [...word];
+    const chars = [...words[w]];
     el.textContent = chars.slice(0, i).join("");
     if (!del && i < chars.length) i++;
     else if (del && i > 0) i--;
@@ -636,79 +1203,105 @@ $("#yr").textContent = bn(new Date().getFullYear());
   tick();
 })();
 
-/* ---------- floating leaves ---------- */
+/* floating leaves */
 (() => {
   const hv = $("#heroVisual");
   for (let k = 0; k < 7; k++) {
     const l = document.createElement("span"); l.className = "leaf";
     l.style.left = (15 + Math.random() * 70) + "%"; l.style.bottom = (Math.random() * 20) + "%";
-    l.style.animationDelay = (k * 1.3) + "s"; l.style.transform = `scale(${.6 + Math.random() * .7})`;
+    l.style.animationDelay = (k * 1.3) + "s";
     hv.appendChild(l);
   }
 })();
 
-/* ---------- reveal + counters ---------- */
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  e.target.classList.add("in"); io.unobserve(e.target);
-}), { threshold: .12 });
+/* reveal + counters */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .1 });
 document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 3) * 0.08 + "s"; io.observe(el); });
-
+const fmt = v => bn(v.toLocaleString("en-US"));
 const co = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return; co.unobserve(e.target);
-  const to = +e.target.dataset.to, suf = e.target.dataset.suf, t0 = performance.now(), dur = 1600;
-  const step = now => { const p = Math.min((now - t0) / dur, 1), v = Math.round(to * (1 - Math.pow(1 - p, 3)));
-    e.target.textContent = bn(v) + suf; if (p < 1) requestAnimationFrame(step); };
+  const to = +e.target.dataset.to, suf = e.target.dataset.suf, t0 = performance.now(), dur = 1800;
+  const step = now => { const p = Math.min((now - t0) / dur, 1); e.target.textContent = fmt(Math.round(to * (1 - Math.pow(1 - p, 3)))) + suf; if (p < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }), { threshold: .5 });
 document.querySelectorAll(".num[data-to]").forEach(n => co.observe(n));
 
-/* ---------- nav, scroll-spy, progress, to-top ---------- */
+/* nav, scroll-spy, progress, to-top */
 const nav = $("#nav"), links = [...document.querySelectorAll("#menu a")], toTop = $("#toTop"), prog = $("#progress");
+const sections = [...document.querySelectorAll("section[id]")];
 const onScroll = () => {
   const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
   nav.classList.toggle("scrolled", y > 40); toTop.classList.toggle("show", y > 600);
-  prog.style.width = (y / h * 100) + "%";
-  let cur = "";
-  document.querySelectorAll("section[id]").forEach(s => { if (y >= s.offsetTop - 140) cur = s.id; });
+  prog.style.width = (h > 0 ? y / h * 100 : 0) + "%";
+  let cur = ""; sections.forEach(s => { if (y >= s.offsetTop - 140) cur = s.id; });
   links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
 };
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
 toTop.onclick = () => scrollTo({ top: 0 });
-
 const burger = $("#burger"), menu = $("#menu");
 burger.onclick = () => { burger.classList.toggle("open"); menu.classList.toggle("open"); };
 links.forEach(a => a.addEventListener("click", () => { burger.classList.remove("open"); menu.classList.remove("open"); }));
 
-/* ---------- FAQ ---------- */
-document.querySelectorAll(".faq-item button").forEach(b => b.onclick = () => {
-  const item = b.parentElement, ans = item.querySelector(".ans"), open = item.classList.toggle("open");
-  b.setAttribute("aria-expanded", open); ans.style.maxHeight = open ? ans.scrollHeight + "px" : 0;
-});
-
-/* ---------- toast ---------- */
+/* toast */
 const toast = (msg, bad) => { const t = $("#toast"); t.textContent = msg; t.style.background = bad ? "var(--red)" : "var(--green)"; t.style.color = bad ? "#fff" : "#000";
   t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 3800); };
 
-/* ---------- join form ---------- */
-$("#formNote").textContent = c.whatsapp ? "সাবমিট করলে আপনার তথ্য WhatsApp-এর মাধ্যমে আমাদের কাছে পৌঁছাবে।"
+/* join form */
+$("#formNote").textContent = c.googleForm ? "সাবমিট করলে আমাদের অফিসিয়াল আবেদন ফর্ম খুলবে।"
+  : c.whatsapp ? "সাবমিট করলে আপনার তথ্য WhatsApp-এর মাধ্যমে আমাদের কাছে পৌঁছাবে।"
   : c.email ? "সাবমিট করলে আপনার ইমেইল অ্যাপে বার্তাটি তৈরি হবে।" : "আপনার তথ্য গোপন রাখা হবে।";
-
 $("#joinForm").addEventListener("submit", ev => {
   ev.preventDefault();
-  const name = $("#fName").value.trim(), phone = $("#fPhone").value.trim(), inst = $("#fInst").value.trim(), upa = $("#fUpa").value;
+  const v = id => $(id).value.trim();
+  const name = v("#fName"), phone = v("#fPhone"), inst = v("#fInst"), upa = v("#fUpa"), type = v("#fType");
   if (!name || !phone || !inst || !upa) return toast("অনুগ্রহ করে * চিহ্নিত সব ঘর পূরণ করুন", true);
   if (!/^(\+?88)?01[3-9]\d{8}$/.test(phone.replace(/[\s-]/g, ""))) return toast("সঠিক মোবাইল নম্বর দিন", true);
+  if (!$("#fAgree").checked) return toast("গঠনতন্ত্র মেনে চলার সম্মতি দিন", true);
   const ints = [...document.querySelectorAll("#chips input:checked")].map(i => i.value).join(", ");
-  const msg = `আহবান — যুক্ত হওয়ার আবেদন\n\nনাম: ${name}\nমোবাইল: ${phone}\nপ্রতিষ্ঠান: ${inst}\nউপজেলা: ${upa}\nআগ্রহ: ${ints || "-"}\nমতামত: ${$("#fMsg").value.trim() || "-"}`;
-
-  if (c.googleForm) { window.open(c.googleForm, "_blank"); }
-  else if (c.whatsapp) { window.open(`https://wa.me/${c.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank"); }
-  else if (c.email) { location.href = `mailto:${c.email}?subject=${encodeURIComponent("আহবান — যুক্ত হওয়ার আবেদন")}&body=${encodeURIComponent(msg)}`; }
-  else { try { const all = JSON.parse(localStorage.getItem("ahban_apps") || "[]"); all.push({ name, phone, inst, upa, ints, at: new Date().toISOString() }); localStorage.setItem("ahban_apps", JSON.stringify(all)); } catch {} }
+  const msg = `আহবান — সদস্যপদের আবেদন\n\nনাম: ${name}\nমোবাইল: ${phone}\nপ্রতিষ্ঠান: ${inst}\nউপজেলা: ${upa}\nসদস্যপদ: ${type}\nআগ্রহ: ${ints || "-"}\nমতামত: ${v("#fMsg") || "-"}`;
+  if (c.googleForm) window.open(c.googleForm, "_blank", "noopener");
+  else if (c.whatsapp) window.open(`https://wa.me/${c.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  else if (c.email) location.href = `mailto:${c.email}?subject=${encodeURIComponent("আহবান — সদস্যপদের আবেদন")}&body=${encodeURIComponent(msg)}`;
+  else { toast("যোগাযোগের মাধ্যম এখনো যুক্ত করা হয়নি — শীঘ্রই চালু হবে।", true); return; }
   toast("ধন্যবাদ! আহবানে সাড়া দেওয়ার জন্য। আমরা শীঘ্রই যোগাযোগ করবো।");
   ev.target.reset();
 });
+
+/* ============ PREMIUM INTERACTIONS ============ */
+/* preloader */
+const hideLoader = () => $("#loader").classList.add("done");
+addEventListener("load", () => setTimeout(hideLoader, 350));
+setTimeout(hideLoader, 3500);
+
+/* cursor-follow spotlight border on cards */
+const SPOT = ".why-card,.stat,.plan,.p-card,.fact,.ev,.node,.goal-card,.prin-box,.vis-item,.side-card,form.card,.elig div,.t-box,.acc";
+document.querySelectorAll(SPOT).forEach(el => {
+  el.classList.add("spot");
+  el.addEventListener("pointermove", e => { const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", (e.clientX - r.left) + "px"); el.style.setProperty("--my", (e.clientY - r.top) + "px"); });
+});
+
+if (matchMedia("(pointer:fine)").matches && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+  /* custom cursor */
+  const cur = $("#cur"), ring = $("#curRing"); let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+  addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; cur.style.transform = `translate(${mx - 3}px,${my - 3}px)`; });
+  const loop = () => { rx += (mx - rx) * .18; ry += (my - ry) * .18; ring.style.transform = `translate(${rx - ring.offsetWidth / 2}px,${ry - ring.offsetHeight / 2}px)`; requestAnimationFrame(loop); };
+  loop();
+  document.addEventListener("pointerover", e => ring.classList.toggle("hov", !!e.target.closest("a,button,.node,label,input,select,textarea")));
+
+  /* magnetic buttons */
+  document.querySelectorAll(".btn").forEach(b => {
+    b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect();
+      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; });
+    b.addEventListener("pointerleave", () => b.style.transform = "");
+  });
+
+  /* hero parallax */
+  const hv = $("#heroVisual"), word = document.querySelector(".bg-word");
+  addEventListener("pointermove", e => { if (scrollY > innerHeight) return;
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    hv.style.transform = `translate(${x * 18}px,${y * 18}px)`; word.style.transform = `translateX(calc(-50% + ${x * -30}px))`; });
+}
 </script>
 </body>
 </html>
