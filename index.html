@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>আহবান — সম্ভাবনার নতুন দিগন্ত | ঠাকুরগাঁও</title>
+<meta name="description" content="আহবান — ঠাকুরগাঁওয়ের মেধাবী শিক্ষার্থীদের একটি প্ল্যাটফর্ম। মেধা, সচেতনতা ও স্মার্ট নেতৃত্বের মাধ্যমে বাংলাদেশি জাতীয়তাবাদের আদর্শকে এগিয়ে নেওয়ার অঙ্গীকার।">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="আহবান — সম্ভাবনার নতুন দিগন্ত">
+<meta property="og:description" content="ঠাকুরগাঁওয়ের মেধাবী শিক্ষার্থীদের প্ল্যাটফর্ম। আমাদের সাথে যুক্ত হোন।">
+<meta property="og:image" content="assets/logo.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@500;700;800;900&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --black:#0a0a0a; --ink:#111214; --card:#16171a; --line:#26282d;
+  --white:#f7f5f0; --muted:#a7a9ae;
+  --red:#e8141c; --red-deep:#b30d13;
+  --green:#1db07a; --green-soft:#2fd394;
+  --paper:#d9b77c; --paper-ink:#3a2a12;
+  --radius:18px;
+  --head:'Noto Sans Bengali','Hind Siliguri',sans-serif;
+  --body:'Hind Siliguri','Noto Sans Bengali',sans-serif;
+  --serif:'Tiro Bangla',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--body);background:var(--black);color:var(--white);line-height:1.75;font-size:17px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:min(1180px,92%);margin-inline:auto}
+section{padding:110px 0;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--green-soft);letter-spacing:.5px;font-size:.95rem;margin-bottom:14px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--green)}
+h1,h2,h3{font-family:var(--head);line-height:1.3}
+h2.title{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800;margin-bottom:18px}
+h2.title .r{color:var(--red)}
+.lead{color:var(--muted);font-size:1.08rem;max-width:720px}
+.center{text-align:center}.center .lead{margin-inline:auto}
+.center .eyebrow::after{content:"";width:28px;height:2px;background:var(--green)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:999px;font-weight:600;font-size:1rem;border:2px solid transparent;cursor:pointer;transition:.3s;font-family:var(--body)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 30px -10px rgba(232,20,28,.7)}
+.btn-red:hover{background:var(--red-deep);transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.25);color:#fff}
+.btn-ghost:hover{border-color:var(--green);color:var(--green-soft)}
+.btn svg{width:18px;height:18px}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:.35s;padding:18px 0}
+.nav.scrolled{background:rgba(10,10,10,.88);backdrop-filter:blur(14px);padding:10px 0;border-bottom:1px solid var(--line)}
+.nav .container{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--head);font-weight:900;font-size:1.5rem;color:var(--red)}
+.brand img{width:44px;height:44px;border-radius:12px;object-fit:cover}
+.nav ul{display:flex;gap:6px;list-style:none;align-items:center}
+.nav ul a{padding:8px 14px;border-radius:999px;font-weight:500;color:#d8d8d8;transition:.25s;font-size:.98rem}
+.nav ul a:hover,.nav ul a.active{color:#fff;background:rgba(255,255,255,.07)}
+.nav ul a.active{color:var(--green-soft)}
+.nav .cta{background:var(--red);color:#fff!important;margin-left:8px}
+.nav .cta:hover{background:var(--red-deep)!important}
+.burger{display:none;background:none;border:0;cursor:pointer;width:42px;height:42px;position:relative}
+.burger span{position:absolute;left:9px;right:9px;height:2px;background:#fff;transition:.3s}
+.burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:20px}.burger span:nth-child(3){top:26px}
+.burger.open span:nth-child(1){top:20px;transform:rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){top:20px;transform:rotate(-45deg)}
+
+/* ---------- hero ---------- */
+.hero{min-height:100vh;display:flex;align-items:center;padding:130px 0 80px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(600px 400px at 80% 30%,rgba(29,176,122,.16),transparent 70%),
+  radial-gradient(700px 500px at 10% 90%,rgba(232,20,28,.16),transparent 70%)}
+.hero .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(circle at 50% 50%,#000 30%,transparent 75%)}
+.hero .container{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;position:relative}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);font-size:.92rem;color:#ddd;margin-bottom:26px}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(29,176,122,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(29,176,122,0)}100%{box-shadow:0 0 0 0 rgba(29,176,122,0)}}
+.hero h1{font-size:clamp(4rem,11vw,8.5rem);font-weight:900;color:var(--red);line-height:1.05;letter-spacing:-1px;text-shadow:0 20px 60px rgba(232,20,28,.35)}
+.hero .tag{font-family:var(--head);font-size:clamp(1.3rem,2.6vw,1.9rem);font-weight:700;margin:8px 0 22px}
+.hero .tag .typed{color:var(--green-soft);border-right:2px solid var(--green-soft);padding-right:4px;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{border-color:transparent}}
+.hero p.desc{color:#c9cacd;font-size:1.12rem;max-width:560px;margin-bottom:34px}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-visual{position:relative;aspect-ratio:1;max-width:460px;justify-self:center;width:100%}
+.hero-visual .ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(255,255,255,.15);animation:spin 40s linear infinite}
+.hero-visual .ring:nth-child(2){inset:8%;border:1px solid rgba(29,176,122,.25);animation-duration:28s;animation-direction:reverse}
+.hero-visual .ring::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 20px var(--red)}
+.hero-visual .ring:nth-child(2)::after{background:var(--green);box-shadow:0 0 20px var(--green)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-visual .logo-wrap{position:absolute;inset:16%;border-radius:32px;overflow:hidden;box-shadow:0 40px 80px -20px rgba(0,0,0,.9),0 0 0 1px var(--line);animation:float 6s ease-in-out infinite}
+.hero-visual .logo-wrap img{width:100%;height:100%;object-fit:cover}
+@keyframes float{50%{transform:translateY(-14px)}}
+.leaf{position:absolute;width:14px;height:24px;background:var(--green);border-radius:0 100% 0 100%;opacity:.0;animation:leaf 9s linear infinite}
+@keyframes leaf{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:.8}100%{opacity:0;transform:translateY(-420px) translateX(80px) rotate(360deg)}}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:.85rem;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-hint .mouse{width:22px;height:34px;border:2px solid #555;border-radius:12px;position:relative}
+.scroll-hint .mouse::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;background:var(--green);border-radius:2px;transform:translateX(-50%);animation:wheel 1.6s infinite}
+@keyframes wheel{to{opacity:0;transform:translate(-50%,10px)}}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--red);padding:16px 0;overflow:hidden;transform:rotate(-1.2deg);margin:-10px -20px 0;position:relative;z-index:2}
+.marquee .track{display:flex;gap:48px;width:max-content;animation:mq 30s linear infinite;font-family:var(--head);font-weight:800;font-size:1.25rem;white-space:nowrap}
+.marquee .track span{display:flex;align-items:center;gap:48px}
+.marquee .track span::after{content:"✦";color:#000}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- about ---------- */
+.about .container{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about-text p{color:#cfd0d3;margin-bottom:16px}
+.about-text strong{color:#fff}
+.highlight{border-left:3px solid var(--green);padding:14px 20px;background:linear-gradient(90deg,rgba(29,176,122,.1),transparent);border-radius:0 12px 12px 0;margin:24px 0;font-style:italic;color:#e6e6e6}
+.about-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;transition:.35s}
+.stat:hover{border-color:var(--red);transform:translateY(-4px)}
+.stat .num{font-family:var(--head);font-size:2.6rem;font-weight:900;color:var(--red);line-height:1}
+.stat:nth-child(even) .num{color:var(--green-soft)}
+.stat .lbl{color:var(--muted);margin-top:10px;font-size:.98rem}
+.about-cards .stat:nth-child(2){transform:translateY(30px)}
+.about-cards .stat:nth-child(4){transform:translateY(30px)}
+
+/* ---------- why ---------- */
+.why{background:var(--ink)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.why-card{padding:34px 30px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden;transition:.35s}
+.why-card::before{content:attr(data-n);position:absolute;right:18px;top:6px;font-family:var(--head);font-size:5rem;font-weight:900;color:rgba(255,255,255,.04)}
+.why-card:hover{transform:translateY(-6px);border-color:rgba(29,176,122,.5)}
+.why-card .ic{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:rgba(232,20,28,.12);color:var(--red);margin-bottom:20px}
+.why-card .ic svg{width:26px;height:26px}
+.why-card h3{font-size:1.3rem;margin-bottom:10px}
+.why-card p{color:var(--muted)}
+
+/* ---------- mission ---------- */
+.mission-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.m-card{padding:30px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(160deg,#17181b,#0f1012);transition:.35s;position:relative}
+.m-card:hover{border-color:var(--green)}
+.m-card:hover .ic{background:var(--green);color:#000}
+.m-card .ic{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(29,176,122,.5);color:var(--green-soft);margin-bottom:18px;transition:.35s}
+.m-card .ic svg{width:24px;height:24px}
+.m-card h3{font-size:1.22rem;margin-bottom:8px}
+.m-card p{color:var(--muted);font-size:.98rem}
+
+/* ---------- letter (parchment) ---------- */
+.letter{background:var(--ink)}
+.parchment{max-width:880px;margin:50px auto 0;padding:clamp(30px,6vw,70px);border-radius:6px;color:var(--paper-ink);font-family:var(--serif);font-size:1.15rem;line-height:2;position:relative;
+  background:
+   radial-gradient(circle at 20% 15%,rgba(255,255,255,.35),transparent 40%),
+   radial-gradient(circle at 85% 80%,rgba(120,70,10,.25),transparent 45%),
+   linear-gradient(135deg,#e4c48a,#cfa55f 55%,#d9b77c);
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.8),inset 0 0 80px rgba(100,60,10,.35)}
+.parchment::after{content:"";position:absolute;inset:14px;border:1px solid rgba(58,42,18,.25);border-radius:4px;pointer-events:none}
+.parchment p{margin-bottom:18px;text-align:justify}
+.parchment .salam{text-align:center;font-size:1.3rem;margin-bottom:26px}
+.parchment .q{text-align:center;font-size:1.35rem;color:#7a0b0f;margin:30px 0}
+.parchment .sign{text-align:center;margin-top:30px;font-size:1.25rem}
+.parchment .sign b{display:block;color:#7a0b0f;font-size:1.5rem}
+.parchment .seal{position:absolute;right:-24px;bottom:-24px;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff3b42,#9e0a10);display:grid;place-items:center;color:#fff;font-family:var(--head);font-weight:900;font-size:1.05rem;box-shadow:0 10px 25px rgba(0,0,0,.5);transform:rotate(-12deg);border:3px dashed rgba(255,255,255,.35)}
+
+/* ---------- roadmap ---------- */
+.timeline{position:relative;max-width:900px;margin:60px auto 0}
+.timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(var(--red),var(--green));transform:translateX(-50%)}
+.t-item{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;margin-bottom:40px}
+.t-item .dot{width:22px;height:22px;border-radius:50%;background:var(--black);border:3px solid var(--red);justify-self:center;z-index:1}
+.t-item.done .dot{background:var(--green);border-color:var(--green)}
+.t-item.now .dot{border-color:var(--green);box-shadow:0 0 0 6px rgba(29,176,122,.2);animation:pulse 2s infinite}
+.t-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px}
+.t-box .phase{font-size:.85rem;font-weight:600;color:var(--green-soft);margin-bottom:4px}
+.t-box h3{font-size:1.2rem;margin-bottom:6px}
+.t-box p{color:var(--muted);font-size:.97rem}
+.t-item:nth-child(odd) .t-box{grid-column:1;text-align:right}
+.t-item:nth-child(odd) .dot{grid-column:2;grid-row:1}
+.t-item:nth-child(even) .t-box{grid-column:3}
+.t-item:nth-child(even) .dot{grid-column:2;grid-row:1}
+.badge{display:inline-block;font-size:.75rem;padding:2px 10px;border-radius:999px;background:rgba(29,176,122,.15);color:var(--green-soft);margin-left:6px;vertical-align:middle}
+
+/* ---------- activities / gallery ---------- */
+.events{background:var(--ink)}
+.ev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.ev{border-radius:var(--radius);overflow:hidden;background:var(--card);border:1px solid var(--line);transition:.35s;display:flex;flex-direction:column}
+.ev:hover{transform:translateY(-6px);border-color:var(--red)}
+.ev .img{aspect-ratio:16/10;background:#1c1d21 center/cover;position:relative;display:grid;place-items:center}
+.ev .img.ph{background:repeating-linear-gradient(45deg,#18191c 0 14px,#1c1d21 14px 28px)}
+.ev .img.ph img{width:70px;opacity:.35;border-radius:12px}
+.ev .date{position:absolute;left:14px;top:14px;background:var(--red);color:#fff;font-weight:600;font-size:.85rem;padding:4px 12px;border-radius:999px}
+.ev .body{padding:22px 24px;flex:1}
+.ev h3{font-size:1.15rem;margin-bottom:6px}
+.ev p{color:var(--muted);font-size:.96rem}
+
+/* ---------- team ---------- */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px}
+.member{text-align:center;padding:30px 20px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);transition:.35s}
+.member:hover{border-color:var(--green);transform:translateY(-4px)}
+.avatar{width:110px;height:110px;margin:0 auto 18px;border-radius:50%;padding:3px;background:conic-gradient(var(--red),var(--green),var(--red))}
+.avatar div{width:100%;height:100%;border-radius:50%;background:#1c1d21 center/cover;display:grid;place-items:center;font-family:var(--head);font-size:2.2rem;font-weight:800;color:#555;border:3px solid var(--card)}
+.member h3{font-size:1.1rem}
+.member .role{color:var(--green-soft);font-size:.92rem}
+.member .inst{color:var(--muted);font-size:.88rem;margin-top:4px}
+
+/* ---------- join ---------- */
+.join{background:linear-gradient(180deg,var(--black),#120405)}
+.join .container{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+.join-info .perks{list-style:none;margin-top:28px}
+.join-info .perks li{display:flex;gap:14px;margin-bottom:16px;color:#d6d6d6}
+.join-info .perks li::before{content:"✓";flex:0 0 28px;height:28px;border-radius:50%;background:rgba(29,176,122,.15);color:var(--green-soft);display:grid;place-items:center;font-weight:700}
+form.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px;box-shadow:0 30px 80px -30px rgba(232,20,28,.35)}
+.field{margin-bottom:18px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-weight:500;margin-bottom:7px;font-size:.95rem}
+input,select,textarea{width:100%;padding:13px 16px;border-radius:12px;background:#0e0f11;border:1px solid var(--line);color:#fff;font-family:var(--body);font-size:1rem;transition:.25s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(29,176,122,.15)}
+textarea{min-height:100px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips input{display:none}
+.chips label{margin:0;padding:8px 16px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-size:.92rem;color:#ccc;transition:.2s}
+.chips input:checked+label{background:var(--green);border-color:var(--green);color:#000;font-weight:600}
+.form-note{font-size:.85rem;color:var(--muted);margin-top:14px}
+form .btn{width:100%;justify-content:center;margin-top:6px}
+
+/* ---------- faq ---------- */
+.faq-list{max-width:820px;margin:50px auto 0}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item button{width:100%;background:none;border:0;color:#fff;font-family:var(--head);font-size:1.12rem;font-weight:700;text-align:left;padding:24px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;cursor:pointer}
+.faq-item button .pm{flex:0 0 32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.3s;color:var(--green-soft)}
+.faq-item.open button .pm{transform:rotate(45deg);background:var(--red);border-color:var(--red);color:#fff}
+.faq-item .ans{max-height:0;overflow:hidden;transition:max-height .4s ease;color:var(--muted)}
+.faq-item .ans p{padding-bottom:22px}
+
+/* ---------- footer ---------- */
+footer{background:#050505;border-top:1px solid var(--line);padding:70px 0 30px}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer h4{font-family:var(--head);margin-bottom:16px;font-size:1.05rem}
+footer ul{list-style:none}
+footer ul li{margin-bottom:8px;color:var(--muted)}
+footer ul a:hover{color:var(--green-soft)}
+.socials{display:flex;gap:10px;margin-top:20px}
+.socials a{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.25s}
+.socials a:hover{background:var(--red);border-color:var(--red)}
+.socials svg{width:18px;height:18px;fill:currentColor}
+.zindabad{text-align:center;font-family:var(--head);font-weight:900;font-size:clamp(1.6rem,4vw,2.6rem);margin:60px 0 26px;background:linear-gradient(90deg,var(--red),#fff,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.copy{text-align:center;color:#666;font-size:.88rem;border-top:1px solid var(--line);padding-top:24px}
+
+/* ---------- misc ---------- */
+.to-top{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;border:0;cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:.3s;z-index:40;box-shadow:0 10px 25px rgba(232,20,28,.4)}
+.to-top.show{opacity:1;pointer-events:auto}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--red),var(--green));z-index:60;width:0}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,120px);background:var(--green);color:#000;font-weight:600;padding:14px 24px;border-radius:12px;z-index:70;transition:.4s;max-width:90%}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .hero .container,.about .container,.join .container{grid-template-columns:1fr}
+  .hero{text-align:center}.hero p.desc{margin-inline:auto}.hero .actions{justify-content:center}
+  .hero-visual{max-width:340px;order:-1}
+  .why-grid,.mission-grid,.ev-grid{grid-template-columns:1fr 1fr}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .nav ul{position:fixed;inset:0 0 0 auto;width:min(320px,85%);flex-direction:column;align-items:stretch;background:#0d0d0f;padding:90px 24px;transform:translateX(100%);transition:.35s;border-left:1px solid var(--line)}
+  .nav ul.open{transform:none}
+  .nav ul a{display:block;padding:12px 16px}
+  .nav .cta{margin:10px 0 0;text-align:center}
+  .burger{display:block;z-index:60}
+}
+@media (max-width:640px){
+  section{padding:80px 0}
+  .why-grid,.mission-grid,.ev-grid,.row2{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr}
+  .timeline::before{left:11px}
+  .t-item{grid-template-columns:22px 1fr;gap:18px}
+  .t-item .dot{grid-column:1!important;grid-row:1}
+  .t-item .t-box{grid-column:2!important;text-align:left!important}
+  .about-cards .stat:nth-child(2),.about-cards .stat:nth-child(4){transform:none}
+  .parchment .seal{right:10px;bottom:-30px;width:76px;height:76px;font-size:.9rem}
+  form.card{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="container">
+    <a href="#home" class="brand"><img src="assets/logo.jpg" alt="আহবান লোগো">আহবান</a>
+    <button class="burger" id="burger" aria-label="মেনু"><span></span><span></span><span></span></button>
+    <ul id="menu">
+      <li><a href="#about">পরিচিতি</a></li>
+      <li><a href="#mission">লক্ষ্য</a></li>
+      <li><a href="#letter">আমাদের আহবান</a></li>
+      <li><a href="#roadmap">পথনকশা</a></li>
+      <li><a href="#events">কার্যক্রম</a></li>
+      <li><a href="#team">টিম</a></li>
+      <li><a href="#join" class="cta">যুক্ত হোন</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="grid-bg"></div>
+  <div class="container">
+    <div class="reveal">
+      <div class="pill"><span class="dot"></span>ঠাকুরগাঁও • মেধাভিত্তিক শিক্ষার্থী প্ল্যাটফর্ম</div>
+      <h1>আহবান</h1>
+      <div class="tag">সম্ভাবনার নতুন দিগন্ত — <span class="typed" id="typed"></span></div>
+      <p class="desc">ঠাকুরগাঁওয়ের মেধাবী শিক্ষার্থীদের নিয়ে গড়ে ওঠা একটি প্ল্যাটফর্ম। মেধা, সচেতনতা ও স্মার্ট নেতৃত্বের মাধ্যমে বাংলাদেশি জাতীয়তাবাদের আদর্শকে এগিয়ে নেওয়াই আমাদের অঙ্গীকার।</p>
+      <div class="actions">
+        <a href="#join" class="btn btn-red">আমাদের সাথে যুক্ত হোন
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        <a href="#about" class="btn btn-ghost">আরও জানুন</a>
+      </div>
+    </div>
+    <div class="hero-visual reveal" id="heroVisual">
+      <div class="ring"></div><div class="ring"></div>
+      <div class="logo-wrap"><img src="assets/logo.jpg" alt="আহবান — সম্ভাবনার নতুন দিগন্ত"></div>
+    </div>
+  </div>
+  <a href="#about" class="scroll-hint"><span class="mouse"></span>স্ক্রল করুন</a>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>মেধা</span><span>সচেতনতা</span><span>নেতৃত্ব</span><span>ঐক্য</span><span>দেশপ্রেম</span><span>স্মার্ট ক্যাম্পেইন</span><span>বাংলাদেশ জিন্দাবাদ</span>
+    <span>মেধা</span><span>সচেতনতা</span><span>নেতৃত্ব</span><span>ঐক্য</span><span>দেশপ্রেম</span><span>স্মার্ট ক্যাম্পেইন</span><span>বাংলাদেশ জিন্দাবাদ</span>
+  </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-text reveal">
+      <div class="eyebrow">আমরা কারা</div>
+      <h2 class="title">ঠাকুরগাঁওয়ের সন্তান, <span class="r">এক আদর্শে</span> ঐক্যবদ্ধ</h2>
+      <p>আমরা ঠাকুরগাঁওয়ের সন্তান এবং রাজনৈতিক মতাদর্শের দিক থেকে <strong>বাংলাদেশি জাতীয়তাবাদে বিশ্বাসী</strong>।</p>
+      <p>ঠাকুরগাঁও জেলা বিএনপির সম্মানিত সভাপতি <strong>মির্জা ফয়সল আমিন</strong>-এর পরামর্শ ও দিকনির্দেশনায়, জাতীয়তাবাদী আদর্শে বিশ্বাসী মেধাবী শিক্ষার্থীদের নিয়ে <strong>‘আহবান’</strong> পরিচালনার সিদ্ধান্ত নেওয়া হয়েছে।</p>
+      <div class="highlight">“কাঠামোগত দিক থেকে অরাজনৈতিক হলেও আহবান জাতীয়তাবাদী রাজনীতির জন্য যোগ্য নেতৃত্ব তৈরির পাইপলাইন হিসেবে কাজ করতে সক্ষম।”</div>
+      <p>যারা নিজেদের মেধাকে কাজে লাগিয়ে দেশ ও জাতির কল্যাণে ভূমিকা রাখতে চান — আহবান তাদেরই প্ল্যাটফর্ম।</p>
+    </div>
+    <div class="about-cards reveal" id="stats"></div>
+  </div>
+</section>
+
+<!-- ================= WHY ================= -->
+<section class="why" id="why">
+  <div class="container center">
+    <div class="eyebrow reveal">কেন আহবান</div>
+    <h2 class="title reveal">ইচ্ছা আছে, কিন্তু <span class="r">সুযোগ</span> ছিল না</h2>
+    <p class="lead reveal">আহবান তৈরি হয়েছে সেই শিক্ষার্থীদের জন্য, যারা দেশের জন্য কাজ করতে চান — কিন্তু নানা বাস্তবতায় সরাসরি যুক্ত হতে পারেননি।</p>
+    <div class="why-grid" style="text-align:left">
+      <div class="why-card reveal" data-n="০১">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <h3>জেলার বাইরে পড়াশোনা</h3>
+        <p>আমাদের অনেকেই পড়াশোনার কারণে ঠাকুরগাঁওয়ের বাইরে থাকি, ফলে নিয়মিত স্থানীয় রাজনীতিতে অংশ নেওয়া সম্ভব হয় না।</p>
+      </div>
+      <div class="why-card reveal" data-n="০২">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/></svg></div>
+        <h3>সরাসরি যুক্ত হওয়ার বাধা</h3>
+        <p>ইচ্ছা থাকা সত্ত্বেও অনেকে সরাসরি রাজনীতিতে যুক্ত হতে পারছেন না — আহবান তাদের জন্য একটি নিরাপদ ও কার্যকর পরিসর।</p>
+      </div>
+      <div class="why-card reveal" data-n="০৩">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg></div>
+        <h3>নতুন কাঠামোর প্রয়োজন</h3>
+        <p>প্রচলিত সাংগঠনিক কাঠামোর সীমাবদ্ধতা পেরিয়ে মেধাভিত্তিক, আধুনিক ও সংগঠিত একটি প্ল্যাটফর্মের প্রয়োজন ছিল।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MISSION ================= -->
+<section id="mission">
+  <div class="container center">
+    <div class="eyebrow reveal">লক্ষ্য ও উদ্দেশ্য</div>
+    <h2 class="title reveal">যা আমরা <span class="r">করতে চাই</span></h2>
+    <p class="lead reveal">বাংলাদেশ জাতীয়তাবাদী দল — বিএনপিকে এগিয়ে নিতে কাজ করা এবং নিজেদের রাজনৈতিকভাবে সচেতন রাখা।</p>
+    <div class="mission-grid" style="text-align:left" id="missionGrid"></div>
+  </div>
+</section>
+
+<!-- ================= LETTER ================= -->
+<section class="letter" id="letter">
+  <div class="container center">
+    <div class="eyebrow reveal">খোলা চিঠি</div>
+    <h2 class="title reveal">আমাদের <span class="r">আহবান</span></h2>
+    <div class="parchment reveal" style="text-align:left">
+      <p class="salam">আসসালামু আলাইকুম,</p>
+      <p>আপনি, আমি, আমরা ঠাকুরগাঁওয়ের সন্তান এবং রাজনৈতিক মতাদর্শের দিক থেকে বাংলাদেশি জাতীয়তাবাদে বিশ্বাসী।</p>
+      <p>আপনারা যারা নিজেদের মেধাকে কাজে লাগিয়ে বাংলাদেশি জাতীয়তাবাদকে এগিয়ে নিয়ে যেতে চান, তারাই এই সংগঠনে যুক্ত হয়ে পরিচালনায় সহায়তা করবেন।</p>
+      <p>ঠাকুরগাঁওয়ের রাজনীতিতে নিজেদের অস্তিত্বের জানান দিতে, জেলা বিএনপি এবং দেশকে স্মার্ট ও ক্যারিশম্যাটিক নেতৃত্বের যোগান দিতে এই সংগঠনটিকে আমরা সর্বোচ্চ পর্যায়ে নিয়ে যাবো, ইনশা আল্লাহ।</p>
+      <p class="q">আমাদের সাথে আপনার কাজ করার কি পূর্ণ ইচ্ছা আছে?</p>
+      <p>আপনি আমাদের সাথে থাকলে আমরা বিশ্বাস করি, আপনার উপস্থিতি আমাদেরকে আরো শক্তিশালী করবে। দল, দেশ এবং জাতির বৃহত্তর কল্যাণে নিজেকে নিয়োজিত করতে চাইলে আমাদেরকে মতামত দিয়ে সহযোগিতা করবেন। আশা রাখি, আমরা নিরাশ করবো না।</p>
+      <p class="sign"><b>বাংলাদেশ জিন্দাবাদ।</b>আস্‌সালামু আলাইকুম।</p>
+      <div class="seal">আহবান</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROADMAP ================= -->
+<section id="roadmap">
+  <div class="container center">
+    <div class="eyebrow reveal">পথনকশা</div>
+    <h2 class="title reveal">আমাদের <span class="r">যাত্রাপথ</span></h2>
+    <p class="lead reveal">ধাপে ধাপে একটি কার্যকর সংগঠন হিসেবে এগিয়ে যাওয়ার পরিকল্পনা।</p>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<!-- ================= EVENTS ================= -->
+<section class="events" id="events">
+  <div class="container center">
+    <div class="eyebrow reveal">কার্যক্রম</div>
+    <h2 class="title reveal">সাম্প্রতিক ও আসন্ন <span class="r">কর্মসূচি</span></h2>
+    <p class="lead reveal">ছুটির দিনগুলোতে ঠাকুরগাঁও এবং সুযোগ হলে জেলার বাইরেও আমাদের কার্যক্রম চলবে।</p>
+    <div class="ev-grid" style="text-align:left" id="evGrid"></div>
+  </div>
+</section>
+
+<!-- ================= TEAM ================= -->
+<section id="team">
+  <div class="container center">
+    <div class="eyebrow reveal">আমাদের টিম</div>
+    <h2 class="title reveal">যারা <span class="r">নেতৃত্ব</span> দিচ্ছেন</h2>
+    <div class="team-grid" id="teamGrid"></div>
+  </div>
+</section>
+
+<!-- ================= JOIN ================= -->
+<section class="join" id="join">
+  <div class="container">
+    <div class="join-info reveal">
+      <div class="eyebrow">যুক্ত হোন</div>
+      <h2 class="title">আপনার মতামতের <span class="r">অপেক্ষায়</span></h2>
+      <p class="lead">এই প্ল্যাটফর্মে যুক্ত হয়ে দল, দেশ এবং জাতির বৃহত্তর কল্যাণে নিজেকে নিয়োজিত করতে চাইলে নিচের ফর্মটি পূরণ করুন।</p>
+      <ul class="perks">
+        <li>নেতৃত্ব ও সাংগঠনিক দক্ষতা গড়ে তোলার সুযোগ</li>
+        <li>জেলা ও কেন্দ্রীয় নেতৃবৃন্দের সাথে মতবিনিময়</li>
+        <li>স্মার্ট ক্যাম্পেইন ও সামাজিক কর্মসূচিতে অংশগ্রহণ</li>
+        <li>ঠাকুরগাঁওয়ের মেধাবী শিক্ষার্থীদের শক্তিশালী নেটওয়ার্ক</li>
+      </ul>
+    </div>
+    <form class="card reveal" id="joinForm" novalidate>
+      <div class="row2">
+        <div class="field"><label for="fName">পূর্ণ নাম *</label><input id="fName" required placeholder="আপনার নাম"></div>
+        <div class="field"><label for="fPhone">মোবাইল নম্বর *</label><input id="fPhone" type="tel" required placeholder="01XXXXXXXXX"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="fInst">শিক্ষা প্রতিষ্ঠান *</label><input id="fInst" required placeholder="বিশ্ববিদ্যালয় / কলেজ"></div>
+        <div class="field"><label for="fUpa">উপজেলা *</label>
+          <select id="fUpa" required>
+            <option value="">নির্বাচন করুন</option>
+            <option>ঠাকুরগাঁও সদর</option><option>পীরগঞ্জ</option><option>রাণীশংকৈল</option><option>বালিয়াডাঙ্গী</option><option>হরিপুর</option>
+          </select></div>
+      </div>
+      <div class="field"><label>আগ্রহের ক্ষেত্র</label>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="field"><label for="fMsg">আপনার মতামত</label><textarea id="fMsg" placeholder="আহবান নিয়ে আপনার ভাবনা, পরামর্শ…"></textarea></div>
+      <button class="btn btn-red" type="submit">আহবানে সাড়া দিন
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+      <p class="form-note" id="formNote"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="container center">
+    <div class="eyebrow reveal">জিজ্ঞাসা</div>
+    <h2 class="title reveal">সাধারণ <span class="r">প্রশ্নোত্তর</span></h2>
+    <div class="faq-list" style="text-align:left" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <a href="#home" class="brand"><img src="assets/logo.jpg" alt="">আহবান</a>
+        <p style="color:var(--muted);margin-top:14px;max-width:360px">সম্ভাবনার নতুন দিগন্ত — ঠাকুরগাঁওয়ের মেধাবী শিক্ষার্থীদের প্ল্যাটফর্ম।</p>
+        <div class="socials" id="socials"></div>
+      </div>
+      <div>
+        <h4>দ্রুত লিংক</h4>
+        <ul>
+          <li><a href="#about">পরিচিতি</a></li><li><a href="#mission">লক্ষ্য ও উদ্দেশ্য</a></li>
+          <li><a href="#roadmap">পথনকশা</a></li><li><a href="#join">যুক্ত হোন</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>যোগাযোগ</h4>
+        <ul id="contactList"></ul>
+      </div>
+    </div>
+    <div class="zindabad">বাংলাদেশ জিন্দাবাদ</div>
+    <div class="copy">© <span id="yr"></span> আহবান, ঠাকুরগাঁও। সর্বস্বত্ব সংরক্ষিত।</div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="উপরে যান"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   ✏️  SITE CONTENT — এখানে তথ্য পরিবর্তন করলেই সাইট আপডেট হবে
+   ===================================================================== */
+const CONFIG = {
+  contact: {
+    whatsapp: "",            // যেমন: "8801XXXXXXXXX" — দিলে ফর্ম WhatsApp-এ পাঠাবে
+    email: "",               // যেমন: "ahban.thakurgaon@gmail.com"
+    phone: "",               // যেমন: "+880 1XXX-XXXXXX"
+    address: "ঠাকুরগাঁও, বাংলাদেশ",
+    googleForm: ""           // Google Form লিংক দিলে ফর্ম সেখানে রিডাইরেক্ট হবে
+  },
+  socials: {                 // লিংক ফাঁকা থাকলে আইকন দেখাবে না
+    facebook: "", youtube: "", instagram: "", x: ""
+  },
+  typed: ["মেধার শক্তি", "স্মার্ট নেতৃত্ব", "জাতীয়তাবাদী চেতনা", "ঠাকুরগাঁওয়ের গর্ব"],
+  stats: [                   // value: সংখ্যা, suffix: সংখ্যার পরে
+    { value: 5,  suffix: "টি", label: "উপজেলায় কার্যক্রম পরিকল্পনা" },
+    { value: 1,  suffix: "টি", label: "লক্ষ্য — দেশ ও জাতির কল্যাণ" },
+    { value: 100, suffix: "%", label: "মেধাভিত্তিক সদস্য নির্বাচন" },
+    { value: 2026, suffix: "", label: "যাত্রা শুরুর বছর" }
+  ],
+  mission: [
+    { icon: "bulb",  title: "মেধাভিত্তিক স্মার্ট ক্যাম্পেইন", text: "আধুনিক ও সৃজনশীল প্রচারণার মাধ্যমে জাতীয়তাবাদী আদর্শ মানুষের কাছে পৌঁছে দেওয়া।" },
+    { icon: "star",  title: "স্মার্ট নেতৃত্ব তৈরি", text: "জেলা বিএনপি ও দেশকে স্মার্ট এবং ক্যারিশম্যাটিক নেতৃত্বের যোগান দেওয়া।" },
+    { icon: "eye",   title: "রাজনৈতিক সচেতনতা", text: "নিজেদের রাজনৈতিকভাবে সচেতন রাখা এবং তরুণদের মাঝে সচেতনতা ছড়িয়ে দেওয়া।" },
+    { icon: "cal",   title: "ছুটির দিনের কর্মসূচি", text: "ছুটির দিনগুলোতে ঠাকুরগাঁও এবং সুযোগ হলে জেলার বাইরেও কার্যক্রম পরিচালনা।" },
+    { icon: "users", title: "ছাত্র রাজনীতিতে নতুন রূপ", text: "জেলা ছাত্রদলকে নতুন রূপ দেওয়ার প্রচেষ্টা, যা অন্যান্য জেলার জন্যও রোল মডেল হবে।" },
+    { icon: "flag",  title: "ঠাকুরগাঁওয়ের অস্তিত্বের জানান", text: "ঠাকুরগাঁওয়ের রাজনীতিতে মেধাবী তরুণদের শক্তিশালী উপস্থিতি নিশ্চিত করা।" }
+  ],
+  roadmap: [                 // status: "done" | "now" | "next"
+    { phase: "ধাপ ০১", title: "সংগঠন গঠন ও সদস্য আহবান", text: "জাতীয়তাবাদী আদর্শে বিশ্বাসী মেধাবী শিক্ষার্থীদের সাথে যোগাযোগ ও মতামত সংগ্রহ।", status: "now" },
+    { phase: "ধাপ ০২", title: "শীর্ষ নেতৃত্বের সাথে মতবিনিময়", text: "বিএনপি মহাসচিব মির্জা ফখরুল ইসলাম আলমগীর এবং জেলা বিএনপির সভাপতি মির্জা ফয়সল আমিন-এর সাথে মতবিনিময়।", status: "next" },
+    { phase: "ধাপ ০৩", title: "স্মার্ট ক্যাম্পেইন শুরু", text: "মেধাভিত্তিক স্মার্ট ক্যাম্পেইনের মাধ্যমে মাঠপর্যায়ে কাজের সূচনা।", status: "next" },
+    { phase: "ধাপ ০৪", title: "জেলার বাইরে সম্প্রসারণ", text: "ঠাকুরগাঁওয়ের বাইরে অবস্থানরত শিক্ষার্থীদের নিয়ে কার্যক্রম বিস্তৃত করা।", status: "next" }
+  ],
+  events: [                  // image: "assets/xyz.jpg" (ফাঁকা থাকলে প্লেসহোল্ডার)
+    { date: "শীঘ্রই", title: "পরিচিতি সভা", text: "আহবানের সদস্যদের নিয়ে প্রথম পরিচিতি ও মতবিনিময় সভা।", image: "" },
+    { date: "শীঘ্রই", title: "স্মার্ট ক্যাম্পেইন", text: "মেধাভিত্তিক প্রচারণা কর্মসূচির উদ্বোধন।", image: "" },
+    { date: "শীঘ্রই", title: "ছুটির দিনের কর্মসূচি", text: "ঠাকুরগাঁওয়ের বিভিন্ন উপজেলায় মাঠপর্যায়ের কার্যক্রম।", image: "" }
+  ],
+  team: [                    // photo: "assets/name.jpg"
+    { name: "নাম যুক্ত হবে", role: "আহবায়ক", inst: "শিক্ষা প্রতিষ্ঠান", photo: "" },
+    { name: "নাম যুক্ত হবে", role: "যুগ্ম আহবায়ক", inst: "শিক্ষা প্রতিষ্ঠান", photo: "" },
+    { name: "নাম যুক্ত হবে", role: "সদস্য সচিব", inst: "শিক্ষা প্রতিষ্ঠান", photo: "" },
+    { name: "নাম যুক্ত হবে", role: "সমন্বয়ক", inst: "শিক্ষা প্রতিষ্ঠান", photo: "" }
+  ],
+  interests: ["ক্যাম্পেইন", "কনটেন্ট ও ডিজাইন", "সোশ্যাল মিডিয়া", "ইভেন্ট আয়োজন", "গবেষণা ও লেখালেখি", "মাঠপর্যায়ের কাজ"],
+  faq: [
+    { q: "আহবান কি একটি রাজনৈতিক দল?", a: "না। আহবান কাঠামোগত দিক থেকে অরাজনৈতিক একটি প্ল্যাটফর্ম, তবে এর সদস্যরা বাংলাদেশি জাতীয়তাবাদী আদর্শে বিশ্বাসী এবং জাতীয়তাবাদী রাজনীতির জন্য নেতৃত্ব তৈরিতে কাজ করে।" },
+    { q: "কারা যুক্ত হতে পারবেন?", a: "ঠাকুরগাঁওয়ের সন্তান, বাংলাদেশি জাতীয়তাবাদে বিশ্বাসী মেধাবী শিক্ষার্থীরা — তারা ঠাকুরগাঁওয়ে বা জেলার বাইরে যেখানেই পড়াশোনা করুন না কেন।" },
+    { q: "ঠাকুরগাঁওয়ের বাইরে থাকলে কীভাবে অংশ নেবো?", a: "অনলাইন ক্যাম্পেইন, কনটেন্ট তৈরি ও মতবিনিময়ের মাধ্যমে নিয়মিত যুক্ত থাকতে পারবেন, এবং ছুটির দিনে মাঠপর্যায়ের কর্মসূচিতে অংশ নিতে পারবেন।" },
+    { q: "আহবান কার দিকনির্দেশনায় পরিচালিত হয়?", a: "ঠাকুরগাঁও জেলা বিএনপির সম্মানিত সভাপতি মির্জা ফয়সল আমিন-এর পরামর্শ ও দিকনির্দেশনায় আহবান পরিচালিত হচ্ছে।" },
+    { q: "যুক্ত হওয়ার পর কী হবে?", a: "ফর্ম জমা দেওয়ার পর আমাদের টিম আপনার সাথে যোগাযোগ করবে এবং আপনাকে আহবানের সাথে যুক্ত করবে।" }
+  ]
+};
+/* ===================================================================== */
+
+const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const ICONS = {
+  bulb:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',
+  star:'<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+  eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>',
+  cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  flag:'<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>'
+};
+const SOCIAL = {
+  facebook:'<path d="M14 9h3V5h-3c-2.8 0-4 1.7-4 4.5V11H7v4h3v8h4v-8h3l1-4h-4V9.5c0-.4.2-.5.5-.5z"/>',
+  youtube:'<path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15V9l5.7 3z"/>',
+  instagram:'<path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-9.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/>',
+  x:'<path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.8 2.3h7l4.8 6.4zm-1.2 17.9h1.9L7.1 4.2H5.1z"/>'
+};
+
+/* ---------- render data sections ---------- */
+$("#stats").innerHTML = CONFIG.stats.map(s =>
+  `<div class="stat"><div class="num" data-to="${s.value}" data-suf="${esc(s.suffix)}">${bn(0)}</div><div class="lbl">${esc(s.label)}</div></div>`).join("");
+
+$("#missionGrid").innerHTML = CONFIG.mission.map(m =>
+  `<div class="m-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${ICONS[m.icon]||ICONS.star}</svg></div><h3>${esc(m.title)}</h3><p>${esc(m.text)}</p></div>`).join("");
+
+const stLabel = {done:"সম্পন্ন", now:"চলমান", next:""};
+$("#timeline").innerHTML = CONFIG.roadmap.map(r =>
+  `<div class="t-item ${r.status} reveal"><div class="t-box"><div class="phase">${esc(r.phase)}${stLabel[r.status]?`<span class="badge">${stLabel[r.status]}</span>`:""}</div><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p></div><div class="dot"></div></div>`).join("");
+
+$("#evGrid").innerHTML = CONFIG.events.map(e =>
+  `<article class="ev reveal"><div class="img ${e.image?"":"ph"}" ${e.image?`style="background-image:url('${esc(e.image)}')"`:""}>${e.image?"":'<img src="assets/logo.jpg" alt="">'}<span class="date">${esc(e.date)}</span></div><div class="body"><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p></div></article>`).join("");
+
+$("#teamGrid").innerHTML = CONFIG.team.map(t =>
+  `<div class="member reveal"><div class="avatar"><div ${t.photo?`style="background-image:url('${esc(t.photo)}')"`:""}>${t.photo?"":"আ"}</div></div><h3>${esc(t.name)}</h3><div class="role">${esc(t.role)}</div><div class="inst">${esc(t.inst)}</div></div>`).join("");
+
+$("#chips").innerHTML = CONFIG.interests.map((x,i) =>
+  `<input type="checkbox" id="c${i}" value="${esc(x)}"><label for="c${i}">${esc(x)}</label>`).join("");
+
+$("#faqList").innerHTML = CONFIG.faq.map(f =>
+  `<div class="faq-item reveal"><button aria-expanded="false">${esc(f.q)}<span class="pm">+</span></button><div class="ans"><p>${esc(f.a)}</p></div></div>`).join("");
+
+$("#socials").innerHTML = Object.entries(CONFIG.socials).filter(([,u])=>u).map(([k,u]) =>
+  `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${k}"><svg viewBox="0 0 24 24">${SOCIAL[k]}</svg></a>`).join("");
+
+const c = CONFIG.contact;
+$("#contactList").innerHTML = [
+  c.address && `<li>📍 ${esc(c.address)}</li>`,
+  c.phone && `<li>📞 <a href="tel:${esc(c.phone.replace(/\s|-/g,""))}">${esc(c.phone)}</a></li>`,
+  c.email && `<li>✉️ <a href="mailto:${esc(c.email)}">${esc(c.email)}</a></li>`,
+  `<li><a href="#join">👉 যুক্ত হওয়ার ফর্ম</a></li>`
+].filter(Boolean).join("");
+$("#yr").textContent = bn(new Date().getFullYear());
+
+/* ---------- typed tagline ---------- */
+(() => {
+  const el = $("#typed"), words = CONFIG.typed; let w = 0, i = 0, del = false;
+  const tick = () => {
+    const word = words[w], chars = [...word];
+    el.textContent = chars.slice(0, i).join("");
+    if (!del && i < chars.length) i++;
+    else if (del && i > 0) i--;
+    else if (!del) { del = true; return setTimeout(tick, 1600); }
+    else { del = false; w = (w + 1) % words.length; }
+    setTimeout(tick, del ? 45 : 110);
+  };
+  tick();
+})();
+
+/* ---------- floating leaves ---------- */
+(() => {
+  const hv = $("#heroVisual");
+  for (let k = 0; k < 7; k++) {
+    const l = document.createElement("span"); l.className = "leaf";
+    l.style.left = (15 + Math.random() * 70) + "%"; l.style.bottom = (Math.random() * 20) + "%";
+    l.style.animationDelay = (k * 1.3) + "s"; l.style.transform = `scale(${.6 + Math.random() * .7})`;
+    hv.appendChild(l);
+  }
+})();
+
+/* ---------- reveal + counters ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("in"); io.unobserve(e.target);
+}), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 3) * 0.08 + "s"; io.observe(el); });
+
+const co = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; co.unobserve(e.target);
+  const to = +e.target.dataset.to, suf = e.target.dataset.suf, t0 = performance.now(), dur = 1600;
+  const step = now => { const p = Math.min((now - t0) / dur, 1), v = Math.round(to * (1 - Math.pow(1 - p, 3)));
+    e.target.textContent = bn(v) + suf; if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}), { threshold: .5 });
+document.querySelectorAll(".num[data-to]").forEach(n => co.observe(n));
+
+/* ---------- nav, scroll-spy, progress, to-top ---------- */
+const nav = $("#nav"), links = [...document.querySelectorAll("#menu a")], toTop = $("#toTop"), prog = $("#progress");
+const onScroll = () => {
+  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  nav.classList.toggle("scrolled", y > 40); toTop.classList.toggle("show", y > 600);
+  prog.style.width = (y / h * 100) + "%";
+  let cur = "";
+  document.querySelectorAll("section[id]").forEach(s => { if (y >= s.offsetTop - 140) cur = s.id; });
+  links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
+};
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+toTop.onclick = () => scrollTo({ top: 0 });
+
+const burger = $("#burger"), menu = $("#menu");
+burger.onclick = () => { burger.classList.toggle("open"); menu.classList.toggle("open"); };
+links.forEach(a => a.addEventListener("click", () => { burger.classList.remove("open"); menu.classList.remove("open"); }));
+
+/* ---------- FAQ ---------- */
+document.querySelectorAll(".faq-item button").forEach(b => b.onclick = () => {
+  const item = b.parentElement, ans = item.querySelector(".ans"), open = item.classList.toggle("open");
+  b.setAttribute("aria-expanded", open); ans.style.maxHeight = open ? ans.scrollHeight + "px" : 0;
+});
+
+/* ---------- toast ---------- */
+const toast = (msg, bad) => { const t = $("#toast"); t.textContent = msg; t.style.background = bad ? "var(--red)" : "var(--green)"; t.style.color = bad ? "#fff" : "#000";
+  t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 3800); };
+
+/* ---------- join form ---------- */
+$("#formNote").textContent = c.whatsapp ? "সাবমিট করলে আপনার তথ্য WhatsApp-এর মাধ্যমে আমাদের কাছে পৌঁছাবে।"
+  : c.email ? "সাবমিট করলে আপনার ইমেইল অ্যাপে বার্তাটি তৈরি হবে।" : "আপনার তথ্য গোপন রাখা হবে।";
+
+$("#joinForm").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const name = $("#fName").value.trim(), phone = $("#fPhone").value.trim(), inst = $("#fInst").value.trim(), upa = $("#fUpa").value;
+  if (!name || !phone || !inst || !upa) return toast("অনুগ্রহ করে * চিহ্নিত সব ঘর পূরণ করুন", true);
+  if (!/^(\+?88)?01[3-9]\d{8}$/.test(phone.replace(/[\s-]/g, ""))) return toast("সঠিক মোবাইল নম্বর দিন", true);
+  const ints = [...document.querySelectorAll("#chips input:checked")].map(i => i.value).join(", ");
+  const msg = `আহবান — যুক্ত হওয়ার আবেদন\n\nনাম: ${name}\nমোবাইল: ${phone}\nপ্রতিষ্ঠান: ${inst}\nউপজেলা: ${upa}\nআগ্রহ: ${ints || "-"}\nমতামত: ${$("#fMsg").value.trim() || "-"}`;
+
+  if (c.googleForm) { window.open(c.googleForm, "_blank"); }
+  else if (c.whatsapp) { window.open(`https://wa.me/${c.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank"); }
+  else if (c.email) { location.href = `mailto:${c.email}?subject=${encodeURIComponent("আহবান — যুক্ত হওয়ার আবেদন")}&body=${encodeURIComponent(msg)}`; }
+  else { try { const all = JSON.parse(localStorage.getItem("ahban_apps") || "[]"); all.push({ name, phone, inst, upa, ints, at: new Date().toISOString() }); localStorage.setItem("ahban_apps", JSON.stringify(all)); } catch {} }
+  toast("ধন্যবাদ! আহবানে সাড়া দেওয়ার জন্য। আমরা শীঘ্রই যোগাযোগ করবো।");
+  ev.target.reset();
+});
+</script>
+</body>
+</html>
