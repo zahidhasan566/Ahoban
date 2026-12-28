@@ -662,6 +662,35 @@ h2.title .r,.hero h1{background:linear-gradient(100deg,#ff2b33 0%,#e8141c 40%,#f
 .zindabad{background:linear-gradient(90deg,var(--red),var(--gold-2),var(--green));-webkit-background-clip:text;background-clip:text}
 footer{background:linear-gradient(180deg,#060606,#030303);border-top:1px solid rgba(212,178,106,.15)}
 @media (prefers-reduced-motion:reduce){body::after{animation:none}.cur,.cur-ring{display:none}}
+
+/* ============ section colour story — each section gets its own tinted mood ============ */
+/* --tone: accent for the glow + top hairline; cards inside turn translucent so the tint shows through */
+#about,#why,#objectives,#vision,#letter,#membership,#structure,#principles,#partners,#roadmap,#events,#constitution,#join,#faq{
+  --card:rgba(255,255,255,.035);--card2:rgba(255,255,255,.05);--line:rgba(255,255,255,.09)}
+#about,#why,#objectives,#vision,#letter,#membership,#structure,#principles,#partners,#roadmap,#events,#constitution,#faq{
+  background:linear-gradient(90deg,transparent,var(--tone) 50%,transparent) top/100% 1px no-repeat,
+    radial-gradient(900px 520px at var(--gx,85%) var(--gy,0%),color-mix(in srgb,var(--tone) 22%,transparent),transparent 70%),
+    radial-gradient(700px 480px at var(--hx,5%) var(--hy,100%),color-mix(in srgb,var(--tone2,var(--tone)) 12%,transparent),transparent 70%),
+    var(--base)}
+#about       {--tone:#d4b26a;--base:#0c0a07}                                        /* উষ্ণ সোনালি */
+#why         {--tone:#1db07a;--base:#06110c;--gx:10%}                              /* পান্না সবুজ */
+#objectives  {--tone:#e8141c;--base:#0b0809;--tone2:#d4b26a}                       /* লাল-সোনালি */
+#vision      {--tone:#e8141c;--base:#170507;--gx:50%;--gy:0%}                       /* গভীর crimson */
+#letter      {--tone:#c9954a;--base:#100c07;--gx:20%}                              /* sepia — চিঠির সাথে মিল */
+#membership  {--tone:#3b82c4;--base:#060b13;--tone2:#1db07a}                       /* রাতের নীল */
+#structure   {--tone:#1db07a;--base:#070d0b;--gx:50%}                              /* সবুজ */
+#principles  {--tone:#d4b26a;--base:#0d0b08;--gx:15%;--tone2:#e8141c}               /* সোনালি */
+#partners    {--tone:#8b5cf6;--base:#0b0912;--gx:50%}                              /* বেগুনি আভা */
+#roadmap     {--tone:#e8141c;--base:#0f0708;--gx:90%;--tone2:#1db07a}               /* লাল → সবুজ */
+#events      {--tone:#14b8a6;--base:#05100f;--gx:15%;--tone2:#d4b26a}               /* teal */
+#constitution{--tone:#d4b26a;--base:#0e0b07;--gx:80%}                              /* parchment সোনালি */
+#faq         {--tone:#3b82c4;--base:#070a10;--gx:50%}                              /* নীল */
+#join{--tone:#e8141c;background:linear-gradient(90deg,transparent,#e8141c 50%,transparent) top/100% 1px no-repeat,
+  radial-gradient(1000px 600px at 50% 0%,rgba(232,20,28,.28),transparent 70%),radial-gradient(800px 500px at 100% 100%,rgba(212,178,106,.12),transparent 70%),
+  linear-gradient(180deg,#1a0406,#0d0203)}
+#about .eyebrow,#letter .eyebrow,#principles .eyebrow,#constitution .eyebrow{color:var(--gold-2)}
+@supports not (background:color-mix(in srgb,red 10%,transparent)){
+  #about,#why,#objectives,#vision,#letter,#membership,#structure,#principles,#partners,#roadmap,#events,#constitution,#faq{background:var(--base)}}
 </style>
 </head>
 <body>
