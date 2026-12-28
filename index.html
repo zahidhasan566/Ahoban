@@ -8,9 +8,12 @@
 <meta name="theme-color" content="#0a0a0a">
 <meta property="og:title" content="আহবান — সম্ভাবনার নতুন দিগন্ত">
 <meta property="og:description" content="আহবান একটি ডাক — কর্মের ডাক, সেবার ডাক। আমাদের সাথে যুক্ত হোন।">
-<meta property="og:image" content="assets/logo.jpg">
+<meta property="og:image" content="https://ahoban.online/assets/logo.jpg">
+<meta property="og:url" content="https://ahoban.online/">
+<meta name="twitter:card" content="summary">
 <meta property="og:type" content="website">
-<link rel="icon" href="assets/logo.jpg">
+<link rel="icon" href="assets/icon-64.png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@700;800;900&family=Tiro+Bangla&display=swap" rel="stylesheet">
@@ -273,6 +276,44 @@ h2.title .r{color:var(--red)}
 .ev .body{padding:22px 24px;flex:1}
 .ev h3{font-size:1.15rem;margin-bottom:6px}
 .ev p{color:var(--muted);font-size:.96rem}
+.ev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-top:56px}
+/* event carousel */
+.car{position:relative;aspect-ratio:16/10;overflow:hidden;background:#101114;cursor:zoom-in;touch-action:pan-y;user-select:none;outline:none}
+.car:focus-visible{box-shadow:inset 0 0 0 2px var(--gold-2)}
+.car .track{display:flex;height:100%;transition:transform .8s cubic-bezier(.65,0,.25,1)}
+.car .sl{flex:0 0 100%;height:100%;margin:0;position:relative;overflow:hidden}
+.car .sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.car .sl .bg{display:none}
+.car .sl.tall .bg{display:block;filter:blur(22px) brightness(.5) saturate(1.2);transform:scale(1.2)}
+.car .sl.tall .fg{object-fit:contain}
+.car .sl .fg{transform:scale(1.001);transition:transform 6s ease-out}
+.car .sl.on .fg{transform:scale(1.07)}
+.car .sl.tall.on .fg{transform:scale(1.02)}
+.car::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.6),transparent 40%),linear-gradient(to bottom,rgba(0,0,0,.35),transparent 28%)}
+.car .date{z-index:2}
+.ev .pics{position:absolute;right:14px;top:14px;z-index:2;display:flex;align-items:center;gap:6px;background:rgba(10,10,10,.55);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:.8rem;padding:4px 11px;border-radius:999px;backdrop-filter:blur(6px)}
+.ev .pics b{font-weight:600}
+.car .cv{position:absolute;top:50%;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,10,10,.45);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;transition:.3s;transform:translateY(-50%) scale(.85)}
+.car .pv{left:14px}.car .nx{right:14px}
+.car:hover .cv,.car:focus-within .cv{opacity:1;transform:translateY(-50%) scale(1)}
+.car .cv:hover{background:var(--red);border-color:var(--red)}
+.car .dots{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:2;display:flex;gap:7px}
+.car .dots button{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.45);cursor:pointer;overflow:hidden;position:relative;transition:width .4s,background .3s}
+.car .dots button.on{width:30px;background:rgba(255,255,255,.3)}
+.car .dots i{position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.car .dots button.on i{animation:dotFill var(--dur,4.8s) linear forwards}
+.car.paused .dots button.on i{animation-play-state:paused}
+@keyframes dotFill{to{transform:scaleX(1)}}
+@media (hover:none){.car .cv{opacity:.85;transform:translateY(-50%) scale(.9);width:36px;height:36px}}
+@media (prefers-reduced-motion:reduce){.car .track{transition:none}.car .sl .fg{transition:none;transform:none!important}.car .dots button.on i{animation:none;transform:scaleX(1)}}
+.ev .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ev .clamp.open{display:block}
+.ev .more{background:none;border:0;padding:0;margin-top:8px;color:var(--red);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.up-head{font-size:1.5rem;margin-top:72px}
+.up-grid{margin-top:28px}
+.lb .cnt{max-width:80%;text-align:center}
+.lb.single .pv,.lb.single .nx{display:none}
+#fSubmit.sending{opacity:.7;cursor:progress;pointer-events:none}
 
 /* constitution */
 .const-wrap{display:grid;grid-template-columns:1fr 340px;gap:34px;margin-top:56px;text-align:left;align-items:start}
@@ -386,7 +427,7 @@ footer ul a:hover{color:var(--green-soft)}
 }
 @media (max-width:640px){
   section{padding:80px 0}
-  .grid3,.grid4,.plans,.facts,.row2,.prin,.elig{grid-template-columns:1fr}
+  .grid3,.grid4,.ev-grid,.plans,.facts,.row2,.prin,.elig{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr;row-gap:34px}
   .step:nth-child(2)::after{display:none}
   .f-grid{grid-template-columns:1fr}
@@ -495,7 +536,7 @@ body::after{animation:none}
   .container{width:90%}
   h2.title{font-size:1.75rem}
   .lead{font-size:1rem}
-  .grid3,.grid4,.plans,.facts,.elig,.prin{margin-top:36px}
+  .grid3,.grid4,.ev-grid,.plans,.facts,.elig,.prin{margin-top:36px}
   .hero{padding-top:92px}
   .hero h1{font-size:clamp(3.4rem,17vw,4.6rem)}
   .hero .tag{font-size:1.2rem}
@@ -540,7 +581,7 @@ body{background:radial-gradient(1200px 800px at 50% -10%,#16120c 0%,transparent 
 /* film grain */
 body::after{content:"";position:fixed;inset:-50%;z-index:200;pointer-events:none;opacity:.055;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation:grain 1.2s steps(6) infinite}
+  /* animation is set in the performance block — desktop only */}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 
 /* typography polish */
@@ -868,7 +909,9 @@ footer{background:linear-gradient(180deg,#060606,#030303);border-top:1px solid r
     <div class="eyebrow reveal">কার্যক্রম</div>
     <h2 class="title reveal">সাম্প্রতিক ও আসন্ন <span class="r">কর্মসূচি</span></h2>
     <p class="lead reveal">ছুটির দিনগুলোতে ঠাকুরগাঁও এবং সুযোগ হলে জেলার বাইরেও আমাদের কার্যক্রম চলবে।</p>
-    <div class="grid3" id="evGrid"></div>
+    <div class="ev-grid" id="evGrid"></div>
+    <h3 class="up-head reveal">আসন্ন <span class="r">কর্মসূচি</span></h3>
+    <div class="grid3 up-grid" id="upGrid"></div>
   </div>
 </section>
 
@@ -925,7 +968,8 @@ footer{background:linear-gradient(180deg,#060606,#030303);border-top:1px solid r
       <div class="field"><label>আগ্রহের ক্ষেত্র</label><div class="chips" id="chips"></div></div>
       <div class="field"><label for="fMsg">আপনার মতামত</label><textarea id="fMsg" placeholder="আহবান নিয়ে আপনার ভাবনা, পরামর্শ…"></textarea></div>
       <div class="field agree"><input type="checkbox" id="fAgree"><label for="fAgree" style="margin:0;font-weight:400">আমি আহবানের গঠনতন্ত্র, উদ্দেশ্য ও আচরণবিধি মেনে চলতে সম্মত।</label></div>
-      <button class="btn btn-red" type="submit">আহবানে সাড়া দিন
+      <input type="text" name="website" id="fWeb" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <button class="btn btn-red" type="submit" id="fSubmit">আহবানে সাড়া দিন
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
       <p class="form-note" id="formNote"></p>
     </form>
@@ -981,7 +1025,8 @@ const CONFIG = {
     email: "",         // যেমন "ahban.thakurgaon@gmail.com"
     phone: "",         // যেমন "+880 1XXX-XXXXXX"
     address: "ঠাকুরগাঁও, বাংলাদেশ",
-    googleForm: ""     // Google Form লিংক দিলে ফর্ম সেখানে খুলবে
+    googleForm: "",    // Google Form লিংক দিলে ফর্ম সেখানে খুলবে
+    sheetUrl: "https://script.google.com/macros/s/AKfycbyV4mmVAnXPNT3jXagocpKRBxHWWQjBa-fJ_rHHqtchNs5H5TINxUe-NQlJdkFUIcMy/exec"       // Apps Script Web app URL (…/exec) — দিলে ফর্মের তথ্য সরাসরি Google Sheet-এ জমা হবে (form-backend/Code.gs দেখুন)
   },
   socials: { facebook: "", youtube: "", instagram: "", x: "" },   // ফাঁকা থাকলে আইকন লুকানো থাকবে
 
@@ -993,8 +1038,24 @@ const CONFIG = {
     members:    [{ name: "", photo: "" }, { name: "", photo: "" }, { name: "", photo: "" }, { name: "", photo: "" }, { name: "", photo: "" }]
   },
 
-  /* কর্মসূচি — date, title, text, image ("assets/events/x.jpg") */
+  /* সম্পন্ন কর্মসূচি — tag, title, text, images (প্রথম ছবিটি কভার; ক্লিক করলে গ্যালারি খুলবে) */
   events: [
+    { tag: "বৃক্ষরোপণ", title: "বৃক্ষরোপণ ও বৃক্ষ বিতরণ কর্মসূচি",
+      text: "গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের '২৫ কোটি বৃক্ষরোপণ' পরিকল্পনার অংশ হিসেবে আহবান এর উদ্যোগে, আহবানের ঠাকুরগাঁও জেলা উপদেষ্টা M Nabab Hossein এর সহযোগিতায় ঠাকুরগাঁওয়ের তিন ইউনিয়নের ধর্মীয় এবং শিক্ষাপ্রতিষ্ঠানে বৃক্ষরোপণ ও বৃক্ষ বিতরণ কর্মসূচি।",
+      images: ["assets/events/tree-1.jpg", "assets/events/tree-2.jpg"] },
+    { tag: "সৌজন্য সাক্ষাৎ", title: "মহামান্য রাষ্ট্রপতির সাথে শুভেচ্ছা বিনিময়",
+      text: "বাংলাদেশের নবনির্বাচিত রাষ্ট্রপতি Mirza Fakhrul Islam Alamgir স্যারের সাথে আহবানের একাংশ শুভেচ্ছা বিনিময় করেন এবং মতবিনিময় সভায় অংশ নেয়। রাষ্ট্রপতি মির্জা ফখরুল ইসলাম আলমগীর আহবানের সদস্যদেরকে গুরুত্বপূর্ণ দিকনির্দেশনা প্রদান করেন। সামনের দিনে আহবানকে সর্বাত্মক সহযোগিতা করার প্রত্যয় ব্যক্ত করেন।",
+      images: ["assets/events/president-1.jpg", "assets/events/president-2.jpg"] },
+    { tag: "খেলাধুলা", title: "Valerion Arc X আহবান — World Cup Night 2026",
+      text: "We were privileged to welcome Chief Guest Mirza Fakrul Islam Alamgir to the Valerion Arc X আহবান, where sports, youth, and community came together under one vision. From empowering young talents to creating opportunities for every member of our community, this event reflects our commitment to building a stronger, more inclusive Bangladesh. Thank you to everyone who made this celebration of football, unity, and community a memorable success. Together, we inspire. Together, we grow.",
+      images: ["assets/events/football-1.jpg", "assets/events/football-2.jpg", "assets/events/football-3.jpg"] },
+    { tag: "পুনর্মিলনী", title: "আহবান পরিবারের পুনর্মিলনী ♥️",
+      text: "আহবান পরিবারের সদস্যদের নিয়ে আনন্দঘন পুনর্মিলনী।",
+      images: ["assets/events/reunion-1.jpg", "assets/events/reunion-2.jpg", "assets/events/reunion-3.jpg"] }
+  ],
+
+  /* আসন্ন কর্মসূচি — date, title, text, image ("assets/events/x.jpg") */
+  upcoming: [
     { date: "শীঘ্রই", title: "পরিচিতি ও মতবিনিময় সভা", text: "আহবানের সদস্যদের নিয়ে প্রথম পরিচিতি সভা এবং কার্যনির্বাহী কমিটি গঠন।", image: "" },
     { date: "শীঘ্রই", title: "বিনামূল্যে কোচিং ও কাউন্সেলিং", text: "সুবিধাবঞ্চিত শিক্ষার্থীদের জন্য শিক্ষা সহায়তা কর্মসূচির সূচনা।", image: "" },
     { date: "শীঘ্রই", title: "মাদকবিরোধী ক্যাম্পেইন", text: "ঠাকুরগাঁওয়ের বিভিন্ন উপজেলায় তরুণদের নিয়ে সচেতনতা কার্যক্রম।", image: "" }
@@ -1272,7 +1333,71 @@ $("#timeline").innerHTML = CONFIG.roadmap.map(r =>
   `<div class="t-item ${r.status} reveal"><div class="t-box"><div class="phase">${esc(r.phase)}${stLabel[r.status] ? `<span class="badge">${stLabel[r.status]}</span>` : ""}</div><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p></div><div class="dot"></div></div>`).join("");
 
 /* events */
-$("#evGrid").innerHTML = CONFIG.events.map(e =>
+const camIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+/* cards use a light WebP copy (assets/events/sm/*.webp); the lightbox opens the full photo */
+const cardSrc = src => src.replace(/\/events\/([^/]+)\.(jpe?g|png)$/i, "/events/sm/$1.webp");
+const arrIco = d => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="${d ? "M9 5l7 7-7 7" : "M15 5l-7 7 7 7"}"/></svg>`;
+$("#evGrid").innerHTML = CONFIG.events.map((e, i) =>
+  `<article class="ev done reveal"><div class="car" data-ev="${i}" role="region" aria-roledescription="carousel" aria-label="${esc(e.title)}">
+    <div class="track">${e.images.map((src, j) => `<figure class="sl${j ? "" : " on"}" aria-label="${bn(j + 1)} / ${bn(e.images.length)}"><img class="bg" src="${esc(cardSrc(src))}" data-full="${esc(src)}" onerror="if(this.src.indexOf('/sm/')>0)this.src=this.dataset.full" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fg" src="${esc(cardSrc(src))}" data-full="${esc(src)}" onerror="if(this.src.indexOf('/sm/')>0)this.src=this.dataset.full" alt="${esc(e.title)} — ছবি ${bn(j + 1)}" loading="lazy" decoding="async" draggable="false"></figure>`).join("")}</div>
+    <span class="date">${esc(e.tag)}</span><span class="pics">${camIco}<span><b>${bn(1)}</b> / ${bn(e.images.length)}</span></span>
+    ${e.images.length > 1 ? `<button class="cv pv" aria-label="আগের ছবি">${arrIco(0)}</button><button class="cv nx" aria-label="পরের ছবি">${arrIco(1)}</button>
+    <div class="dots">${e.images.map((_, j) => `<button class="${j ? "" : "on"}" data-j="${j}" aria-label="ছবি ${bn(j + 1)}"><i></i></button>`).join("")}</div>` : ""}
+  </div><div class="body"><h3>${esc(e.title)}</h3><p class="clamp">${esc(e.text)}</p><button class="more" aria-expanded="false">আরও পড়ুন</button></div></article>`).join("");
+
+/* event carousels — auto-slide (only when visible), hover pause, swipe, dots, arrows */
+(() => {
+  const DUR = 4800, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("#evGrid .car").forEach((el, k) => {
+    const slides = [...el.querySelectorAll(".sl")], dots = [...el.querySelectorAll(".dots button")], n = slides.length;
+    let i = 0, timer = 0, seen = false, hover = false, x0 = null, moved = false;
+    /* portrait photos: show whole picture over a blurred backdrop instead of cropping faces */
+    slides.forEach(s => { const f = s.querySelector(".fg"), fit = () => s.classList.toggle("tall", f.naturalWidth / f.naturalHeight < 1.2); f.complete ? fit() : f.addEventListener("load", fit); });
+    const go = j => {
+      i = (j + n) % n;
+      slides.forEach((s, m) => s.classList.toggle("on", m === i));
+      el.querySelector(".track").style.transform = `translateX(${-i * 100}%)`;
+      dots.forEach((d, m) => d.classList.toggle("on", m === i));
+      el.querySelector(".pics b").textContent = bn(i + 1);
+      arm();
+    };
+    const arm = () => { clearTimeout(timer); const run = n > 1 && seen && !hover && !still && !document.hidden;
+      el.classList.toggle("paused", !run);
+      if (!run) return;
+      const d = dots[i].querySelector("i"); d.style.animation = "none"; void d.offsetWidth; d.style.animation = "";   /* restart progress bar in step with the timer */
+      timer = setTimeout(() => go(i + 1), DUR); };
+    el.style.setProperty("--dur", DUR + "ms");
+    /* start fetching this card's other slides shortly before it scrolls into view */
+    const pre = new IntersectionObserver(([en]) => { if (en.isIntersecting) { el.querySelectorAll(".fg").forEach(f => f.loading = "eager"); pre.disconnect(); } }, { rootMargin: "300px 0px" });
+    pre.observe(el);
+    new IntersectionObserver(([en]) => { const was = seen; seen = en.isIntersecting;
+      if (seen && !was) setTimeout(arm, k * 700); else arm(); }, { threshold: .45 }).observe(el);
+    el.addEventListener("pointerenter", () => { hover = true; arm(); });
+    el.addEventListener("pointerleave", () => { hover = false; arm(); });
+    el.addEventListener("pointerdown", e => { x0 = e.clientX; moved = false; });
+    el.addEventListener("pointermove", e => { if (x0 !== null && Math.abs(e.clientX - x0) > 8) moved = true; });
+    el.addEventListener("pointerup", e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null;
+      if (n > 1 && Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); });
+    el.addEventListener("click", e => {
+      if (e.target.closest(".pv")) return go(i - 1);
+      if (e.target.closest(".nx")) return go(i + 1);
+      const d = e.target.closest(".dots button"); if (d) return go(+d.dataset.j);
+      if (moved) return;
+      const ev = CONFIG.events[+el.dataset.ev]; lbOpen(i, ev.images, ev.title);
+    });
+    el.tabIndex = 0;
+    el.addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(i - 1); else if (e.key === "ArrowRight") go(i + 1);
+      else if (e.key === "Enter") { const ev = CONFIG.events[+el.dataset.ev]; lbOpen(i, ev.images, ev.title); } });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else arm(); });
+  });
+})();
+$("#evGrid").addEventListener("click", e => {
+  const m = e.target.closest(".more");
+  if (m) { const p = m.previousElementSibling, open = p.classList.toggle("open"); m.textContent = open ? "সংক্ষেপে" : "আরও পড়ুন"; m.setAttribute("aria-expanded", open); }
+});
+const fitMore = () => document.querySelectorAll("#evGrid .clamp:not(.open)").forEach(p => { p.nextElementSibling.hidden = p.scrollHeight <= p.clientHeight + 2; });
+document.fonts.ready.then(fitMore); addEventListener("resize", fitMore);
+$("#upGrid").innerHTML = CONFIG.upcoming.map(e =>
   `<article class="ev reveal"><div class="img ${e.image ? "" : "ph"}" ${e.image ? `style="background-image:url('${esc(e.image)}')"` : ""}>${e.image ? "" : '<img src="assets/logo.jpg" alt="">'}<span class="date">${esc(e.date)}</span></div><div class="body"><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p></div></article>`).join("");
 
 /* constitution accordion */
@@ -1293,9 +1418,13 @@ document.querySelectorAll(".acc > button, .faq-item > button").forEach(b => b.ad
 /* lightbox */
 const PAGES = Array.from({ length: 16 }, (_, i) => `assets/constitution/page-${String(i + 1).padStart(2, "0")}.jpg`);
 $("#thumbs").innerHTML = PAGES.map((p, i) => `<button data-i="${i}" aria-label="পাতা ${bn(i + 1)}"><img src="${p.replace('constitution/','constitution/thumbs/')}" alt="" loading="lazy" width="90" height="116"></button>`).join("");
-let lbi = 0;
-const lb = $("#lb"), lbShow = i => { lbi = (i + PAGES.length) % PAGES.length; $("#lbImg").src = PAGES[lbi]; $("#lbCnt").textContent = `পাতা ${bn(lbi + 1)} / ${bn(PAGES.length)}`; };
-const lbOpen = i => { lbShow(i); lb.classList.add("show"); document.body.classList.add("lock"); };
+let lbi = 0, lbList = PAGES, lbTitle = "";
+const lb = $("#lb"), lbShow = i => { lbi = (i + lbList.length) % lbList.length; $("#lbImg").src = lbList[lbi];
+  $("#lbImg").alt = lbTitle || "গঠনতন্ত্রের পাতা";
+  $("#lbCnt").textContent = lbTitle ? `${lbTitle} — ${bn(lbi + 1)} / ${bn(lbList.length)}` : `পাতা ${bn(lbi + 1)} / ${bn(lbList.length)}`;
+  lb.classList.toggle("single", lbList.length < 2);
+  if (lbList.length > 1) [1, -1].forEach(d => { new Image().src = lbList[(lbi + d + lbList.length) % lbList.length]; }); };
+const lbOpen = (i, list = PAGES, title = "") => { lbList = list; lbTitle = title; lbShow(i); lb.classList.add("show"); document.body.classList.add("lock"); };
 const lbClose = () => { lb.classList.remove("show"); document.body.classList.remove("lock"); };
 $("#thumbs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) lbOpen(+b.dataset.i); });
 lb.querySelector(".x").onclick = lbClose;
@@ -1381,11 +1510,14 @@ const toast = (msg, bad) => { const t = $("#toast"); t.textContent = msg; t.styl
   t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 3800); };
 
 /* join form */
-$("#formNote").textContent = c.googleForm ? "সাবমিট করলে আমাদের অফিসিয়াল আবেদন ফর্ম খুলবে।"
+$("#formNote").textContent = c.sheetUrl ? "আপনার তথ্য নিরাপদে আমাদের কাছে জমা হবে এবং গোপন রাখা হবে।"
+  : c.googleForm ? "সাবমিট করলে আমাদের অফিসিয়াল আবেদন ফর্ম খুলবে।"
   : c.whatsapp ? "সাবমিট করলে আপনার তথ্য WhatsApp-এর মাধ্যমে আমাদের কাছে পৌঁছাবে।"
   : c.email ? "সাবমিট করলে আপনার ইমেইল অ্যাপে বার্তাটি তৈরি হবে।" : "আপনার তথ্য গোপন রাখা হবে।";
-$("#joinForm").addEventListener("submit", ev => {
+$("#joinForm").addEventListener("submit", async ev => {
   ev.preventDefault();
+  const btn = $("#fSubmit");
+  if (btn.disabled) return;
   const v = id => $(id).value.trim();
   const name = v("#fName"), phone = v("#fPhone"), inst = v("#fInst"), upa = v("#fUpa"), type = v("#fType");
   if (!name || !phone || !inst || !upa) return toast("অনুগ্রহ করে * চিহ্নিত সব ঘর পূরণ করুন", true);
@@ -1393,7 +1525,17 @@ $("#joinForm").addEventListener("submit", ev => {
   if (!$("#fAgree").checked) return toast("গঠনতন্ত্র মেনে চলার সম্মতি দিন", true);
   const ints = [...document.querySelectorAll("#chips input:checked")].map(i => i.value).join(", ");
   const msg = `আহবান — সদস্যপদের আবেদন\n\nনাম: ${name}\nমোবাইল: ${phone}\nপ্রতিষ্ঠান: ${inst}\nউপজেলা: ${upa}\nসদস্যপদ: ${type}\nআগ্রহ: ${ints || "-"}\nমতামত: ${v("#fMsg") || "-"}`;
-  if (c.googleForm) window.open(c.googleForm, "_blank", "noopener");
+  if (c.sheetUrl) {
+    const body = new URLSearchParams({ name, phone, institution: inst, upazila: upa, type, interests: ints, message: v("#fMsg"), website: v("#fWeb"), page: location.href });
+    btn.disabled = true; btn.classList.add("sending"); const label = btn.firstChild.textContent; btn.firstChild.textContent = "পাঠানো হচ্ছে… ";
+    try {
+      /* Apps Script doesn't send CORS headers, so the reply can't be read — a resolved fetch means it reached Google */
+      await fetch(c.sheetUrl, { method: "POST", mode: "no-cors", body });
+    } catch (err) {
+      toast("পাঠানো যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।", true); return;
+    } finally { btn.disabled = false; btn.classList.remove("sending"); btn.firstChild.textContent = label; }
+  }
+  else if (c.googleForm) window.open(c.googleForm, "_blank", "noopener");
   else if (c.whatsapp) window.open(`https://wa.me/${c.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   else if (c.email) location.href = `mailto:${c.email}?subject=${encodeURIComponent("আহবান — সদস্যপদের আবেদন")}&body=${encodeURIComponent(msg)}`;
   else { toast("যোগাযোগের মাধ্যম এখনো যুক্ত করা হয়নি — শীঘ্রই চালু হবে।", true); return; }
