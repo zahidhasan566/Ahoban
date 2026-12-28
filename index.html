@@ -813,6 +813,32 @@ footer{background:linear-gradient(180deg,#060606,#030303);border-top:1px solid r
   .cb-panel{right:8px;left:8px;bottom:84px;width:auto;height:min(560px,calc(100svh - 100px))}
   .cb-fab{right:14px;bottom:14px;width:56px;height:56px}.cb-hint{right:80px;bottom:26px}.to-top{bottom:82px!important;right:18px}}
 @media (prefers-reduced-motion:reduce){.cb-fab::before{animation:none}}
+
+/* ============ leadership: advisors + committee ============ */
+.sub-h{margin:64px 0 10px;font-size:1.45rem;display:flex;align-items:center;justify-content:center;gap:16px}
+.sub-h::before,.sub-h::after{content:"";height:1px;width:min(120px,14vw);background:linear-gradient(90deg,transparent,var(--gold))}
+.sub-h::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.sub-l{color:var(--muted);max-width:720px;margin:0 auto;font-size:.97rem}
+.adv-chief{display:grid;grid-template-columns:repeat(2,minmax(0,440px));justify-content:center;gap:22px;margin-top:34px}
+.adv-list{display:grid;grid-template-columns:repeat(3,minmax(0,300px));justify-content:center;gap:18px;margin-top:18px}
+.adv-card{display:flex;align-items:center;gap:18px;text-align:left;padding:20px 22px;border-radius:20px;background:var(--card);border:1px solid var(--line);transition:.35s}
+.adv-card:hover{transform:translateY(-4px);border-color:rgba(212,178,106,.5)}
+.adv-card.chief{padding:26px;border-color:rgba(212,178,106,.4);background:linear-gradient(150deg,rgba(212,178,106,.14),rgba(255,255,255,.02) 60%);box-shadow:0 30px 60px -35px rgba(212,178,106,.45)}
+.adv-ph{flex:0 0 auto;width:72px;height:72px;border-radius:50%;padding:3px;background:linear-gradient(140deg,var(--gold-2),var(--gold) 40%,#7a5a1f)}
+.adv-card.chief .adv-ph{width:104px;height:104px;padding:4px}
+.adv-ph>div{width:100%;height:100%;border-radius:50%;background:#15130e center/cover;display:grid;place-items:center;font-family:var(--head);font-weight:900;font-size:1.7rem;color:var(--gold-2)}
+.adv-card.chief .adv-ph>div{font-size:2.4rem}
+.adv-tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.5px;color:var(--gold-2);background:rgba(212,178,106,.12);border:1px solid rgba(212,178,106,.3);padding:2px 10px;border-radius:999px;margin-bottom:6px}
+.adv-card h3{font-size:1.08rem;line-height:1.35;color:#fff}
+.adv-card.chief h3{font-size:1.3rem}
+.adv-card p{color:var(--muted);font-size:.88rem;margin-top:3px}
+.adv-card.chief p{font-size:.95rem;color:#d8d2c4}
+.node .avatar>div{font-family:var(--head);font-weight:900;color:#f1f1f3}
+.node .ds{color:#9a9ca4;font-size:.78rem;line-height:1.45;margin-top:4px}
+.node .nm{color:#fff;font-weight:600}
+.org{margin-top:30px}
+@media (max-width:900px){.adv-chief{grid-template-columns:minmax(0,520px)}.adv-list{grid-template-columns:minmax(0,520px)}}
+@media (max-width:560px){.adv-card.chief{padding:20px;gap:14px}.adv-card.chief .adv-ph{width:84px;height:84px}.sub-h{font-size:1.2rem;margin-top:48px}}
 </style>
 </head>
 <body>
@@ -1007,8 +1033,16 @@ footer{background:linear-gradient(180deg,#060606,#030303);border-top:1px solid r
 <section id="structure">
   <div class="container center">
     <div class="eyebrow reveal">সাংগঠনিক কাঠামো</div>
-    <h2 class="title reveal">৯ সদস্যের <span class="r">কার্যনির্বাহী কমিটি</span></h2>
-    <p class="lead reveal">আহবান প্রাথমিকভাবে একটি কেন্দ্রীয় কার্যনির্বাহী কমিটির মাধ্যমে কার্যক্রম শুরু করবে। যেকোনো পদে ক্লিক করে দায়িত্বসমূহ দেখুন।</p>
+    <h2 class="title reveal">আহবানের <span class="r">নেতৃত্ব</span></h2>
+    <p class="lead reveal">অভিজ্ঞ উপদেষ্টা মণ্ডলীর দিকনির্দেশনায় প্রতিষ্ঠাকালীন কার্যনির্বাহী কমিটির মাধ্যমে আহবানের কার্যক্রম পরিচালিত হচ্ছে।</p>
+
+    <h3 class="sub-h reveal"><span>উপদেষ্টা মণ্ডলী</span></h3>
+    <p class="sub-l reveal">আহবানের সামাজিক, সাংস্কৃতিক এবং আদর্শিক লক্ষ্য ও উদ্দেশ্য বাস্তবায়নে সুদূরপ্রসারী দিকনির্দেশনা ও অভিজ্ঞতালব্ধ পরামর্শের জন্য প্রতিষ্ঠাকালীন পাঁচ সদস্য বিশিষ্ট উপদেষ্টা মণ্ডলী।</p>
+    <div class="adv-chief" id="advChief"></div>
+    <div class="adv-list" id="advList"></div>
+
+    <h3 class="sub-h reveal"><span>প্রতিষ্ঠাকালীন কার্যনির্বাহী কমিটি</span></h3>
+    <p class="sub-l reveal">৯ সদস্যের কেন্দ্রীয় কমিটি। যেকোনো পদে ক্লিক করে দায়িত্বসমূহ দেখুন।</p>
     <div class="org reveal" id="org"></div>
     <div class="duties" id="duties"></div>
     <div class="facts" id="facts"></div>
@@ -1243,12 +1277,30 @@ const CONFIG = {
   },
   socials: { facebook: "", youtube: "", instagram: "", x: "" },   // ফাঁকা থাকলে আইকন লুকানো থাকবে
 
-  /* কমিটির সদস্যদের নাম ও ছবি (photo: "assets/team/nam.jpg") */
+  /* উপদেষ্টা মণ্ডলী — photo: "assets/team/nam.jpg" (বর্গাকার ছবি ভালো দেখায়); ফাঁকা থাকলে নামের আদ্যক্ষর দেখাবে */
+  advisors: {
+    chief: [
+      { name: "মির্জা ফয়সল আমিন", desig: "সংসদ সদস্য, ঠাকুরগাঁও-১", photo: "assets/team/mirza-faisal-amin.webp" },
+      { name: "ড. শামারুহ মির্জা", desig: "বাংলাদেশি-অস্ট্রেলিয়ান চিকিৎসা বিজ্ঞানী", photo: "assets/team/shamaruh-mirza.webp" }
+    ],
+    members: [
+      { name: "মোঃ নূর এ শাহাদাৎ স্বজন", desig: "বিশিষ্ট ব্যবসায়ী", photo: "" },
+      { name: "কাজল রেহমান", desig: "জনকল্যাণমুখী সমাজকর্মী", photo: "" },
+      { name: "ফারুক জুলু", desig: "সাবেক ফুটবলার", photo: "" }
+    ]
+  },
+
+  /* প্রতিষ্ঠাকালীন কার্যনির্বাহী কমিটি — name, desig, photo ("assets/team/nam.jpg") */
   committee: {
-    convener:   [{ name: "", photo: "" }],
-    joint:      [{ name: "", photo: "" }, { name: "", photo: "" }],
-    secretary:  [{ name: "", photo: "" }],
-    members:    [{ name: "", photo: "" }, { name: "", photo: "" }, { name: "", photo: "" }, { name: "", photo: "" }, { name: "", photo: "" }]
+    convener:   [{ name: "লুকমান শারীফ", desig: "গবেষণা সহযোগী, বাংলাদেশ রিসার্চ ইনস্টিটিউট ফর ডেভেলপমেন্ট (BRID)", photo: "" }],
+    joint:      [{ name: "সামিন ইশতিয়াক চৌধুরী", desig: "শিক্ষার্থী, রাজশাহী প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়", photo: "" },
+                 { name: "শাবাব ইসমায়ী", desig: "শিক্ষার্থী, ঢাকা বিশ্ববিদ্যালয়", photo: "" }],
+    secretary:  [{ name: "ডাঃ তাহমিদ আহমেদ", desig: "চিকিৎসক (ইন্টার্ন), ইবনে সিনা মেডিকেল কলেজ হাসপাতাল", photo: "" }],
+    members:    [{ name: "জুনাঈদ আহম্মদ (জীয়ন)", desig: "প্রভাষক, তড়িৎ ও ইলেকট্রনিক কৌশল বিভাগ, ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটি", photo: "" },
+                 { name: "নসিন নাজিফা", desig: "শিক্ষার্থী, ইউনিভার্সিটি অব ডেভেলপমেন্ট অল্টারনেটিভ", photo: "" },
+                 { name: "ওয়ালি উল্লাহ (নিহান)", desig: "সিনিয়র মার্কেটিং এক্সিকিউটিভ, বন্দি পাঠশালা", photo: "" },
+                 { name: "সৈয়দ নবী হোসেন", desig: "সভাপতি, ডিবেটিং সোসাইটি, হাজী মোহাম্মদ দানেশ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়", photo: "" },
+                 { name: "ফারহান শাহরিয়ার", desig: "শিক্ষার্থী, ব্র্যাক ইউনিভার্সিটি", photo: "" }]
   },
 
   /* সম্পন্ন কর্মসূচি — tag, title, text, images (প্রথম ছবিটি কভার; ক্লিক করলে গ্যালারি খুলবে) */
@@ -1265,9 +1317,9 @@ const CONFIG = {
     { tag: "খেলাধুলা", title: "Valerion Arc X আহবান — World Cup Night 2026",
       text: "We were privileged to welcome Chief Guest Mirza Fakrul Islam Alamgir to the Valerion Arc X আহবান, where sports, youth, and community came together under one vision. From empowering young talents to creating opportunities for every member of our community, this event reflects our commitment to building a stronger, more inclusive Bangladesh. Thank you to everyone who made this celebration of football, unity, and community a memorable success. Together, we inspire. Together, we grow.",
       images: ["assets/events/football-1.jpg", "assets/events/football-2.jpg", "assets/events/football-3.jpg"] },
-    { tag: "পুনর্মিলনী", title: "আহবান পরিবারের পুনর্মিলনী ♥️",
-      text: "আহবান পরিবারের সদস্যদের নিয়ে আনন্দঘন পুনর্মিলনী।",
-      images: ["assets/events/reunion-1.jpg", "assets/events/reunion-2.jpg", "assets/events/reunion-3.jpg"] },
+    { tag: "মানবিক", title: "শীতবস্ত্র বিতরণ",
+      text: "শীতার্ত অসহায় মানুষের পাশে দাঁড়াতে আহবানের উদ্যোগে শীতবস্ত্র বিতরণ কর্মসূচি।",
+      images: ["assets/events/winter-1.jpg", "assets/events/winter-2.jpg", "assets/events/winter-3.jpg", "assets/events/winter-4.jpg", "assets/events/winter-5.jpg"] },
     { tag: "উদ্যোক্তা", title: "উদ্যোক্তা মেলা",
       text: "স্থানীয় তরুণ উদ্যোক্তাদের পণ্য ও উদ্যোগ সবার সামনে তুলে ধরতে আয়োজিত উদ্যোক্তা মেলা।",
       images: ["assets/events/expo-1.jpg", "assets/events/expo-2.jpg"] },
@@ -1286,9 +1338,9 @@ const CONFIG = {
     { tag: "বিজ্ঞান", title: "TGBHS Science Carnival 2026 🔬",
       text: "বিজ্ঞানের আলোয় উদ্ভাসিত হোক ঠাকুরগাঁওয়ের প্রতিটি স্কুলের প্রাঙ্গণ। ঠাকুরগাঁও সরকারি বালক উচ্চ বিদ্যালয়ের এসএসসি'২৭ ব্যাচের উদ্যোগে এবং আহবানের সার্বিক সহযোগিতায় প্রায় ৪,০০০ শিক্ষার্থীদের নিয়ে সফলভাবে অনুষ্ঠিত হয়ে গেল বাংলাদেশের স্কুলভিত্তিক সর্ববৃহৎ সায়েন্স কার্নিভাল TGBHS Science Carnival 2026। তরুণ খুদে বিজ্ঞানীদের মেধা, উদ্ভাবনী চিন্তা আর অনুসন্ধিৎসু মনের মেলবন্ধনে মুখরিত ছিল পুরো প্রাঙ্গণ। জাঁকজমকপূর্ণ এই আয়োজনের শুভ উদ্বোধন ঘোষণা করেন উদ্বোধনী অনুষ্ঠানের প্রধান অতিথি — ঠাকুরগাঁওয়ের কৃতি সন্তান, স্কুলের প্রাক্তন শিক্ষার্থী এবং বাংলাদেশের নির্বাচিত ২৩তম মহামান্য রাষ্ট্রপতি Mirza Fakhrul Islam Alamgir।\n\nদিনব্যাপী নানা আয়োজন এবং প্রতিযোগিতা শেষে সমাপনী ও পুরস্কার বিতরণী পর্বে প্রধান অতিথি হিসেবে উপস্থিত থেকে বিজয়ী শিক্ষার্থীদের হাতে সম্মাননা তুলে দেন উক্ত আয়োজনের প্রধান পৃষ্ঠপোষক, বিদ্যালয়ের সাবেক কৃতি শিক্ষার্থী এবং সাবেক পৌর মেয়র Mirza Faisal Amin।\n\nঅনুষ্ঠানে দূর অস্ট্রেলিয়া থেকে যুক্ত হয়ে তরুণদের উদ্দেশ্যে অনুপ্রেরণামূলক বিশেষ বক্তব্য প্রদান করেন বিশিষ্ট চিকিৎসা বিজ্ঞানী ড. Shamaruh Mirza। এছাড়া অনুষ্ঠানের প্রধান আকর্ষণ হিসেবে উপস্থিত ছিলেন জনপ্রিয় ইংরেজি শিক্ষক, লেখক ও কন্টেন্ট ক্রিয়েটর, দেশের বৃহত্তম অনলাইন শিক্ষা প্ল্যাটফর্ম 10 Minute School-এর প্রধান ইংরেজি প্রশিক্ষক মুনজেরিন শহীদ (Munzarin Shahid)।\n\nতরুণদের মেধা বিকাশ ও বিজ্ঞানমনস্ক সমাজ গঠনে 'আহবান' সবসময় নতুনদের পাশে দাঁড়িয়েছে। বিজ্ঞানের প্রতি এই অনুরাগ আর অনুসন্ধিৎসা বজায় থাকুক চিরকাল, গড়ে উঠুক যুক্তিনির্ভর এক নতুন আগামী 💡",
       images: ["assets/events/science-1.jpg", "assets/events/science-2.jpg", "assets/events/science-3.jpg", "assets/events/science-4.jpg", "assets/events/science-5.jpg", "assets/events/science-6.jpg", "assets/events/science-7.jpg"] },
-    { tag: "মানবিক", title: "শীতবস্ত্র বিতরণ",
-      text: "শীতার্ত অসহায় মানুষের পাশে দাঁড়াতে আহবানের উদ্যোগে শীতবস্ত্র বিতরণ কর্মসূচি।",
-      images: ["assets/events/winter-1.jpg", "assets/events/winter-2.jpg", "assets/events/winter-3.jpg", "assets/events/winter-4.jpg", "assets/events/winter-5.jpg"] }
+    { tag: "পুনর্মিলনী", title: "আহবান পরিবারের পুনর্মিলনী ♥️",
+      text: "আহবান পরিবারের সদস্যদের নিয়ে আনন্দঘন পুনর্মিলনী।",
+      images: ["assets/events/reunion-3.jpg", "assets/events/reunion-2.jpg"] }
   ],
 
   /* আসন্ন কর্মসূচি — date, title, text, image ("assets/events/x.jpg") */
@@ -1540,9 +1592,19 @@ $("#fType").innerHTML = PLANS.map(p => `<option>${esc(p.key)}</option>`).join(""
 $("#plans").addEventListener("click", e => { const a = e.target.closest("[data-plan]"); if (a) $("#fType").value = a.dataset.plan; });
 
 /* org chart */
+/* first letter of a name for photo-less avatars, skipping titles like ড. / ডাঃ / মোঃ */
+const seg = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter("bn", { granularity: "grapheme" }) : null;
+const initial = n => { const t = String(n || "").replace(/^(ড\.|ডাঃ|ডা\.|মোঃ|মো\.|সৈয়দ)\s*/u, "").trim(); if (!t) return "আ";
+  return seg ? seg.segment(t)[Symbol.iterator]().next().value.segment : t[0]; };
+const face = m => m.photo ? `<div style="background-image:url('${esc(m.photo)}')"></div>` : `<div>${esc(initial(m.name))}</div>`;
 const node = (key, m, top) => `<div class="node ${top ? "top" : ""}" data-role="${key}" tabindex="0" role="button">
-  <div class="avatar"><div ${m.photo ? `style="background-image:url('${esc(m.photo)}')"` : ""}>${m.photo ? "" : "আ"}</div></div>
-  <div class="role">${ROLES[key].title}</div><div class="nm">${esc(m.name || "নাম ঘোষণা করা হবে")}</div><div class="more">দায়িত্ব দেখুন ↓</div></div>`;
+  <div class="avatar">${face(m)}</div>
+  <div class="role">${ROLES[key].title}</div><div class="nm">${esc(m.name || "নাম ঘোষণা করা হবে")}</div>${m.desig ? `<div class="ds">${esc(m.desig)}</div>` : ""}<div class="more">দায়িত্ব দেখুন ↓</div></div>`;
+const A = CONFIG.advisors;
+$("#advChief").innerHTML = A.chief.map(m => `<article class="adv-card chief reveal"><div class="adv-ph">${face(m)}</div>
+  <div><span class="adv-tag">প্রধান উপদেষ্টা</span><h3>${esc(m.name)}</h3><p>${esc(m.desig)}</p></div></article>`).join("");
+$("#advList").innerHTML = A.members.map(m => `<article class="adv-card reveal"><div class="adv-ph">${face(m)}</div>
+  <div><span class="adv-tag">উপদেষ্টা</span><h3>${esc(m.name)}</h3><p>${esc(m.desig)}</p></div></article>`).join("");
 const C = CONFIG.committee;
 $("#org").innerHTML = [
   `<div class="org-row">${C.convener.map(m => node("convener", m, true)).join("")}</div>`,
