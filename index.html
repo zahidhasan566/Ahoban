@@ -308,6 +308,9 @@ h2.title .r{color:var(--red)}
 @media (prefers-reduced-motion:reduce){.car .track{transition:none}.car .sl .fg{transition:none;transform:none!important}.car .dots button.on i{animation:none;transform:scaleX(1)}}
 .ev .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .ev .clamp.open{display:block}
+.ev .clamp{white-space:pre-line}
+.ev-grid.collapsed .ev-more{display:none}
+.ev-all{margin:34px auto 0;display:flex}
 .ev .more{background:none;border:0;padding:0;margin-top:8px;color:var(--red);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
 .up-head{font-size:1.5rem;margin-top:72px}
 .up-grid{margin-top:28px}
@@ -691,6 +694,125 @@ footer{background:linear-gradient(180deg,#060606,#030303);border-top:1px solid r
 #about .eyebrow,#letter .eyebrow,#principles .eyebrow,#constitution .eyebrow{color:var(--gold-2)}
 @supports not (background:color-mix(in srgb,red 10%,transparent)){
   #about,#why,#objectives,#vision,#letter,#membership,#structure,#principles,#partners,#roadmap,#events,#constitution,#faq{background:var(--base)}}
+
+/* ============ showcase — tu.ac.bd ============ */
+#showcase{--tu:#2747c9;--tu2:#5b7cff;overflow:hidden;
+  background:linear-gradient(90deg,transparent,var(--tu2) 50%,transparent) top/100% 1px no-repeat,
+  radial-gradient(900px 600px at 78% 40%,rgba(39,71,201,.32),transparent 70%),
+  radial-gradient(700px 500px at 0% 100%,rgba(212,178,106,.12),transparent 70%),
+  linear-gradient(180deg,#060a1a,#070912)}
+#showcase::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(91,124,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(91,124,255,.07) 1px,transparent 1px);background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse at 70% 45%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 45%,#000 10%,transparent 70%)}
+.sc-wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:center;position:relative}
+.sc-text{text-align:left}
+.sc-text .title{text-align:left;margin-bottom:18px}
+.sc-grad{background:linear-gradient(100deg,#8fa6ff,#f3dfa6 55%,#e8141c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sc-live{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 12px;border-radius:999px;border:1px solid rgba(47,211,148,.35);background:rgba(29,176,122,.08);color:var(--green-soft);font-weight:700;font-size:.78rem;letter-spacing:1.5px;margin-bottom:20px;transition:.3s}
+.sc-live:hover{background:rgba(29,176,122,.16)}
+.sc-live i{width:8px;height:8px;border-radius:50%;background:#2fd394;box-shadow:0 0 0 0 rgba(47,211,148,.7);animation:livePulse 1.8s infinite}
+.sc-live span{color:#fff;font-weight:500;letter-spacing:.3px;font-size:.88rem;padding-left:9px;border-left:1px solid rgba(255,255,255,.18)}
+@keyframes livePulse{70%{box-shadow:0 0 0 9px rgba(47,211,148,0)}100%{box-shadow:0 0 0 0 rgba(47,211,148,0)}}
+.sc-lead{color:#c9ccd6;font-size:1.02rem;margin-bottom:26px;max-width:560px}
+.sc-feats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}
+.sc-feat{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(143,166,255,.14);transition:.3s}
+.sc-feat:hover{border-color:rgba(143,166,255,.4);background:rgba(39,71,201,.12);transform:translateY(-2px)}
+.sc-feat svg{flex:0 0 34px;width:34px;height:34px;padding:7px;border-radius:10px;background:linear-gradient(135deg,rgba(39,71,201,.5),rgba(91,124,255,.15));color:#c7d2ff}
+.sc-feat b{display:block;font-size:.95rem;color:#fff;line-height:1.3}
+.sc-feat span{font-size:.82rem;color:var(--muted)}
+.sc-stats{display:flex;gap:34px;margin-bottom:30px;padding:18px 0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+.sc-stats b{display:block;font-family:var(--head);font-size:1.9rem;line-height:1.1;background:linear-gradient(180deg,#fff,#a9b8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sc-stats span{font-size:.85rem;color:var(--muted)}
+.sc-cta{display:flex;gap:14px;flex-wrap:wrap}
+
+.sc-stage{position:relative;perspective:1400px;padding:30px 0 60px}
+.sc-glow{position:absolute;inset:8% 4% 12%;border-radius:40px;background:conic-gradient(from 200deg,#2747c9,#5b7cff,#d4b26a,#e8141c,#2747c9);filter:blur(70px);opacity:.38;animation:scSpin 14s linear infinite}
+@keyframes scSpin{to{transform:rotate(360deg)}}
+.sc-tilt{position:relative;transform-style:preserve-3d;transform:rotateY(-9deg) rotateX(5deg);transition:transform .5s var(--ease)}
+.sc-browser{display:block;position:relative;border-radius:14px;overflow:hidden;background:#0e1020;border:1px solid rgba(143,166,255,.25);
+  box-shadow:0 50px 100px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.04) inset,0 30px 80px -40px rgba(39,71,201,.8)}
+.sc-bar{display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;background:linear-gradient(180deg,#1a1d2e,#131624);border-bottom:1px solid rgba(255,255,255,.06)}
+.sc-bar .d{width:11px;height:11px;border-radius:50%}.sc-bar .r{background:#ff5f57}.sc-bar .y{background:#febc2e}.sc-bar .g{background:#28c840}
+.sc-url{margin:0 auto;display:flex;align-items:center;gap:6px;padding:4px 18px;border-radius:8px;background:rgba(255,255,255,.06);color:#c9ccd6;font-size:.78rem;letter-spacing:.3px;transform:translateX(-20px)}
+.sc-url svg{color:#2fd394}
+.sc-screen{position:relative;overflow:hidden;background:#fff}
+.sc-browser .sc-screen{aspect-ratio:16/10.4}
+.sc-screen img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;animation:scScroll 30s ease-in-out infinite}
+.sc-phone .sc-screen img{animation-duration:24s;animation-delay:-6s}
+.sc-stage:hover .sc-screen img{animation-play-state:paused}
+@keyframes scScroll{0%,8%{object-position:50% 0}46%,54%{object-position:50% 100%}92%,100%{object-position:50% 0}}
+.sc-phone{position:absolute;left:-6%;bottom:-8%;width:27%;aspect-ratio:9/19;border-radius:28px;padding:8px;background:linear-gradient(145deg,#2a2e40,#0c0e18);
+  border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 70px -20px rgba(0,0,0,.95),0 0 0 2px #05060b;transform:translateZ(70px)}
+.sc-phone .sc-screen{height:100%;border-radius:21px}
+.sc-notch{position:absolute;top:13px;left:50%;transform:translateX(-50%);width:34%;height:14px;border-radius:999px;background:#05060b;z-index:2}
+.sc-chip{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 15px;border-radius:12px;font-size:.84rem;font-weight:600;color:#fff;white-space:nowrap;
+  background:rgba(14,17,34,.72);border:1px solid rgba(143,166,255,.3);backdrop-filter:blur(12px);box-shadow:0 18px 40px -12px rgba(0,0,0,.8);transform:translateZ(110px);animation:scFloat 6s ease-in-out infinite}
+.sc-chip svg{color:var(--gold-2)}
+.sc-chip.c1{top:34%;right:-5%}
+.sc-chip.c2{bottom:4%;right:8%;animation-delay:-2s}.sc-chip.c2 svg{color:#2fd394}
+.sc-chip.c3{top:-3%;left:14%;animation-delay:-4s}.sc-chip.c3 svg{color:#ff6b70}
+@keyframes scFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+
+@media (max-width:1100px){.sc-wrap{grid-template-columns:1fr;gap:30px}.sc-stage{max-width:720px;margin:0 auto;width:100%}}
+@media (max-width:620px){
+  .sc-feats{gap:8px}.sc-feat{padding:10px;gap:9px}.sc-feat svg{flex-basis:30px;width:30px;height:30px;padding:6px}.sc-feat b{font-size:.86rem}.sc-feat span{display:none}.sc-stats{gap:22px}.sc-stats b{font-size:1.5rem}
+  .sc-tilt{transform:none!important}.sc-phone{width:30%;left:-2%;bottom:-6%;border-radius:20px;padding:5px}.sc-phone .sc-screen{border-radius:16px}.sc-notch{top:9px;height:9px}
+  .sc-chip{font-size:.72rem;padding:6px 10px}.sc-chip.c1{right:1%;top:30%}.sc-chip.c3{left:30%}.sc-glow{filter:blur(50px)}
+  .sc-url{font-size:.7rem;transform:none}}
+@media (prefers-reduced-motion:reduce){.sc-screen img,.sc-chip,.sc-glow,.sc-live i{animation:none}}
+
+/* ============ chatbot ============ */
+.to-top{bottom:94px!important}
+.cb-fab{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;color:#fff;display:grid;place-items:center;
+  background:linear-gradient(140deg,#ff2a32,#b30d13);box-shadow:0 14px 34px -8px rgba(232,20,28,.75),0 0 0 1px rgba(255,255,255,.12) inset;transition:transform .35s var(--ease)}
+.cb-fab:hover{transform:scale(1.07)}
+.cb-fab::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(232,20,28,.5);animation:cbRing 2.4s ease-out infinite}
+.cb-fab.open::before,.cb-fab.seen::before{display:none}
+@keyframes cbRing{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.cb-fab svg{position:absolute;transition:transform .35s var(--ease),opacity .25s}
+.cb-fab .i-x{opacity:0;transform:rotate(-90deg) scale(.6)}
+.cb-fab.open .i-chat{opacity:0;transform:rotate(90deg) scale(.6)}.cb-fab.open .i-x{opacity:1;transform:none}
+.cb-badge{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:999px;background:var(--gold-2);color:#2a1a00;font-size:.72rem;font-weight:700;display:grid;place-items:center;border:2px solid #0a0a0a}
+.cb-fab.seen .cb-badge,.cb-fab.open .cb-badge{display:none}
+.cb-hint{position:fixed;right:92px;bottom:34px;z-index:60;background:#fff;color:#111;font-size:.86rem;font-weight:600;padding:8px 14px;border-radius:14px 14px 4px 14px;box-shadow:0 12px 30px rgba(0,0,0,.45);
+  opacity:0;transform:translateX(10px);pointer-events:none;transition:.45s var(--ease)}
+.cb-hint.show{opacity:1;transform:none}
+.cb-panel{position:fixed;right:20px;bottom:92px;z-index:61;width:370px;height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;border-radius:22px;overflow:hidden;
+  background:rgba(14,14,17,.94);backdrop-filter:blur(18px);border:1px solid rgba(212,178,106,.22);box-shadow:0 40px 90px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.03) inset;
+  opacity:0;transform:translateY(16px) scale(.97);transform-origin:bottom right;pointer-events:none;visibility:hidden;transition:opacity .3s,transform .35s var(--ease),visibility 0s .35s}
+.cb-panel.open{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .3s,transform .35s var(--ease)}
+.cb-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(120deg,rgba(232,20,28,.28),rgba(212,178,106,.08));border-bottom:1px solid rgba(255,255,255,.07)}
+.cb-av{width:40px;height:40px;border-radius:12px;overflow:hidden;flex:0 0 40px;box-shadow:0 0 0 2px rgba(212,178,106,.4)}.cb-av img{width:100%;height:100%}
+.cb-head b{display:block;font-size:1rem;color:#fff}
+.cb-head span{display:flex;align-items:center;gap:6px;font-size:.76rem;color:#c9ccd3}
+.cb-head span i{width:7px;height:7px;border-radius:50%;background:#2fd394;box-shadow:0 0 8px #2fd394}
+.cb-close{margin-left:auto;width:34px;height:34px;border-radius:10px;border:0;background:rgba(255,255,255,.07);color:#fff;cursor:pointer;display:grid;place-items:center}
+.cb-close:hover{background:var(--red)}
+.cb-log{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;overscroll-behavior:contain}
+.cb-log::-webkit-scrollbar{width:5px}
+.cb-msg{max-width:86%;padding:10px 14px;border-radius:16px;font-size:.92rem;line-height:1.6;animation:cbIn .35s var(--ease) both;white-space:pre-line}
+@keyframes cbIn{from{opacity:0;transform:translateY(8px)}}
+.cb-msg.bot{align-self:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.07);color:#e9e9ec;border-bottom-left-radius:5px}
+.cb-msg.me{align-self:flex-end;background:linear-gradient(135deg,#e8141c,#b30d13);color:#fff;border-bottom-right-radius:5px}
+.cb-typing{display:flex;gap:4px;padding:14px 16px}
+.cb-typing i{width:7px;height:7px;border-radius:50%;background:#9a9ca3;animation:cbDot 1s infinite}
+.cb-typing i:nth-child(2){animation-delay:.15s}.cb-typing i:nth-child(3){animation-delay:.3s}
+@keyframes cbDot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.cb-acts{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;animation:cbIn .35s var(--ease) both}
+.cb-act{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-size:.82rem;font-weight:600;cursor:pointer;border:1px solid rgba(212,178,106,.45);color:var(--gold-2);background:rgba(212,178,106,.08)}
+.cb-act:hover{background:rgba(212,178,106,.2)}
+.cb-sugs{display:flex;flex-direction:column;gap:6px;align-items:flex-start;animation:cbIn .35s var(--ease) both}
+.cb-sugs small{font-size:.74rem;color:var(--muted);margin:4px 2px 0}
+.cb-sug{text-align:left;padding:8px 13px;border-radius:12px;font:inherit;font-size:.86rem;cursor:pointer;color:#fff;background:rgba(232,20,28,.1);border:1px solid rgba(232,20,28,.35);transition:.2s}
+.cb-sug:hover{background:rgba(232,20,28,.25);transform:translateX(3px)}
+.cb-input{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.25)}
+.cb-input input{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 14px;color:#fff;font:inherit;font-size:.92rem;outline:none}
+.cb-input input:focus{border-color:rgba(212,178,106,.55)}
+.cb-input button{width:44px;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer;display:grid;place-items:center}
+@media (max-width:560px){
+  .cb-panel{right:8px;left:8px;bottom:84px;width:auto;height:min(560px,calc(100svh - 100px))}
+  .cb-fab{right:14px;bottom:14px;width:56px;height:56px}.cb-hint{right:80px;bottom:26px}.to-top{bottom:82px!important;right:18px}}
+@media (prefers-reduced-motion:reduce){.cb-fab::before{animation:none}}
 </style>
 </head>
 <body>
@@ -710,6 +832,7 @@ footer{background:linear-gradient(180deg,#060606,#030303);border-top:1px solid r
       <li><a href="#vision">দৃষ্টিভঙ্গি</a></li>
       <li><a href="#membership">সদস্যপদ</a></li>
       <li><a href="#structure">কাঠামো</a></li>
+      <li><a href="#showcase">ডিজিটাল</a></li>
       <li><a href="#events">কার্যক্রম</a></li>
       <li><a href="#constitution">গঠনতন্ত্র</a></li>
       <li><a href="#join" class="cta">যুক্ত হোন</a></li>
@@ -776,8 +899,8 @@ footer{background:linear-gradient(180deg,#060606,#030303);border-top:1px solid r
     <div class="about-text reveal">
       <div class="eyebrow">আমরা কারা</div>
       <h2 class="title">শুধু একটি সংগঠন নয় — <span class="r">একটি আন্দোলন</span></h2>
-      <p>আমরা ঠাকুরগাঁওয়ের সন্তান এবং রাজনৈতিক মতাদর্শের দিক থেকে <strong>বাংলাদেশি জাতীয়তাবাদে বিশ্বাসী</strong>। ঠাকুরগাঁও জেলা বিএনপির সম্মানিত সভাপতি <strong>মির্জা ফয়সল আমিন</strong>-এর পরামর্শ ও দিকনির্দেশনায় মেধাবী শিক্ষার্থীদের নিয়ে ‘আহবান’ পরিচালিত হচ্ছে।</p>
-      <div class="highlight">“আহবান বাংলাদেশের মহান স্বাধীনতা যুদ্ধের মূল্যবোধ এবং বাংলাদেশি জাতীয়তাবাদের নীতির উপর ভিত্তি করে ব্যাপক সামাজিক উন্নয়নের একটি আন্দোলনের প্রতীক।”</div>
+      <p><strong>বাংলাদেশি জাতীয়তাবাদের আদর্শ</strong> ও সামাজিকভাবে সচেতন বাংলাদেশ প্রতিষ্ঠার লক্ষ্য নিয়ে আহবান প্রতিষ্ঠিত। উত্তরের অনন্য জনপদ ঠাকুরগাঁও থেকে যাত্রা শুরু করলেও ‘আহবান’ বর্তমানে <strong>দেশব্যাপী কার্যক্রম</strong> বিস্তৃত করে পরিচালিত হচ্ছে।</p>
+      <div class="highlight">“আহবান বাংলাদেশের মহান স্বাধীনতা যুদ্ধের মূল্যবোধ এবং বাংলাদেশি জাতীয়তাবাদের নীতির উপর ভিত্তি করে প্রতিষ্ঠিত সামাজিক আন্দোলনের প্রতীক।”</div>
       <p>আহবানের সাফল্য শুধুমাত্র সম্পদের উপর নির্ভর করে না, বরং এর সদস্য ও নেতাদের <strong>নিষ্ঠা, সততা এবং ত্যাগের</strong> উপর নির্ভর করে। প্রতিটি স্বেচ্ছাসেবক, প্রতিটি অংশগ্রহণকারী, প্রতিটি সুবিধাভোগী এই যাত্রায় একটি উন্নত সমাজের অংশীদার।</p>
     </div>
     <div class="reveal">
@@ -801,7 +924,7 @@ footer{background:linear-gradient(180deg,#060606,#030303);border-top:1px solid r
       <div class="why-card reveal" data-n="০২">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/></svg></div>
         <h3>সরাসরি যুক্ত হওয়ার বাধা</h3>
-        <p>ইচ্ছা থাকা সত্ত্বেও অনেকে সরাসরি রাজনীতিতে যুক্ত হতে পারছেন না — আহবান কাঠামোগতভাবে অরাজনৈতিক হলেও জাতীয়তাবাদী চেতনায় কাজের পরিসর।</p>
+        <p>আহবান কাঠামোগতভাবে অরাজনৈতিক হলেও বাংলাদেশি জাতীয়তাবাদ এর চেতনাকে পরিপূর্ণভাবে ধারণ করে।</p>
       </div>
       <div class="why-card reveal" data-n="০৩">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg></div>
@@ -932,6 +1055,47 @@ footer{background:linear-gradient(180deg,#060606,#030303);border-top:1px solid r
   </div>
 </section>
 
+<!-- ================= SHOWCASE — tu.ac.bd ================= -->
+<section id="showcase">
+  <div class="container">
+    <div class="sc-wrap">
+      <div class="sc-text reveal">
+        <div class="eyebrow">আমাদের ডিজিটাল উদ্যোগ</div>
+        <h2 class="title">ঠাকুরগাঁও বিশ্ববিদ্যালয়ের <span class="sc-grad">অফিসিয়াল ওয়েবসাইট</span></h2>
+        <a class="sc-live" href="https://tu.ac.bd/" target="_blank" rel="noopener"><i></i>LIVE<span>tu.ac.bd</span></a>
+        <p class="sc-lead">ঠাকুরগাঁওয়ের নিজের বিশ্ববিদ্যালয়ের ডিজিটাল পরিচয় — শিক্ষার্থী, অভিভাবক ও শিক্ষকদের জন্য নোটিশ, ভর্তি, অনুষদ ও প্রশাসনের সব তথ্য এক জায়গায়। ডিজাইন থেকে ডেভেলপমেন্ট ও নিয়মিত রক্ষণাবেক্ষণ — আহবানের প্রযুক্তি টিমের হাতে।</p>
+        <div class="sc-feats"><div class="sc-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><div><b>নোটিশ বোর্ড</b><span>পিন করা নোটিশ, PDF ও ছবিসহ</span></div></div><div class="sc-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><div><b>ভর্তি তথ্য</b><span>সার্কুলার, আসন ও যোগ্যতা</span></div></div><div class="sc-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><div><b>অনুষদ ও বিভাগ</b><span>৬টি অনুষদের নিজস্ব পাতা</span></div></div><div class="sc-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><div><b>সার্চ ও চ্যাটবট</b><span>যেকোনো তথ্য মুহূর্তেই</span></div></div><div class="sc-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg><div><b>নিরাপত্তা</b><span>HTTPS, CSP ও rate limit</span></div></div><div class="sc-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><div><b>মোবাইল-ফ্রেন্ডলি</b><span>সব স্ক্রিনে সমান সুন্দর</span></div></div></div>
+        <div class="sc-stats">
+          <div><b>২৫+</b><span>পাতা</span></div>
+          <div><b>৬</b><span>অনুষদ</span></div>
+          <div><b>২৪/৭</b><span>অনলাইন</span></div>
+        </div>
+        <div class="sc-cta">
+          <a class="btn btn-red" href="https://tu.ac.bd/" target="_blank" rel="noopener">ওয়েবসাইট দেখুন
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="btn btn-ghost" href="https://tu.ac.bd/notices" target="_blank" rel="noopener">সর্বশেষ নোটিশ</a>
+        </div>
+      </div>
+
+      <div class="sc-stage reveal" id="scStage" aria-label="tu.ac.bd ওয়েবসাইটের প্রিভিউ">
+        <div class="sc-glow"></div>
+        <div class="sc-tilt" id="scTilt">
+          <a class="sc-browser" href="https://tu.ac.bd/" target="_blank" rel="noopener" aria-label="tu.ac.bd খুলুন">
+            <div class="sc-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span>
+              <div class="sc-url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>tu.ac.bd</div></div>
+            <div class="sc-screen"><img src="assets/showcase/tu-desktop.webp" alt="ঠাকুরগাঁও বিশ্ববিদ্যালয়ের ওয়েবসাইট — ডেস্কটপ" loading="lazy" decoding="async" width="1000" height="3611"></div>
+          </a>
+          <div class="sc-phone" aria-hidden="true"><div class="sc-notch"></div>
+            <div class="sc-screen"><img src="assets/showcase/tu-mobile.webp" alt="" loading="lazy" decoding="async" width="420" height="3024"></div></div>
+          <div class="sc-chip c1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg>নতুন নোটিশ প্রকাশিত</div>
+          <div class="sc-chip c2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z"/></svg>সুরক্ষিত HTTPS</div>
+          <div class="sc-chip c3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5z"/></svg>ভর্তি ২০২৬–২৭</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= EVENTS ================= -->
 <section id="events">
   <div class="container center">
@@ -1037,6 +1201,26 @@ footer{background:linear-gradient(180deg,#060606,#030303);border-top:1px solid r
   </div>
 </footer>
 
+<!-- ================= CHATBOT ================= -->
+<button class="cb-fab" id="cbFab" aria-label="আহবান সহকারীর সাথে কথা বলুন" aria-expanded="false" aria-controls="cbPanel">
+  <svg class="i-chat" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
+  <svg class="i-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  <span class="cb-badge" id="cbBadge">১</span>
+</button>
+<div class="cb-hint" id="cbHint">প্রশ্ন আছে? জিজ্ঞেস করুন 👋</div>
+<div class="cb-panel" id="cbPanel" role="dialog" aria-label="আহবান সহকারী" aria-hidden="true">
+  <div class="cb-head">
+    <div class="cb-av"><img src="assets/icon-64.png" alt=""></div>
+    <div><b>আহবান সহকারী</b><span><i></i>সাধারণ প্রশ্নের উত্তর দিতে প্রস্তুত</span></div>
+    <button class="cb-close" id="cbClose" aria-label="বন্ধ করুন"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="cb-log" id="cbLog" aria-live="polite"></div>
+  <form class="cb-input" id="cbForm" autocomplete="off">
+    <input id="cbText" placeholder="আপনার প্রশ্ন লিখুন…" maxlength="200" aria-label="আপনার প্রশ্ন">
+    <button aria-label="পাঠান"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+  </form>
+</div>
+
 <button class="to-top" id="toTop" aria-label="উপরে যান"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="toast" id="toast" role="status"></div>
 <div class="lb" id="lb" aria-modal="true" role="dialog">
@@ -1075,12 +1259,36 @@ const CONFIG = {
     { tag: "সৌজন্য সাক্ষাৎ", title: "মহামান্য রাষ্ট্রপতির সাথে শুভেচ্ছা বিনিময়",
       text: "বাংলাদেশের নবনির্বাচিত রাষ্ট্রপতি Mirza Fakhrul Islam Alamgir স্যারের সাথে আহবানের একাংশ শুভেচ্ছা বিনিময় করেন এবং মতবিনিময় সভায় অংশ নেয়। রাষ্ট্রপতি মির্জা ফখরুল ইসলাম আলমগীর আহবানের সদস্যদেরকে গুরুত্বপূর্ণ দিকনির্দেশনা প্রদান করেন। সামনের দিনে আহবানকে সর্বাত্মক সহযোগিতা করার প্রত্যয় ব্যক্ত করেন।",
       images: ["assets/events/president-1.jpg", "assets/events/president-2.jpg"] },
+    { tag: "বিতর্ক", title: "বিতর্ক প্রতিযোগিতা",
+      text: "শিক্ষার্থীদের যুক্তি, বাগ্মিতা ও নেতৃত্বের বিকাশে আয়োজিত বিতর্ক প্রতিযোগিতা।",
+      images: ["assets/events/debate-3.jpg", "assets/events/debate-1.jpg", "assets/events/debate-2.jpg"] },
     { tag: "খেলাধুলা", title: "Valerion Arc X আহবান — World Cup Night 2026",
       text: "We were privileged to welcome Chief Guest Mirza Fakrul Islam Alamgir to the Valerion Arc X আহবান, where sports, youth, and community came together under one vision. From empowering young talents to creating opportunities for every member of our community, this event reflects our commitment to building a stronger, more inclusive Bangladesh. Thank you to everyone who made this celebration of football, unity, and community a memorable success. Together, we inspire. Together, we grow.",
       images: ["assets/events/football-1.jpg", "assets/events/football-2.jpg", "assets/events/football-3.jpg"] },
     { tag: "পুনর্মিলনী", title: "আহবান পরিবারের পুনর্মিলনী ♥️",
       text: "আহবান পরিবারের সদস্যদের নিয়ে আনন্দঘন পুনর্মিলনী।",
-      images: ["assets/events/reunion-1.jpg", "assets/events/reunion-2.jpg", "assets/events/reunion-3.jpg"] }
+      images: ["assets/events/reunion-1.jpg", "assets/events/reunion-2.jpg", "assets/events/reunion-3.jpg"] },
+    { tag: "উদ্যোক্তা", title: "উদ্যোক্তা মেলা",
+      text: "স্থানীয় তরুণ উদ্যোক্তাদের পণ্য ও উদ্যোগ সবার সামনে তুলে ধরতে আয়োজিত উদ্যোক্তা মেলা।",
+      images: ["assets/events/expo-1.jpg", "assets/events/expo-2.jpg"] },
+    { tag: "প্রদর্শনী", title: "আলোকচিত্র প্রদর্শনী",
+      text: "তরুণদের ক্যামেরায় ধরা পড়া সময়, সমাজ ও দেশের গল্প নিয়ে আলোকচিত্র প্রদর্শনী।",
+      images: ["assets/events/exhibit-1.jpg", "assets/events/exhibit-2.jpg", "assets/events/exhibit-3.jpg", "assets/events/exhibit-4.jpg"] },
+    { tag: "সংস্কৃতি", title: "কনসার্ট",
+      text: "হাজারো তরুণের অংশগ্রহণে প্রাণবন্ত সাংস্কৃতিক সন্ধ্যা ও কনসার্ট।",
+      images: ["assets/events/concert-1.jpg", "assets/events/concert-2.jpg", "assets/events/concert-3.jpg", "assets/events/concert-4.jpg", "assets/events/concert-5.jpg"] },
+    { tag: "খেলাধুলা", title: "BADMINTON TOURNAMENT 2026",
+      text: "ঠাকুরগাঁও সরকারি বালক উচ্চ বিদ্যালয়ের ব্যাচ-২৯শের উদ্যোগে আয়োজিত হচ্ছে BADMINTON TOURNAMENT 2026। এই আয়োজনের সহযোগী হিসেবে রয়েছে সামাজিক ও সাংস্কৃতিক সংগঠন আহবান। আমরা বিশ্বাস করি, খেলাধুলা কেবল বিনোদনের মাধ্যম নয়; এটি তরুণ প্রজন্মকে সুস্থ, সৃজনশীল ও ঐক্যবদ্ধ রাখার অন্যতম শক্তিশালী মাধ্যম। এমন উদ্যোগ তরুণদের মধ্যে সৌহার্দ্য, নেতৃত্ব, শৃঙ্খলা ও পারস্পরিক সম্প্রীতি গড়ে তুলতে গুরুত্বপূর্ণ ভূমিকা রাখে। আহবান সবসময়ই ইতিবাচক তারুণ্য, সৃজনশীল উদ্যোগ এবং সামাজিক সম্প্রীতির পক্ষে। ঠাকুরগাঁওয়ের তরুণদের এমন প্রাণবন্ত আয়োজনের অংশ হতে পেরে আমরা আনন্দিত।",
+      images: ["assets/events/badminton-1.jpg", "assets/events/badminton-2.jpg", "assets/events/badminton-3.jpg", "assets/events/badminton-4.jpg", "assets/events/badminton-5.jpg"] },
+    { tag: "খেলাধুলা", title: "শিক্ষার্থীদের মাঝে ফুটবল বিতরণ",
+      text: "ঠাকুরগাঁওয়ের বিভিন্ন শিক্ষাপ্রতিষ্ঠানের ছাত্রদেরকে আহবানের প্রধান উপদেষ্টা মির্জা ফয়সল আমীন, উপদেষ্টা নূর এ শাহাদাত স্বজনের সহযোগিতায় ফুটবল বিতরণ।",
+      images: ["assets/events/ball-1.jpg", "assets/events/ball-2.jpg", "assets/events/ball-3.jpg", "assets/events/ball-4.jpg"] },
+    { tag: "বিজ্ঞান", title: "TGBHS Science Carnival 2026 🔬",
+      text: "বিজ্ঞানের আলোয় উদ্ভাসিত হোক ঠাকুরগাঁওয়ের প্রতিটি স্কুলের প্রাঙ্গণ। ঠাকুরগাঁও সরকারি বালক উচ্চ বিদ্যালয়ের এসএসসি'২৭ ব্যাচের উদ্যোগে এবং আহবানের সার্বিক সহযোগিতায় প্রায় ৪,০০০ শিক্ষার্থীদের নিয়ে সফলভাবে অনুষ্ঠিত হয়ে গেল বাংলাদেশের স্কুলভিত্তিক সর্ববৃহৎ সায়েন্স কার্নিভাল TGBHS Science Carnival 2026। তরুণ খুদে বিজ্ঞানীদের মেধা, উদ্ভাবনী চিন্তা আর অনুসন্ধিৎসু মনের মেলবন্ধনে মুখরিত ছিল পুরো প্রাঙ্গণ। জাঁকজমকপূর্ণ এই আয়োজনের শুভ উদ্বোধন ঘোষণা করেন উদ্বোধনী অনুষ্ঠানের প্রধান অতিথি — ঠাকুরগাঁওয়ের কৃতি সন্তান, স্কুলের প্রাক্তন শিক্ষার্থী এবং বাংলাদেশের নির্বাচিত ২৩তম মহামান্য রাষ্ট্রপতি Mirza Fakhrul Islam Alamgir।\n\nদিনব্যাপী নানা আয়োজন এবং প্রতিযোগিতা শেষে সমাপনী ও পুরস্কার বিতরণী পর্বে প্রধান অতিথি হিসেবে উপস্থিত থেকে বিজয়ী শিক্ষার্থীদের হাতে সম্মাননা তুলে দেন উক্ত আয়োজনের প্রধান পৃষ্ঠপোষক, বিদ্যালয়ের সাবেক কৃতি শিক্ষার্থী এবং সাবেক পৌর মেয়র Mirza Faisal Amin।\n\nঅনুষ্ঠানে দূর অস্ট্রেলিয়া থেকে যুক্ত হয়ে তরুণদের উদ্দেশ্যে অনুপ্রেরণামূলক বিশেষ বক্তব্য প্রদান করেন বিশিষ্ট চিকিৎসা বিজ্ঞানী ড. Shamaruh Mirza। এছাড়া অনুষ্ঠানের প্রধান আকর্ষণ হিসেবে উপস্থিত ছিলেন জনপ্রিয় ইংরেজি শিক্ষক, লেখক ও কন্টেন্ট ক্রিয়েটর, দেশের বৃহত্তম অনলাইন শিক্ষা প্ল্যাটফর্ম 10 Minute School-এর প্রধান ইংরেজি প্রশিক্ষক মুনজেরিন শহীদ (Munzarin Shahid)।\n\nতরুণদের মেধা বিকাশ ও বিজ্ঞানমনস্ক সমাজ গঠনে 'আহবান' সবসময় নতুনদের পাশে দাঁড়িয়েছে। বিজ্ঞানের প্রতি এই অনুরাগ আর অনুসন্ধিৎসা বজায় থাকুক চিরকাল, গড়ে উঠুক যুক্তিনির্ভর এক নতুন আগামী 💡",
+      images: ["assets/events/science-1.jpg", "assets/events/science-2.jpg", "assets/events/science-3.jpg", "assets/events/science-4.jpg", "assets/events/science-5.jpg", "assets/events/science-6.jpg", "assets/events/science-7.jpg"] },
+    { tag: "মানবিক", title: "শীতবস্ত্র বিতরণ",
+      text: "শীতার্ত অসহায় মানুষের পাশে দাঁড়াতে আহবানের উদ্যোগে শীতবস্ত্র বিতরণ কর্মসূচি।",
+      images: ["assets/events/winter-1.jpg", "assets/events/winter-2.jpg", "assets/events/winter-3.jpg", "assets/events/winter-4.jpg", "assets/events/winter-5.jpg"] }
   ],
 
   /* আসন্ন কর্মসূচি — date, title, text, image ("assets/events/x.jpg") */
@@ -1098,7 +1306,7 @@ const CONFIG = {
     { phase: "১০ বছরের লক্ষ্য", title: "রংপুর বিভাগ থেকে সারা দেশে", text: "প্রতিবেশী জেলায় এবং পর্যায়ক্রমে সারা দেশে সম্প্রসারণ; স্বীকৃত উন্নয়ন সংগঠন হিসেবে প্রতিষ্ঠা।", status: "next" }
   ],
 
-  typed: ["কর্মের ডাক", "সেবার ডাক", "মেধার শক্তি", "ঠাকুরগাঁওয়ের গর্ব"],
+  typed: ["কর্মের ডাক", "সেবার ডাক", "মেধার শক্তি"],
   interests: ["শিক্ষা সহায়তা", "সংস্কৃতি ও খেলাধুলা", "সামাজিক সচেতনতা", "যুব উন্নয়ন", "নারীর ক্ষমতায়ন", "স্বাস্থ্য", "কনটেন্ট ও ডিজাইন", "ইভেন্ট আয়োজন"]
 };
 
@@ -1366,8 +1574,9 @@ const camIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stro
 /* cards use a light WebP copy (assets/events/sm/*.webp); the lightbox opens the full photo */
 const cardSrc = src => src.replace(/\/events\/([^/]+)\.(jpe?g|png)$/i, "/events/sm/$1.webp");
 const arrIco = d => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="${d ? "M9 5l7 7-7 7" : "M15 5l-7 7 7 7"}"/></svg>`;
+const EV_FIRST = 6;   /* cards shown before "আরও দেখুন" — the rest (and their photos) load only when asked */
 $("#evGrid").innerHTML = CONFIG.events.map((e, i) =>
-  `<article class="ev done reveal"><div class="car" data-ev="${i}" role="region" aria-roledescription="carousel" aria-label="${esc(e.title)}">
+  `<article class="ev done reveal${i >= EV_FIRST ? " ev-more" : ""}"><div class="car" data-ev="${i}" role="region" aria-roledescription="carousel" aria-label="${esc(e.title)}">
     <div class="track">${e.images.map((src, j) => `<figure class="sl${j ? "" : " on"}" aria-label="${bn(j + 1)} / ${bn(e.images.length)}"><img class="bg" src="${esc(cardSrc(src))}" data-full="${esc(src)}" onerror="if(this.src.indexOf('/sm/')>0)this.src=this.dataset.full" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fg" src="${esc(cardSrc(src))}" data-full="${esc(src)}" onerror="if(this.src.indexOf('/sm/')>0)this.src=this.dataset.full" alt="${esc(e.title)} — ছবি ${bn(j + 1)}" loading="lazy" decoding="async" draggable="false"></figure>`).join("")}</div>
     <span class="date">${esc(e.tag)}</span><span class="pics">${camIco}<span><b>${bn(1)}</b> / ${bn(e.images.length)}</span></span>
     ${e.images.length > 1 ? `<button class="cv pv" aria-label="আগের ছবি">${arrIco(0)}</button><button class="cv nx" aria-label="পরের ছবি">${arrIco(1)}</button>
@@ -1424,6 +1633,13 @@ $("#evGrid").addEventListener("click", e => {
   const m = e.target.closest(".more");
   if (m) { const p = m.previousElementSibling, open = p.classList.toggle("open"); m.textContent = open ? "সংক্ষেপে" : "আরও পড়ুন"; m.setAttribute("aria-expanded", open); }
 });
+if (CONFIG.events.length > EV_FIRST) {
+  const g = $("#evGrid"), b = document.createElement("button");
+  g.classList.add("collapsed"); b.className = "btn btn-ghost ev-all"; b.type = "button";
+  b.innerHTML = `আরও ${bn(CONFIG.events.length - EV_FIRST)}টি কর্মসূচি দেখুন <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>`;
+  g.after(b);
+  b.onclick = () => { g.classList.remove("collapsed"); g.querySelectorAll(".ev-more").forEach(a => a.classList.add("in")); b.remove(); fitMore(); };
+}
 const fitMore = () => document.querySelectorAll("#evGrid .clamp:not(.open)").forEach(p => { p.nextElementSibling.hidden = p.scrollHeight <= p.clientHeight + 2; });
 document.fonts.ready.then(fitMore); addEventListener("resize", fitMore);
 $("#upGrid").innerHTML = CONFIG.upcoming.map(e =>
@@ -1571,6 +1787,88 @@ $("#joinForm").addEventListener("submit", async ev => {
   toast("ধন্যবাদ! আহবানে সাড়া দেওয়ার জন্য। আমরা শীঘ্রই যোগাযোগ করবো।");
   ev.target.reset();
 });
+
+
+/* showcase: gentle 3D tilt toward the pointer (desktop only) */
+(() => {
+  const st = $("#scStage"), t = $("#scTilt");
+  if (!st || !matchMedia("(pointer:fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let raf = 0;
+  st.addEventListener("pointermove", e => { const r = st.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(() => t.style.transform = `rotateY(${-9 + x * 12}deg) rotateX(${5 - y * 8}deg)`); });
+  st.addEventListener("pointerleave", () => { cancelAnimationFrame(raf); t.style.transform = ""; });
+})();
+
+
+/* ============ chatbot — predefined Q&A, keyword matching for typed questions ============ */
+(() => {
+  const go = id => () => { close(); document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); };
+  const faq = q => FAQ.find(f => f.q === q)?.a || "";
+  const ev = CONFIG.events.map((e, i) => `${bn(i + 1)}. ${e.title}`).join("\n");
+  const cc = CONFIG.contact, reach = [cc.phone && `📞 ${cc.phone}`, cc.whatsapp && `💬 WhatsApp: +${cc.whatsapp}`, cc.email && `✉️ ${cc.email}`].filter(Boolean).join("\n");
+  const BOT = [
+    { q: "আহবান কী?", k: ["আহবান কী", "আহবান কি কাজ", "সম্পর্কে", "পরিচিতি", "সংগঠন", "about"],
+      a: "বাংলাদেশি জাতীয়তাবাদের আদর্শ ও সামাজিকভাবে সচেতন বাংলাদেশ প্রতিষ্ঠার লক্ষ্য নিয়ে আহবান প্রতিষ্ঠিত — মেধাবী শিক্ষার্থী ও তরুণদের একটি মেধাভিত্তিক সামাজিক উন্নয়ন প্ল্যাটফর্ম। উত্তরের জনপদ ঠাকুরগাঁও থেকে যাত্রা শুরু করলেও আহবান এখন দেশব্যাপী কাজ করছে।", acts: [["পরিচিতি দেখুন", go("about")]] },
+    { q: "কীভাবে যুক্ত হবো?", k: ["যুক্ত", "যোগ", "join", "আবেদন", "রেজিস্ট্রেশন", "ফর্ম", "সদস্য হতে"],
+      a: "খুব সহজ! নিচের আবেদন ফর্মে নাম, মোবাইল, শিক্ষা প্রতিষ্ঠান ও উপজেলা দিয়ে সাবমিট করুন। আমরা যাচাই করে আপনার সাথে যোগাযোগ করবো।", acts: [["আবেদন ফর্মে যান", go("join")]] },
+    { q: "সদস্যপদের ফি কত?", k: ["ফি", "টাকা", "চাঁদা", "খরচ", "fee"], a: faq("সদস্যপদের ফি কত?"), acts: [["সদস্যপদের ধরন দেখুন", go("membership")]] },
+    { q: "কারা সদস্য হতে পারবেন?", k: ["সদস্য হতে পারবে", "যোগ্যতা", "শর্ত", "eligib"], a: faq("কারা সদস্য হতে পারবেন?"), acts: [["বিস্তারিত দেখুন", go("membership")]] },
+    { q: "আহবান কি রাজনৈতিক দল?", k: ["রাজনৈতিক", "রাজনীতি", "দল", "বিএনপি", "politic"], a: faq("আহবান কি একটি রাজনৈতিক দল?") },
+    { q: "সাম্প্রতিক কার্যক্রম কী কী?", k: ["কার্যক্রম", "কর্মসূচি", "ইভেন্ট", "event", "বৃক্ষ", "খেলা", "কাজ"],
+      a: `আমাদের সাম্প্রতিক কিছু কর্মসূচি:\n${ev}`, acts: [["ছবিসহ দেখুন", go("events")]] },
+    { q: "ঠাকুরগাঁওয়ের বাইরে থাকলে কীভাবে অংশ নেবো?", k: ["বাইরে", "ঢাকা", "দূরে", "অনলাইন"], a: faq("ঠাকুরগাঁওয়ের বাইরে থাকলে কীভাবে অংশ নেবো?") },
+    { q: "কমিটি কীভাবে গঠিত হয়?", k: ["কমিটি", "নির্বাচন", "আহ্বায়ক", "সচিব", "নেতৃত্ব", "ব্যালট"], a: faq("কমিটি কীভাবে গঠিত হয়?"), acts: [["কাঠামো দেখুন", go("structure")]] },
+    { q: "অর্থ ব্যবস্থাপনা কতটা স্বচ্ছ?", k: ["অর্থ", "হিসাব", "স্বচ্ছ", "নিরীক্ষা", "অডিট"], a: faq("অর্থ ব্যবস্থাপনা কীভাবে স্বচ্ছ রাখা হয়?") },
+    { q: "গঠনতন্ত্র কোথায় পড়বো?", k: ["গঠনতন্ত্র", "নিয়ম", "নীতিমালা", "constitution", "বিধি"],
+      a: "আহবানের পূর্ণ গঠনতন্ত্র এই সাইটেই আছে — অনুচ্ছেদ অনুযায়ী পড়তে পারবেন, আর মূল দলিলের ১৬টি পাতাও দেখতে পারবেন।", acts: [["গঠনতন্ত্র খুলুন", go("constitution")]] },
+    { q: "যোগাযোগ করবো কীভাবে?", k: ["যোগাযোগ", "ফোন", "নম্বর", "মোবাইল", "ইমেইল", "contact", "whatsapp"],
+      a: reach ? `আমাদের সাথে যোগাযোগ:\n${reach}\n\nঅথবা ফর্মে আপনার মতামত লিখে পাঠান।` : "সবচেয়ে সহজ উপায় — নিচের ফর্মে আপনার নাম, নম্বর ও মতামত লিখে পাঠান। আমরা নিজেরাই আপনার সাথে যোগাযোগ করবো।",
+      acts: [["মতামত পাঠান", go("join")]] }
+  ];
+  if (document.getElementById("showcase")) BOT.push({ q: "ঠাকুরগাঁও বিশ্ববিদ্যালয়ের ওয়েবসাইট", k: ["বিশ্ববিদ্যালয়", "tu.ac.bd", "university", "ওয়েবসাইট", "ডিজিটাল"],
+    a: "ঠাকুরগাঁও বিশ্ববিদ্যালয়ের অফিসিয়াল ওয়েবসাইট tu.ac.bd — নোটিশ, ভর্তি, অনুষদ ও প্রশাসনের সব তথ্য এক জায়গায়।", acts: [["বিস্তারিত দেখুন", go("showcase")], ["tu.ac.bd খুলুন", () => window.open("https://tu.ac.bd/", "_blank", "noopener")]] });
+
+  const fab = $("#cbFab"), panel = $("#cbPanel"), log = $("#cbLog"), input = $("#cbText"), hint = $("#cbHint");
+  let started = false, asked = new Set(), busy = false;
+  const add = (cls, html) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
+  const sugs = (title, list) => {
+    const box = add("cb-sugs", `<small>${esc(title)}</small>`);
+    list.forEach(b => { const x = document.createElement("button"); x.className = "cb-sug"; x.textContent = b.q; x.onclick = () => ask(b); box.appendChild(x); });
+  };
+  const more = () => { const rest = BOT.filter(b => !asked.has(b)); sugs("আরও জানতে চাইলে —", (rest.length ? rest : BOT).slice(0, 4)); };
+  const reply = (text, acts, after) => {
+    busy = true; const t = add("cb-msg bot cb-typing", "<i></i><i></i><i></i>");
+    setTimeout(() => { t.remove(); add("cb-msg bot", esc(text));
+      if (acts?.length) { const box = add("cb-acts", ""); acts.forEach(([l, fn]) => { const b = document.createElement("button"); b.className = "cb-act"; b.textContent = l + " →"; b.onclick = fn; box.appendChild(b); }); }
+      busy = false; after && after(); }, Math.min(1300, 450 + text.length * 4));
+  };
+  const ask = b => { if (busy) return; asked.add(b); add("cb-msg me", esc(b.q)); reply(b.a, b.acts, more); };
+  /* typed question → best keyword match (Bangla-aware: plain substring scoring) */
+  const norm = s => s.toLowerCase().replace(/[?？।!,.\-–—"'()]/g, " ").replace(/\s+/g, " ").trim();
+  const match = text => {
+    const t = norm(text); let best = null, top = 0;
+    BOT.forEach(b => { let sc = 0;
+      b.k.forEach(k => { if (t.includes(norm(k))) sc += 3; });
+      norm(b.q).split(" ").forEach(w => { if (w.length > 2 && t.includes(w)) sc += 1; });
+      if (sc > top) { top = sc; best = b; } });
+    return top >= 2 ? best : null;
+  };
+  const start = () => { if (started) return; started = true;
+    reply("আসসালামু আলাইকুম! 👋 আমি আহবান সহকারী। আহবান সম্পর্কে যেকোনো প্রশ্ন বেছে নিন, অথবা নিচে লিখে জিজ্ঞেস করুন।", null, () => sugs("জনপ্রিয় প্রশ্ন", BOT.slice(0, 6))); };
+  const open = () => { panel.classList.add("open"); panel.setAttribute("aria-hidden", "false"); fab.classList.add("open", "seen"); fab.setAttribute("aria-expanded", "true"); hint.classList.remove("show"); start();
+    if (matchMedia("(pointer:fine)").matches) setTimeout(() => input.focus(), 300); };
+  const close = () => { panel.classList.remove("open"); panel.setAttribute("aria-hidden", "true"); fab.classList.remove("open"); fab.setAttribute("aria-expanded", "false"); };
+  fab.onclick = () => panel.classList.contains("open") ? close() : open();
+  $("#cbClose").onclick = () => { close(); fab.focus(); };
+  addEventListener("keydown", e => { if (e.key === "Escape" && panel.classList.contains("open")) { close(); fab.focus(); } });
+  $("#cbForm").addEventListener("submit", e => { e.preventDefault(); const v = input.value.trim(); if (!v || busy) return; input.value = "";
+    add("cb-msg me", esc(v)); const b = match(v);
+    if (b) { asked.add(b); reply(b.a, b.acts, more); }
+    else reply("দুঃখিত, এই প্রশ্নের উত্তর আমার জানা নেই 🙏 নিচের প্রশ্নগুলো দেখুন, অথবা ফর্মে আপনার প্রশ্ন লিখে পাঠান — আমাদের টিম উত্তর দেবে।", [["প্রশ্ন পাঠান", go("join")]], () => sugs("এগুলো জিজ্ঞেস করতে পারেন", BOT.slice(0, 5))); });
+  /* one gentle nudge after 12s, only once per visitor */
+  try { if (!localStorage.getItem("cbSeen")) setTimeout(() => { if (!started) { hint.classList.add("show"); setTimeout(() => hint.classList.remove("show"), 6000); } }, 12000);
+    fab.addEventListener("click", () => localStorage.setItem("cbSeen", "1"), { once: true }); } catch (e) {}
+})();
 
 /* ============ PREMIUM INTERACTIONS ============ */
 /* preloader */
