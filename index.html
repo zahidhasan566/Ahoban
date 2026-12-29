@@ -935,7 +935,7 @@ footer{background:linear-gradient(180deg,#060606,#030303);border-top:1px solid r
       <p>আহবানের সাফল্য শুধুমাত্র সম্পদের উপর নির্ভর করে না, বরং এর সদস্য ও নেতাদের <strong>নিষ্ঠা, সততা এবং ত্যাগের</strong> উপর নির্ভর করে। প্রতিটি স্বেচ্ছাসেবক, প্রতিটি অংশগ্রহণকারী, প্রতিটি সুবিধাভোগী এই যাত্রায় একটি উন্নত সমাজের অংশীদার।</p>
     </div>
     <div class="reveal">
-      <div class="about-cards" id="stats"><div class="goal-head">🎯 আগামী ৫ বছরের কৌশলগত লক্ষ্য</div></div>
+      <div class="about-cards" id="stats"><div class="goal-head">📊 এ পর্যন্ত আমাদের অর্জন</div></div>
     </div>
   </div>
 </section>
@@ -1431,11 +1431,12 @@ const VISION = [
 ];
 const GOALS5 = ["ঠাকুরগাঁওয়ের সকল উপজেলায় আহবানের শাখা প্রতিষ্ঠা।","বিভিন্ন কর্মসূচির মাধ্যমে ১০,০০০ প্রত্যক্ষ সুবিধাভোগীতে পৌঁছানো।","৫০টি প্রধান সাংস্কৃতিক অনুষ্ঠান আয়োজন।","১,০০০ সক্রিয় স্বেচ্ছাসেবকের নেটওয়ার্ক তৈরি।"];
 const GOALS10 = ["রংপুর বিভাগের প্রতিবেশী জেলায় এবং পর্যায়ক্রমে সারা দেশে সম্প্রসারণ ঘটানো।","স্বীকৃত উন্নয়ন সংগঠন হিসেবে আহবান প্রতিষ্ঠা।","সমাজ কল্যাণের জন্য টেকসই সামাজিক উদ্যোগ সৃষ্টি।","স্বাধীন কর্মসূচি বাস্তবায়নের জন্য প্রাতিষ্ঠানিক সক্ষমতা উন্নয়ন।","জাতীয় ও আন্তর্জাতিক সংস্থার সাথে অংশীদারিত্ব উন্নয়ন।"];
+/* value + suffix counts up; text (e.g. a range) is shown as is */
 const STATS = [
-  { value: 5, suffix: "টি", label: "উপজেলায় শাখা প্রতিষ্ঠা" },
-  { value: 10000, suffix: "+", label: "প্রত্যক্ষ সুবিধাভোগী" },
-  { value: 1000, suffix: "+", label: "সক্রিয় স্বেচ্ছাসেবক" },
-  { value: 50, suffix: "টি", label: "প্রধান সাংস্কৃতিক অনুষ্ঠান" }
+  { value: 3, suffix: "টি", label: "উপজেলা শাখা" },
+  { text: "৩–৪ হাজার", label: "প্রত্যক্ষ সুবিধাভোগী" },
+  { value: 500, suffix: "+", label: "সক্রিয় সদস্য" },
+  { value: 10, suffix: "+", label: "সামাজিক ও সাংস্কৃতিক অনুষ্ঠান" }
 ];
 const ELIG = [
   "বাংলাদেশের স্বাধীনতা সংগ্রাম, আধিপত্যবাদ ও স্বৈরতন্ত্র বিরোধী আন্দোলনের মূল ধারণার সাথে একাত্মতা পোষণ করেন এবং সার্বভৌমত্বে বিশ্বাসী।",
@@ -1574,7 +1575,7 @@ $("#marquee").innerHTML = mq + mq;
 
 /* stats */
 $("#stats").insertAdjacentHTML("beforeend", STATS.map(s =>
-  `<div class="stat"><div class="num" data-to="${s.value}" data-suf="${esc(s.suffix)}">${bn(0)}</div><div class="lbl">${esc(s.label)}</div></div>`).join(""));
+  `<div class="stat"><div class="num"${s.text ? "" : ` data-to="${s.value}" data-suf="${esc(s.suffix)}"`}>${s.text ? esc(s.text) : bn(0)}</div><div class="lbl">${esc(s.label)}</div></div>`).join(""));
 
 /* objectives tabs */
 const showTab = i => {
