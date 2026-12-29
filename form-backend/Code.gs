@@ -22,9 +22,15 @@ const HEADERS = ["সময়", "নাম", "মোবাইল", "শিক�
 /* ঐচ্ছিক: নতুন আবেদন এলে ইমেইল পেতে চাইলে এখানে ইমেইল দিন, নইলে "" রাখুন */
 const NOTIFY_EMAIL = "";
 
+/* মতামত ফর্ম — একই Sheet-এর আলাদা "মতামত" ট্যাবে জমা হয় (নাম ও যোগাযোগ ঐচ্ছিক) */
+const OP_SHEET   = "মতামত";
+const OP_FIELDS  = ["name", "contact", "topic", "message", "page"];
+const OP_HEADERS = ["সময়", "নাম", "যোগাযোগ", "বিষয়", "মতামত", "পেজ"];
+
 function doPost(e) {
   const p = (e && e.parameter) || {};
   if (p.website) return json({ ok: true });                       // honeypot — bot হলে নীরবে বাদ
+  if (p.form === "opinion") return saveOpinion(p);
   if (!p.name || !p.phone) return json({ ok: false, error: "missing fields" });
 
   const lock = LockService.getScriptLock();
@@ -50,8 +56,32 @@ function doPost(e) {
   }
 }
 
+function saveOpinion(p) {
+  if (!String(p.message || "").trim()) return json({ ok: false, error: "empty message" });
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const sh = ss.getSheetByName(OP_SHEET) || ss.insertSheet(OP_SHEET);
+    if (sh.getLastRow() === 0) {
+      sh.appendRow(OP_HEADERS);
+      sh.getRange(1, 1, 1, OP_HEADERS.length).setFontWeight("bold").setBackground("#1db07a").setFontColor("#ffffff");
+      sh.setFrozenRows(1);
+    }
+    const row = OP_FIELDS.map(k => clean(p[k], k === "contact"));
+    sh.appendRow([new Date(), ...row]);
+    if (NOTIFY_EMAIL) {
+      MailApp.sendEmail(NOTIFY_EMAIL, "আহবান — নতুন মতামত" + (p.topic ? " (" + p.topic + ")" : ""),
+        OP_HEADERS.slice(1).map((h, i) => h + ": " + (row[i] || "-").replace(/^'/, "")).join("\n") + "\n\n" + ss.getUrl());
+    }
+    return json({ ok: true });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function doGet() {
-  return json({ ok: true, info: "Ahban join-form endpoint" });
+  return json({ ok: true, info: "Ahban join + opinion endpoint v2" });
 }
 
 /* লম্বা ইনপুট কেটে ছোট করা, আর ফর্মুলা-ইনজেকশন (=, +, -, @) ঠেকানো।

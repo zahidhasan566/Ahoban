@@ -846,6 +846,28 @@ footer{background:linear-gradient(180deg,#060606,#030303);border-top:1px solid r
 @media (max-width:560px){.adv-card.chief{padding:20px;gap:14px}.adv-card.chief .adv-ph{width:84px;height:84px}.sub-h{font-size:1.2rem;margin-top:48px}}
 
 #about h2.title{font-size:clamp(1.55rem,2.7vw,2.45rem);line-height:1.35}
+
+/* ============ opinion ============ */
+#opinion{--card:rgba(255,255,255,.035);--line:rgba(255,255,255,.09);
+  background:linear-gradient(90deg,transparent,#1db07a 50%,transparent) top/100% 1px no-repeat,
+  radial-gradient(800px 520px at 85% 20%,rgba(29,176,122,.16),transparent 70%),radial-gradient(700px 480px at 0% 100%,rgba(212,178,106,.1),transparent 70%),#060d0a}
+.op-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.op-text{text-align:left}.op-text .title{text-align:left}
+.op-points{list-style:none;padding:0;margin-top:26px;display:grid;gap:12px}
+.op-points li{display:flex;align-items:center;gap:12px;color:#d6d8dc}
+.op-points span{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(29,176,122,.15);color:var(--green-soft);font-weight:700;font-size:.85rem}
+.op-card{position:relative;box-shadow:0 30px 80px -30px rgba(29,176,122,.35)}
+.op-card label em{font-style:normal;color:var(--muted);font-weight:400;font-size:.85em}
+.op-card textarea{min-height:140px}
+.op-count{display:block;text-align:right;color:var(--muted);font-size:.78rem;margin-top:4px}
+.op-card .chips input:checked+label{background:var(--gold);border-color:var(--gold);color:#1a1205}
+.op-card .btn{width:100%;justify-content:center}
+.op-done{text-align:center;padding:30px 10px;animation:fadeIn .45s ease}
+.op-tick{width:72px;height:72px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#2fd394,#1db07a);box-shadow:0 0 0 10px rgba(29,176,122,.15)}
+.op-done h3{font-size:1.6rem;margin-bottom:6px}.op-done p{color:var(--muted);margin-bottom:22px}
+.op-done .btn{width:auto}
+#opSubmit.sending{opacity:.7;cursor:progress;pointer-events:none}
+@media (max-width:980px){.op-wrap{grid-template-columns:1fr;gap:30px}}
 </style>
 </head>
 <body>
@@ -868,6 +890,7 @@ footer{background:linear-gradient(180deg,#060606,#030303);border-top:1px solid r
       <li><a href="#showcase">ডিজিটাল</a></li>
       <li><a href="#events">কার্যক্রম</a></li>
       <li><a href="#constitution">গঠনতন্ত্র</a></li>
+      <li><a href="#opinion">মতামত</a></li>
       <li><a href="#join" class="cta">যুক্ত হোন</a></li>
     </ul>
   </div>
@@ -1218,6 +1241,43 @@ footer{background:linear-gradient(180deg,#060606,#030303);border-top:1px solid r
     <div class="faq-list" id="faqList"></div>
   </div>
 </section>
+
+<!-- ================= OPINION ================= -->
+<section id="opinion">
+  <div class="container">
+    <div class="op-wrap">
+      <div class="op-text reveal">
+        <div class="eyebrow">মতামত</div>
+        <h2 class="title">আপনার কথা <span class="r">শুনতে চাই</span></h2>
+        <p class="lead">আহবানকে আরও ভালো করতে আপনার পরামর্শ, সহযোগিতা, অভিযোগ বা প্রশ্ন — যেকোনো মতামত আমাদের জানান। প্রতিটি মতামত আমাদের টিম নিজে পড়ে।</p>
+        <ul class="op-points">
+          <li><span>✓</span>নাম না দিয়েও মতামত দিতে পারবেন</li>
+          <li><span>✓</span>যোগাযোগের তথ্য দিলে আমরা উত্তর দেবো</li>
+          <li><span>✓</span>আপনার তথ্য গোপন রাখা হবে</li>
+        </ul>
+      </div>
+      <form class="card op-card reveal" id="opForm" novalidate>
+        <div class="op-done" id="opDone" hidden>
+          <div class="op-tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <h3>ধন্যবাদ!</h3><p>আপনার মতামত আমাদের কাছে পৌঁছেছে।</p>
+          <button type="button" class="btn btn-ghost" id="opAgain">আরেকটি মতামত দিন</button>
+        </div>
+        <div class="op-body" id="opBody">
+          <div class="field"><label>বিষয়</label><div class="chips"><input type="radio" name="opTopic" id="opT0" value="পরামর্শ" checked><label for="opT0">পরামর্শ</label><input type="radio" name="opTopic" id="opT1" value="সহযোগিতা"><label for="opT1">সহযোগিতা</label><input type="radio" name="opTopic" id="opT2" value="অভিযোগ"><label for="opT2">অভিযোগ</label><input type="radio" name="opTopic" id="opT3" value="প্রশ্ন"><label for="opT3">প্রশ্ন</label><input type="radio" name="opTopic" id="opT4" value="অন্যান্য"><label for="opT4">অন্যান্য</label></div></div>
+          <div class="field"><label for="opMsg">আপনার মতামত *</label><textarea id="opMsg" maxlength="1500" placeholder="আহবান নিয়ে আপনার ভাবনা, পরামর্শ বা অভিজ্ঞতা লিখুন…" required></textarea><small class="op-count" id="opCount">০ / ১৫০০</small></div>
+          <div class="row2">
+            <div class="field"><label for="opName">নাম <em>(ঐচ্ছিক)</em></label><input id="opName" placeholder="আপনার নাম" autocomplete="name" maxlength="80"></div>
+            <div class="field"><label for="opContact">মোবাইল / ইমেইল <em>(ঐচ্ছিক)</em></label><input id="opContact" placeholder="উত্তর পেতে চাইলে" maxlength="100"></div>
+          </div>
+          <input type="text" name="website" id="opWeb" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <button class="btn btn-red" type="submit" id="opSubmit">মতামত পাঠান
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
 
 <!-- ================= FOOTER ================= -->
 <footer>
@@ -1898,7 +1958,7 @@ $("#joinForm").addEventListener("submit", async ev => {
       a: "আহবানের পূর্ণ গঠনতন্ত্র এই সাইটেই আছে — অনুচ্ছেদ অনুযায়ী পড়তে পারবেন, আর মূল দলিলের ১৬টি পাতাও দেখতে পারবেন।", acts: [["গঠনতন্ত্র খুলুন", go("constitution")]] },
     { q: "যোগাযোগ করবো কীভাবে?", k: ["যোগাযোগ", "ফোন", "নম্বর", "মোবাইল", "ইমেইল", "contact", "whatsapp"],
       a: reach ? `আমাদের সাথে যোগাযোগ:\n${reach}\n\nঅথবা ফর্মে আপনার মতামত লিখে পাঠান।` : "সবচেয়ে সহজ উপায় — নিচের ফর্মে আপনার নাম, নম্বর ও মতামত লিখে পাঠান। আমরা নিজেরাই আপনার সাথে যোগাযোগ করবো।",
-      acts: [["মতামত পাঠান", go("join")]] }
+      acts: [["মতামত পাঠান", go("opinion")]] }
   ];
   if (document.getElementById("showcase")) BOT.push({ q: "ঠাকুরগাঁও বিশ্ববিদ্যালয়ের ওয়েবসাইট", k: ["বিশ্ববিদ্যালয়", "tu.ac.bd", "university", "ওয়েবসাইট", "ডিজিটাল"],
     a: "ঠাকুরগাঁও বিশ্ববিদ্যালয়ের অফিসিয়াল ওয়েবসাইট tu.ac.bd — নোটিশ, ভর্তি, অনুষদ ও প্রশাসনের সব তথ্য এক জায়গায়।", acts: [["বিস্তারিত দেখুন", go("showcase")], ["tu.ac.bd খুলুন", () => window.open("https://tu.ac.bd/", "_blank", "noopener")]] });
@@ -1939,10 +1999,32 @@ $("#joinForm").addEventListener("submit", async ev => {
   $("#cbForm").addEventListener("submit", e => { e.preventDefault(); const v = input.value.trim(); if (!v || busy) return; input.value = "";
     add("cb-msg me", esc(v)); const b = match(v);
     if (b) { asked.add(b); reply(b.a, b.acts, more); }
-    else reply("দুঃখিত, এই প্রশ্নের উত্তর আমার জানা নেই 🙏 নিচের প্রশ্নগুলো দেখুন, অথবা ফর্মে আপনার প্রশ্ন লিখে পাঠান — আমাদের টিম উত্তর দেবে।", [["প্রশ্ন পাঠান", go("join")]], () => sugs("এগুলো জিজ্ঞেস করতে পারেন", BOT.slice(0, 5))); });
+    else reply("দুঃখিত, এই প্রশ্নের উত্তর আমার জানা নেই 🙏 নিচের প্রশ্নগুলো দেখুন, অথবা ফর্মে আপনার প্রশ্ন লিখে পাঠান — আমাদের টিম উত্তর দেবে।", [["প্রশ্ন পাঠান", go("opinion")]], () => sugs("এগুলো জিজ্ঞেস করতে পারেন", BOT.slice(0, 5))); });
   /* one gentle nudge after 12s, only once per visitor */
   try { if (!localStorage.getItem("cbSeen")) setTimeout(() => { if (!started) { hint.classList.add("show"); setTimeout(() => hint.classList.remove("show"), 6000); } }, 12000);
     fab.addEventListener("click", () => localStorage.setItem("cbSeen", "1"), { once: true }); } catch (e) {}
+})();
+
+
+/* ============ opinion form → same Google Sheet ("মতামত" tab) ============ */
+(() => {
+  const f = $("#opForm"); if (!f) return;
+  const msg = $("#opMsg"), cnt = $("#opCount"), btn = $("#opSubmit");
+  msg.addEventListener("input", () => cnt.textContent = `${bn(msg.value.length)} / ১৫০০`);
+  $("#opAgain").onclick = () => { $("#opDone").hidden = true; $("#opBody").hidden = false; msg.focus(); };
+  f.addEventListener("submit", async ev => {
+    ev.preventDefault(); if (btn.disabled) return;
+    const text = msg.value.trim();
+    if (text.length < 5) { toast("অনুগ্রহ করে আপনার মতামত লিখুন", true); msg.focus(); return; }
+    if (!c.sheetUrl) { toast("মতামত পাঠানোর ব্যবস্থা এখনো চালু হয়নি", true); return; }
+    const body = new URLSearchParams({ form: "opinion", name: $("#opName").value.trim(), contact: $("#opContact").value.trim(),
+      topic: (f.querySelector("input[name=opTopic]:checked") || {}).value || "", message: text, website: $("#opWeb").value, page: location.href });
+    btn.disabled = true; btn.classList.add("sending"); const label = btn.firstChild.textContent; btn.firstChild.textContent = "পাঠানো হচ্ছে… ";
+    try { await fetch(c.sheetUrl, { method: "POST", mode: "no-cors", body }); }
+    catch (e) { toast("পাঠানো যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।", true); return; }
+    finally { btn.disabled = false; btn.classList.remove("sending"); btn.firstChild.textContent = label; }
+    f.reset(); cnt.textContent = "০ / ১৫০০"; $("#opBody").hidden = true; $("#opDone").hidden = false;
+  });
 })();
 
 /* ============ PREMIUM INTERACTIONS ============ */
